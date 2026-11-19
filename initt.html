@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Galería Gatuna 🐾</title>
+  <title>Novva Athletic</title>
   <style>
     :root {
-      --bg: #fffaf5;
-      --ink: #302820;
-      --muted: #786b60;
-      --accent: #f28c6b;
-      --card: #ffffff;
+    --bg: #e9c191;
+    --ink: #302820;
+    --muted: #786b60;
+    --accent: #eeff05;
+    --card: #ffffff;
     }
     * { box-sizing: border-box; }
     body {
@@ -163,31 +163,10 @@
     </div>
     <section class="gallery" id="gallery" aria-label="Galería de gatos">
       <article class="cat-card" tabindex="0"><img src="Images/BreathDivinity/SudaderaAzulNegro.jpg" alt="Primera prueba"><span>El curioso</span></article>
-      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=700&auto=format&fit=crop&q=85" alt="Gato con expresión divertida"><span>El bromista</span></article>
-      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=700&auto=format&fit=crop&q=85" alt="Gato descansando"><span>El dormilón</span></article>
-      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1511044568932-338cba0ad803?w=700&auto=format&fit=crop&q=85" alt="Gato de pelaje suave"><span>El elegante</span></article>
-      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?w=700&auto=format&fit=crop&q=85" alt="Gato sentado"><span>El observador</span></article>
-      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=700&auto=format&fit=crop&q=85" alt="Gato mirando hacia arriba"><span>El soñador</span></article>
-      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=700&auto=format&fit=crop&q=85" alt="Primer plano de un gato"><span>El modelo</span></article>
-      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?w=700&auto=format&fit=crop&q=85" alt="Gato de ojos grandes"><span>El jefe</span></article>
-      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=700&auto=format&fit=crop&q=85" alt="Gato jugando"><span>El aventurero</span></article>
-      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?w=700&auto=format&fit=crop&q=85" alt="Gato en un momento tranquilo"><span>El artista</span></article>
-      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?w=700&auto=format&fit=crop&q=85" alt="Gato mirando de cerca"><span>El explorador</span></article>
-      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1513245543132-31f507417b26?w=700&auto=format&fit=crop&q=85" alt="Gato relajado"><span>El consentido</span></article>
     </section>
   </main>
-  <footer>Hecho con 🧡 y una cantidad sospechosa de amor por los gatos.</footer>
-|
-  <script>
-    const gallery = document.getElementById("gallery");
-    document.getElementById("shuffleBtn").addEventListener("click", () => {
-      const cards = [...gallery.children];
-      for (let i = cards.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [cards[i], cards[j]] = [cards[j], cards[i]];
-      }
-      cards.forEach(card => gallery.appendChild(card));
-    });
-  </script>
+  <footer>#Estilo</footer>
+
+  <script src="scripts/logic.js"></script>
 </body>
 </html>
