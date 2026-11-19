@@ -1,11 +1,193 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería Gatuna 🐾</title>
+  <style>
+    :root {
+      --bg: #fffaf5;
+      --ink: #302820;
+      --muted: #786b60;
+      --accent: #f28c6b;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 5%, #ffe8d8 0, transparent 28rem),
+        radial-gradient(circle at 95% 25%, #fce4ed 0, transparent 25rem),
+        var(--bg);
+    }
+    header {
+      text-align: center;
+      padding: 64px 20px 36px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #fff0e8;
+      color: #b75e43;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(2.3rem, 6vw, 4.4rem);
+      line-height: 1.05;
+      letter-spacing: -.055em;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 550px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    main {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto 70px;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin: 12px 0 20px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+    .toolbar button {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: white;
+      font: inherit;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+    .toolbar button:hover {
+      background: #5b4738;
+      transform: translateY(-2px);
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .cat-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 220px;
+      aspect-ratio: 1 / 1.08;
+      border-radius: 20px;
+      background: #f1e5dc;
+      box-shadow: 0 8px 24px #4a2b1710;
+      isolation: isolate;
+      cursor: pointer;
+    }
+    .cat-card img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .55s cubic-bezier(.2,.75,.25,1), filter .45s;
+    }
+    .cat-card::after {
+      content: "";
+      position: absolute;
+      inset: 35% 0 0;
+      z-index: 1;
+      background: linear-gradient(transparent, #160e0bd9);
+      opacity: .82;
+      transition: opacity .35s;
+    }
+    .cat-card span {
+      position: absolute;
+      z-index: 2;
+      left: 17px;
+      bottom: 16px;
+      color: white;
+      font-weight: 700;
+      font-size: 1.02rem;
+      transform: translateY(5px);
+      transition: transform .35s;
+    }
+    .cat-card:hover img {
+      transform: scale(1.1) rotate(1.5deg);
+      filter: saturate(1.18) brightness(1.04);
+    }
+    .cat-card:hover::after { opacity: 1; }
+    .cat-card:hover span { transform: translateY(0); }
+    .cat-card:focus-visible {
+      outline: 4px solid var(--accent);
+      outline-offset: 4px;
+    }
+    footer {
+      text-align: center;
+      padding: 0 20px 36px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    @media (max-width: 900px) {
+      .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      header { padding-top: 46px; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .cat-card { min-height: 160px; border-radius: 15px; }
+      .cat-card span { left: 12px; bottom: 12px; font-size: .9rem; }
+      main { width: min(100% - 24px, 1180px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-    
+  <header>
+    <span class="eyebrow">UN RINCÓN LLENO DE BIGOTES</span>
+    <h1>Galería Gatuna 🐱</h1>
+    <p>Una pequeña dosis de ternura para alegrarte el día. Pasa el cursor sobre tus favoritos.</p>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <span>Una colección de pequeños protagonistas</span>
+      <button id="shuffleBtn" type="button">Mezclar gatitos ↻</button>
+    </div>
+    <section class="gallery" id="gallery" aria-label="Galería de gatos">
+      <article class="cat-card" tabindex="0"><img src="Images/BreathDivinity/SudaderaAzulNegro.jpg" alt="Primera prueba"><span>El curioso</span></article>
+      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=700&auto=format&fit=crop&q=85" alt="Gato con expresión divertida"><span>El bromista</span></article>
+      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=700&auto=format&fit=crop&q=85" alt="Gato descansando"><span>El dormilón</span></article>
+      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1511044568932-338cba0ad803?w=700&auto=format&fit=crop&q=85" alt="Gato de pelaje suave"><span>El elegante</span></article>
+      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?w=700&auto=format&fit=crop&q=85" alt="Gato sentado"><span>El observador</span></article>
+      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=700&auto=format&fit=crop&q=85" alt="Gato mirando hacia arriba"><span>El soñador</span></article>
+      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=700&auto=format&fit=crop&q=85" alt="Primer plano de un gato"><span>El modelo</span></article>
+      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?w=700&auto=format&fit=crop&q=85" alt="Gato de ojos grandes"><span>El jefe</span></article>
+      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=700&auto=format&fit=crop&q=85" alt="Gato jugando"><span>El aventurero</span></article>
+      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?w=700&auto=format&fit=crop&q=85" alt="Gato en un momento tranquilo"><span>El artista</span></article>
+      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?w=700&auto=format&fit=crop&q=85" alt="Gato mirando de cerca"><span>El explorador</span></article>
+      <article class="cat-card" tabindex="0"><img src="https://images.unsplash.com/photo-1513245543132-31f507417b26?w=700&auto=format&fit=crop&q=85" alt="Gato relajado"><span>El consentido</span></article>
+    </section>
+  </main>
+  <footer>Hecho con 🧡 y una cantidad sospechosa de amor por los gatos.</footer>
+|
+  <script>
+    const gallery = document.getElementById("gallery");
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      const cards = [...gallery.children];
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+      }
+      cards.forEach(card => gallery.appendChild(card));
+    });
+  </script>
 </body>
 </html>
