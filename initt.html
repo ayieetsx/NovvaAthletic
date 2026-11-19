@@ -6,7 +6,7 @@
   <title>Novva Athletic</title>
   <style>
     :root {
-    --bg: #e9c191;
+    --bg: #008cff;
     --ink: #302820;
     --muted: #786b60;
     --accent: #eeff05;
@@ -21,6 +21,8 @@
         radial-gradient(circle at 10% 5%, #ffe8d8 0, transparent 28rem),
         radial-gradient(circle at 95% 25%, #fce4ed 0, transparent 25rem),
         var(--bg);
+        min-height: 220px;
+        background-repeat: no-repeat;
     }
     header {
       text-align: center;
@@ -31,7 +33,7 @@
       padding: 7px 13px;
       border-radius: 999px;
       background: #fff0e8;
-      color: #b75e43;
+      color: #1979b1;
       font-size: .82rem;
       font-weight: 700;
       letter-spacing: .04em;
@@ -158,15 +160,20 @@
 
   <main>
     <div class="toolbar">
+      <h1>Galería de prendas</h1>
+    </div>
+    <div class="toolbar">
       <span>Colección</span>
       <button id="shuffleBtn" type="button">Mezclar ↻</button>
     </div>
     <section class="gallery" id="gallery" aria-label="Galería de prendas de Novva Athletic">
       <article class="cat-card" tabindex="0"><img src="Images/BreathDivinity/SudaderaAzulNegro.jpg" alt="SudaderaAzulConNegro"><span>Prueba</span></article>
+      <article class="cat-card" tabindex="0"><img src="" alt="SudaderaRoja"><span>Prueba</span></article>
     </section>
   </main>
   <footer>#Estilo</footer>
 <!-- parte de scripts, no mover de aquí -->
   <script src="scripts/logic.js"></script>
+  
 </body>
 </html>
