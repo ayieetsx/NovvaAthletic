@@ -195,9 +195,9 @@
   position: absolute;
   left: 0;
   bottom: 0;
-  width: clamp(100px, 15vw, 260px);
+  width: clamp(250px, 15vw, 260px);
   height: 2px;
-  background: linear-gradient(to right, white 65%, transparent);
+  background: linear-gradient(to right, #89daee 65%, transparent);
   pointer-events: none;
 }
 
