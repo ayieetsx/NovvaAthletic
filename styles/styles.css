@@ -1,0 +1,193 @@
+  :root {
+    --bg: #004d8b;
+    --ink: #302820;
+    --muted: #786b60;
+    --accent: #eeff05;
+    --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 5%, #ffe8d8 0, transparent 28rem),
+        radial-gradient(circle at 95% 25%, #fce4ed 0, transparent 25rem),
+        var(--bg);
+        min-height: 220px;
+        background-repeat: no-repeat;
+    }
+    header {
+      text-align: center;
+      padding: 64px 20px 36px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #fff0e8;
+      color: #1979b1;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(2.3rem, 6vw, 4.4rem);
+      line-height: 1.05;
+      letter-spacing: -.055em;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 550px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    main {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto 70px;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin: 12px 0 20px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+    .toolbar button {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: white;
+      font: inherit;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+    .toolbar button:hover {
+      background: #5b4738;
+      transform: translateY(-2px);
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 30px;
+    }
+    .cat-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 220px;
+      aspect-ratio: 1 / 1.08;
+      border-radius: 20px;
+      background: #f1e5dc;
+      box-shadow: 0 8px 24px #4a2b1710;
+      isolation: isolate;
+      cursor: pointer;
+    }
+    .cat-card img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .55s cubic-bezier(.2,.75,.25,1), filter .45s;
+    }
+    .cat-card::after {
+      content: "";
+      position: absolute;
+      inset: 35% 0 0;
+      z-index: 1;
+      background: linear-gradient(transparent, #160e0bd9);
+      opacity: .82;
+      transition: opacity .35s;
+    }
+    .cat-card span {
+      position: absolute;
+      z-index: 2;
+      left: 17px;
+      bottom: 16px;
+      color: white;
+      font-weight: 700;
+      font-size: 1.02rem;
+      transform: translateY(5px);
+      transition: transform .35s;
+    }
+    .cat-card:hover img {
+      transform: scale(1.1) rotate(1.5deg);
+      filter: saturate(1.18) brightness(1.04);
+    }
+    .cat-card:hover::after { opacity: 1; }
+    .cat-card:hover span { transform: translateY(0); }
+    .cat-card:focus-visible {
+      outline: 4px solid var(--accent);
+      outline-offset: 4px;
+    }
+    footer {
+      text-align: center;
+      padding: 0 20px 36px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    @media (max-width: 900px) {
+      .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      header { padding-top: 46px; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .cat-card { min-height: 160px; border-radius: 15px; }
+      .cat-card span { left: 12px; bottom: 12px; font-size: .9rem; }
+      main { width: min(100% - 24px, 1180px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+    .portada {
+  width: min(1180px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: clamp(48px, 8vw, 100px) 0 40px;
+  text-align: left;
+}
+
+.portada p {
+  margin: 24px 0 12px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.marcas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.marcaBreathDivinity {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(100%, 290px);
+  min-height: 130px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--bg);
+  color: rgb(47, 127, 248);
+  text-decoration: none;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.marcaYounglLa {
+    display: flex;
+    align-items:flex-end;
+    justify-content: space-around;
+    gap: 15px;
+    width: min(100%, 2000px);
+    min-height: 100px;
+    background: var(--ink);
+    text-decoration: none;
+    border-radius: 16px;
+    padding: 20px;
+    color: var(--accent);
+}
+
