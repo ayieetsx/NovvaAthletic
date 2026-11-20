@@ -6,7 +6,7 @@
   <title>Novva Athletic</title>
   <style>
     :root {
-    --bg: #008cff;
+    --bg: #004d8b;
     --ink: #302820;
     --muted: #786b60;
     --accent: #eeff05;
@@ -80,7 +80,7 @@
     .gallery {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
+      gap: 30px;
     }
     .cat-card {
       position: relative;
@@ -149,13 +149,62 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
+    .portada {
+  width: min(1180px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: clamp(48px, 8vw, 100px) 0 40px;
+  text-align: left;
+}
+
+.portada p {
+  margin: 24px 0 12px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.marcas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.marca {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(100%, 290px);
+  min-height: 130px;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: white;
+  text-decoration: none;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.marca span {
+  color: var(--accent);
+}
+
+.marca:hover,
+.marca:focus-visible {
+  background: #503e30;
+}
   </style>
 </head>
 <body>
-  <header>
-    <span class="eyebrow">Select</span>
+  <header class="portada">
+    <!--span class="eyebrow">Select</span-->
     <h1>Novva Athletic</h1>
     <p>Elige algo completamente de tu gusto!</p>
+    <nav class="marcas" aria-label="Marcas">
+      <a class="marca" href="#gallery">
+        Breath Divinity
+        <span aria-hidden="true">↘</span>
+      </a>
+    </nav>
   </header>
 
   <main>
@@ -168,7 +217,7 @@
     </div>
     <section class="gallery" id="gallery" aria-label="Galería de prendas de Novva Athletic">
       <article class="cat-card" tabindex="0"><img src="Images/BreathDivinity/SudaderaAzulNegro.jpg" alt="SudaderaAzulConNegro"><span>Prueba</span></article>
-      <article class="cat-card" tabindex="0"><img src="" alt="SudaderaRoja"><span>Prueba</span></article>
+      
     </section>
   </main>
   <footer>#Estilo</footer>
