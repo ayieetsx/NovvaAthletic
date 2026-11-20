@@ -1,4 +1,6 @@
 const gallery = document.getElementById("gallery");
+const duratioN = 500;
+
 document.getElementById("shuffleBtn").addEventListener("click", () => {
   const cards = Array.from(gallery.children);
   for (let i = cards.length - 1; i > 0; i--) {
@@ -7,3 +9,27 @@ document.getElementById("shuffleBtn").addEventListener("click", () => {
   }
   cards.forEach(card => gallery.appendChild(card));
 });
+
+// animaciones bien perras (cambios a evaluar)
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.animate(
+        [
+          { opacity:0, transform: "translateY(24px)"},
+          { opacity:1, transform: "translateY(0)"}
+        ],
+        { duration: duratioN, easing: "ease-out"}
+      );
+      observer.unobserve(entry.target);
+
+
+    }
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll(".marca").forEach((marca) => {
+    observer.observe(marca);
+  });
+}

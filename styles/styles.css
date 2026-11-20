@@ -1,5 +1,5 @@
   :root {
-    --bg: #004d8b;
+    --bg: #013966;
     --ink: #302820;
     --muted: #786b60;
     --accent: #eeff05;
@@ -50,10 +50,11 @@
     .toolbar {
       display: flex;
       justify-content: space-between;
+      text-align: center;
       align-items: center;
       gap: 14px;
       margin: 12px 0 20px;
-      color: var(--muted);
+      color: rgb(255, 255, 255);
       font-size: .92rem;
     }
     .toolbar button {
@@ -74,6 +75,7 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 30px;
+      padding-top: clamp(24px, 7vw, 90px);
     }
     .cat-card {
       position: relative;
@@ -143,51 +145,320 @@
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
     .portada {
-  width: min(1180px, calc(100% - 36px));
+  width: 100%; /*min(1180px, calc(100% - 36px));*/
+  min-height: 80vh;
   margin: 0 auto;
-  padding: clamp(48px, 8vw, 100px) 0 40px;
-  text-align: left;
-}
+  padding: clamp(48px, 9vh, 100px) 20px 0;
 
-.portada p {
-  margin: 24px 0 12px;
-  color: var(--ink);
+  text-align: center;
+}
+/*PORTADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA*/
+.portada h1 {
+  margin: 0;
+  color: rgb(255, 255, 255);/*var(--ink);*/
   font-weight: 600;
 }
 
-.marcas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
+.portada-inicio {
+  min-height: 70svh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 20px;
+  padding: 32px 16px;
+  text-align: center;
+  color: #f2f9ff;
 }
 
-.marcaBreathDivinity {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  width: min(100%, 290px);
-  min-height: 130px;
-  padding: 20px;
-  border-radius: 16px;
-  background: var(--bg);
-  color: rgb(47, 127, 248);
+.portada-inicio h2 {
+    margin: 0;
+    font-family: "Archivo Black", sans-serif;
+    font-size: clamp(2.4rem, 7vw, 5.5rem);
+    line-height: 1;
+}
+
+.portada-inicio a {
+  padding: 12px 22px;
+  border: 1px solid #a8deff;
+  border-radius: 999px;
+  background: #09243c;
+  color: #f2f9ff;
   text-decoration: none;
-  font-size: 1.4rem;
-  font-weight: 700;
 }
 
-.marcaYounglLa {
-    display: flex;
-    align-items:flex-end;
-    justify-content: space-around;
-    gap: 15px;
-    width: min(100%, 2000px);
-    min-height: 100px;
-    background: var(--ink);
-    text-decoration: none;
-    border-radius: 16px;
-    padding: 20px;
-    color: var(--accent);
+.portada .pestana-tienda {
+  position: relative;
 }
 
+.portada .pestana-tienda::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: clamp(100px, 15vw, 260px);
+  height: 2px;
+  background: linear-gradient(to right, white 65%, transparent);
+  pointer-events: none;
+}
+
+#marcas {
+  scroll-margin-top: 96px;
+}
+
+body {
+  min-height: 100vh;
+  isolation: isolate;
+  background: #063966;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    /* Luces blancas: arriba a la izquierda, a la derecha y abajo */
+    radial-gradient(ellipse at 9% 10%, #fffffff0, transparent 17%),
+    radial-gradient(ellipse at 99% 52%, #ffffffc4, transparent 18%),
+    radial-gradient(ellipse at 22% 100%, #ffffff57, transparent 20%),
+    radial-gradient(ellipse at 77% 0%, #ffffff52, transparent 23%),
+
+    /* Azul en el centro para suavizar las líneas detrás del texto */
+    radial-gradient(ellipse 40% 85% at 50% 46%,
+      #063966 12%, transparent 100%),
+
+    /* Líneas diagonales finas */
+    repeating-linear-gradient(118deg,
+      transparent 0 23px,
+      #d5edff1c 23px 25px,
+      transparent 25px 28px),
+
+    /* Reflejos azules sobre la base oscura */
+    radial-gradient(ellipse at 4% 100%, #1b65ad, transparent 48%),
+    radial-gradient(ellipse at 86% 0%, #3286b7, transparent 52%),
+    #063966;
+}
+
+header.portada {
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: auto;
+}
+
+.portada .pestana-tienda {
+  --lado-logo: clamp(36px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: var(--lado-logo) minmax(0, 1fr) var(--lado-logo);
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 24px);
+  box-sizing: border-box;
+  min-height: clamp(68px, 8vw, 96px);
+  padding: 10px clamp(12px, 4vw, 64px);
+  background: linear-gradient(110deg, #32506d, #024f70 72%, #013c55);
+}
+
+.portada .pestana-tienda h1 {
+  margin: 0;
+  text-align: center;
+  color: #fcfcfcc7;
+  font-family: "Archivo Black", system-ui, sans-serif;
+  font-size: clamp(1.4rem, 4.4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+
+.pestana-logo {
+  display: grid;
+  place-items: center;
+  width: var(--lado-logo);
+  aspect-ratio: 1;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 4px;
+  border-radius: 1px;
+  background: #043144;
+}
+
+.pestana-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Distribución de las marcas */
+.marcas {
+  display: grid;
+  gap: clamp(42px, 6vw, 84px);
+  padding-top: clamp(240px, 7vw, 90px);
+  padding-bottom: clamp(240px, 7vw, 90px);
+}
+
+.grupo-marcas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+.marcas .marca {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  display: grid;
+  align-items: center;
+  min-height: 100px;
+  width: 100%;
+}
+
+.marca .marca-nombre {
+  display: block;
+  text-align: var(--alineacion, center);
+  padding-inline-start: var(--sangria, 0);
+  font-size: var(--tamano-nombre, clamp(1rem, 9.35cqi, 7rem));
+  line-height: 1;
+}
+
+/* Decoración y estados de los enlaces */
+.marca::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--decoracion, none);
+  filter: var(--filtro-decoracion, none);
+}
+
+.marca .marca-flecha {
+  position: absolute;
+  right: clamp(10px, 2.2%, 24px);
+  bottom: 14px;
+  font: var(--fuente-flecha, 500 1.4rem/1 system-ui, sans-serif);
+  font-size: clamp(.85rem, 2.1cqi, 1.4rem);
+  color: var(--color-flecha, currentColor);
+  text-shadow: var(--sombra-flecha, none);
+}
+
+.marcas .marca:hover,
+.marcas .marca:focus-visible {
+  border-color: var(--borde-activo, currentColor);
+}
+
+.marcas .marca:focus-visible {
+  outline: var(--contorno-foco, 3px solid currentColor);
+  outline-offset: 4px;
+}
+
+
+
+
+/*EDICION DE BOTONESSSSS WAAAA*/
+
+/* Breath Divinity */
+.marca--breath {
+  background: linear-gradient(120deg, #07182e, #164c82);
+  border: 1px solid #87caff;
+  border-radius: 16px;
+  box-shadow: 0 0 22px #63b8ff66;
+
+  color: #f2f9ff;
+  font-family: "Archivo Black", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: .02cm;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-shadow: 0 3px 8px #000000c9;
+
+  --decoracion: radial-gradient(ellipse at 8% 105%, #2273d5, transparent 45%),
+                radial-gradient(ellipse at 85% 0%, #409ed7, transparent 42%);
+  --filtro-decoracion: blur(12px);
+  --color-flecha: #a8deff;
+  --fuente-flecha: 500 1.4rem/1 system-ui, sans-serif;
+  --sombra-flecha: 0 2px 12px #f0e9e9b3;
+  --borde-activo: #f3f9ff;
+  --contorno-foco: 3px solid #a8deff;
+}
+
+/* YoungLA */
+.marca--youngla {
+  --alineacion: left;
+  --sangria: 8.5%;
+  --tamano-nombre: clamp(1rem, 7.6cqi, 5.8rem);
+  background: linear-gradient(115deg, #293642, #101820);
+  border: 1px solid #e6ebf0;
+  border-radius: 16px;
+  box-shadow: 0 0 20px #c8d9eb55;
+
+  color: #ffffff;
+  font-family: "Archivo Black", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: .02cm;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-shadow: 0 2px 12px #fafafab3;
+
+  --decoracion: linear-gradient(118deg, transparent 76%, #c5d7e426 76% 80%,
+                transparent 80% 81%, #d9e7f241 81% 82%, transparent 82%);
+  --filtro-decoracion: none;
+  --color-flecha: #d6e8fa;
+  --fuente-flecha: 500 1.4rem/1 system-ui, sans-serif;
+  --sombra-flecha: 0 2px 12px #f0e9e9b3;
+  --borde-activo: #f3f9ff;
+  --contorno-foco: 3px solid #d6e8fa;
+}
+
+/* Gymshark */
+.marca--gymshark {
+  background: linear-gradient(110deg, #080b10, #293039);
+  border: 1px solid #d1d7dc;
+  border-radius: 16px;
+  box-shadow: 0 0 18px #d1d7dc44;
+
+  color: #f5f5f5;
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+  font-style: normal;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-shadow: 0 3px 8px #000000c9;
+
+  --decoracion: none;
+  --filtro-decoracion: none;
+  --color-flecha: #a8deff;
+  --fuente-flecha: 500 1.4rem/1 system-ui, sans-serif;
+  --sombra-flecha: 0 4px 8px #e6ff06;
+  --borde-activo: #f3f9ff;
+  --contorno-foco: 3px solid #a8deff;
+}
+
+/* SinNombre */
+.marca--sinnombre {
+  background: #3a0e47;
+  border: 1px solid #7cb8ff;
+  border-radius: 16px;
+  box-shadow: 0 8px 48px 4px #4b99ff59;
+
+  color: #fafafa;
+  font-family: "Archivo Black", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: .02cm;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-shadow: 0 3px 8px #000000c9;
+
+  --decoracion: none;
+  --filtro-decoracion: none;
+  --color-flecha: #a8deff;
+  --fuente-flecha: 500 1.4rem/1 system-ui, sans-serif;
+  --sombra-flecha: 0 2px 12px #f0e9e9b3;
+  --borde-activo: #f3f9ff;
+  --contorno-foco: 3px solid #a8deff;
+}
