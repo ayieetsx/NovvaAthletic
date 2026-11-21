@@ -250,6 +250,7 @@ header.portada {
 .portada .pestana-tienda {
   --lado-logo: clamp(36px, 5vw, 64px);
   display: grid;
+  
   grid-template-columns: var(--lado-logo) minmax(0, 1fr) var(--lado-logo);
   align-items: center;
   gap: clamp(8px, 1.5vw, 24px);
@@ -465,3 +466,4 @@ header.portada {
   --borde-activo: #f3f9ff;
   --contorno-foco: 3px solid #a8deff;
 }
+

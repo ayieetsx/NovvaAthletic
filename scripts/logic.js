@@ -1,7 +1,7 @@
 const gallery = document.getElementById("gallery");
 const duratioN = 500;
 
-document.getElementById("shuffleBtn").addEventListener("click", () => {
+document.getElementById("shuffleBtn")?.addEventListener("click", () => {
   const cards = Array.from(gallery.children);
   for (let i = cards.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));

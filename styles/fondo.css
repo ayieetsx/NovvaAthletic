@@ -1,5 +1,6 @@
 main.catalogo-novva {
-  margin-bottom: 0;
+    margin-top: 80px;
+    margin-bottom: 0;
 }
 
 .panel-estelar {
@@ -45,20 +46,24 @@ main.catalogo-novva {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Estrellas pequeñas */
   .panel-estelar::before {
-    animation: novva-titilar 6.4s ease-in-out infinite alternate;
+    animation: novva-titilar 3.1s ease-in-out infinite;
   }
 
+  /* Estrellas grandes: brillan en otro momento */
   .panel-estelar::after {
-    animation: novva-titilar 4.7s ease-in-out -2s infinite alternate-reverse;
+    animation: novva-destello 4.8s ease-in-out -1.7s infinite;
   }
 }
 
 @keyframes novva-titilar {
-  from { opacity: .32; }
-  to   { opacity: .85; }
+  0%, 100% { opacity: .25; }
+  50%      { opacity: .85; }
 }
 
-.panel-estelar > footer {
-  padding-top: 48px;
+@keyframes novva-destello {
+  0%, 45%, 100% { opacity: .18; }
+  62%           { opacity: 1; }
+  80%           { opacity: .35; }
 }

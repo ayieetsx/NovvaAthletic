@@ -1,16 +1,4 @@
 
-.portada-inicio.bienvenida-novva {
-  display: grid;
-  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
-  align-items: center;
-  justify-items: stretch;
-  gap: clamp(28px, 5vw, 90px);
-  max-width: 1140px;
-  min-height: clamp(400px, 62svh, 680px);
-  margin-inline: auto;
-  padding: clamp(36px, 6vw, 84px) clamp(4px, 2vw, 32px);
-  text-align: left;
-}
 
 .novva-logos {
   position: relative;
@@ -56,6 +44,7 @@
   font: 400 clamp(2rem, 4.5vw, 4.5rem)/1.04 "Archivo Black", system-ui, sans-serif;
   letter-spacing: -.045em;
   color: #f4fbff;
+  
 }
 
 .bienvenida-novva p {
@@ -67,7 +56,7 @@
 }
 
 .bienvenida-novva + .marcas {
-  padding-top: clamp(20px, 3vw, 44px);
+  padding-top: 400px;
 }
 
 @media (max-width: 700px) {
