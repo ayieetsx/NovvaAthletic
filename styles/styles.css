@@ -44,7 +44,7 @@
       font-size: 1.05rem;
     }
     main {
-      width: min(1180px, calc(100% - 36px));
+      width: calc(100% - 150px);
       margin: 0 auto 70px;
     }
     .toolbar {
@@ -73,7 +73,7 @@
     }
     .gallery {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      /*grid-template-columns: repeat(4, minmax(0, 1fr));*/
       gap: 30px;
       padding-top: clamp(24px, 7vw, 90px);
     }
@@ -145,7 +145,7 @@
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
     .portada {
-  width: 100%; /*min(1180px, calc(100% - 36px));*/
+  width: 100%; 
   min-height: 80vh;
   margin: 0 auto;
   padding: clamp(48px, 9vh, 100px) 20px 0;
@@ -186,9 +186,7 @@
   text-decoration: none;
 }
 
-.portada .pestana-tienda {
-  position: relative;
-}
+
 
 .portada .pestana-tienda::after {
   content: "";
@@ -271,23 +269,6 @@ header.portada {
   letter-spacing: -.045em;
 }
 
-.pestana-logo {
-  display: grid;
-  place-items: center;
-  width: var(--lado-logo);
-  aspect-ratio: 1;
-  overflow: hidden;
-  box-sizing: border-box;
-  padding: 4px;
-  border-radius: 1px;
-  background: #043144;
-}
-
-.pestana-logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
 
 /* Distribución de las marcas */
 .marcas {
@@ -299,8 +280,11 @@ header.portada {
 
 .grupo-marcas {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+  max-width: 900px;
+  width: 100%;
+  margin-inline: auto;
 }
 
 .marcas .marca {
@@ -310,8 +294,9 @@ header.portada {
   container-type: inline-size;
   display: grid;
   align-items: center;
-  min-height: 100px;
-  width: 100%;
+  min-height: 104px;
+  height: 104px;
+  place-items: center;
 }
 
 .marca .marca-nombre {
@@ -320,6 +305,20 @@ header.portada {
   padding-inline-start: var(--sangria, 0);
   font-size: var(--tamano-nombre, clamp(1rem, 9.35cqi, 7rem));
   line-height: 1;
+}
+
+.marca .marca-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: min(75%, 320px);
+  height: var(--alto-logo, 80px);
+  object-fit: contain;
+
+  filter: grayscale(1) invert(1);
+  mix-blend-mode: screen;
 }
 
 /* Decoración y estados de los enlaces */
@@ -360,9 +359,10 @@ header.portada {
 
 /* Breath Divinity */
 .marca--breath {
+  --alto-logo: 150px;
   background: linear-gradient(120deg, #07182e, #164c82);
   border: 1px solid #87caff;
-  border-radius: 16px;
+  border-radius: 15px;
   box-shadow: 0 0 22px #63b8ff66;
 
   color: #f2f9ff;
@@ -382,10 +382,12 @@ header.portada {
   --sombra-flecha: 0 2px 12px #f0e9e9b3;
   --borde-activo: #f3f9ff;
   --contorno-foco: 3px solid #a8deff;
+  
 }
 
 /* YoungLA */
 .marca--youngla {
+  --alto-logo: 80px;
   --alineacion: left;
   --sangria: 8.5%;
   --tamano-nombre: clamp(1rem, 7.6cqi, 5.8rem);
@@ -415,6 +417,7 @@ header.portada {
 
 /* Gymshark */
 .marca--gymshark {
+  --alto-logo: 150px;
   background: linear-gradient(110deg, #080b10, #293039);
   border: 1px solid #d1d7dc;
   border-radius: 16px;

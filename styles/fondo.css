@@ -1,0 +1,64 @@
+main.catalogo-novva {
+  margin-bottom: 0;
+}
+
+.panel-estelar {
+  --oscuridad: 62%;
+  --muted: #c4d5df;
+  position: relative;
+  isolation: isolate;
+  padding: 0 clamp(14px, 3vw, 44px);
+  background: rgb(0 0 0 / var(--oscuridad));
+  border: 1px solid rgb(195 225 255 / 20%);
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0;
+}
+
+.panel-estelar::before,
+.panel-estelar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background-repeat: repeat;
+}
+
+.panel-estelar::before {
+  background-image:
+    radial-gradient(circle at 12% 19%, #fff 0 .8px, transparent 1.6px),
+    radial-gradient(circle at 73% 66%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 41% 38%, #fff 0 .6px, transparent 1.3px);
+  background-size: 163px 193px, 251px 227px, 197px 139px;
+  opacity: .58;
+}
+
+.panel-estelar::after {
+  background-image:
+    radial-gradient(ellipse 4px 1px at 19% 72%, white, transparent),
+    radial-gradient(ellipse 1px 4px at 19% 72%, white, transparent),
+    radial-gradient(circle at 19% 72%, #fff 0 1px, #d7f1ff66 1.5px, transparent 5px),
+    radial-gradient(circle at 81% 31%, #fff 0 1px, #d7f1ff55 2px, transparent 4px);
+  background-size: 337px 277px, 337px 277px, 337px 277px, 293px 319px;
+  opacity: .75;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel-estelar::before {
+    animation: novva-titilar 6.4s ease-in-out infinite alternate;
+  }
+
+  .panel-estelar::after {
+    animation: novva-titilar 4.7s ease-in-out -2s infinite alternate-reverse;
+  }
+}
+
+@keyframes novva-titilar {
+  from { opacity: .32; }
+  to   { opacity: .85; }
+}
+
+.panel-estelar > footer {
+  padding-top: 48px;
+}

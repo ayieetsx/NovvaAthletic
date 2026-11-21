@@ -4,8 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Novva Athletic</title>
+
   <link rel="stylesheet" href="styles/styles.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@800&display=swap">
+  <link rel="stylesheet" href="styles/fondo.css">
+  <link rel="stylesheet" href="styles/portadainicio.css">
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Barlow+Condensed:wght@800&amp;display=swap"
+  >
   <!--style></style-->
 </head>
 <body>
@@ -19,56 +25,98 @@
     <!--span class="eyebrow">Select</span-->
   </header>
 
-  <main>
-    <section class="portada-inicio">
-      <h2>(portada epica monstruosa sabrosa por favor sientate en mi cara 😭)</h2>
-    </section>
-    <nav class="marcas" aria-label="Marcas de ropa">
-      <div class="grupo-marcas">
-        <a class="marca marca--breath" href="#gallery">
+  <main class="catalogo-novva">
+    <div class="panel-estelar">
+      <!-- Presentación con los cuatro logos de la tienda -->
+      <section
+        class="portada-inicio bienvenida-novva"
+        aria-labelledby="titulo-bienvenida"
+      >
+        <div
+          class="novva-logos"
+          role="group"
+          aria-label="Cuatro versiones del logo de Novva Athletic"
+        >
+          <img src="Images/Logos/LogosTienda/novva-azul-turquesa.png" alt="">
+          <img src="Images/Logos/LogosTienda/novva-crema-verde.png" alt="">
+          <img src="Images/Logos/LogosTienda/novva-morado-fucsia.png" alt="">
+          <img src="Images/Logos/LogosTienda/novva-negro-naranja.png" alt="">
+        </div>
 
-          <!--Breath Divinity-->
-          <span class="marca-nombre">Breath Divinity</span>
-          
-          <span class="marca-flecha" aria-hidden="true">↘</span>
-        </a>
+        <div>
+          <h2 id="titulo-bienvenida">¡Hola!</h2>
+          <p>¡Consulta nuestras marcas y prendas y adquiere una a traves de nuestro Whatsapp!</p>
+        </div>
+      </section>
 
-        <!--YoungILa-->
-        <a class="marca marca--youngla" href="#gallery">
-          <span class="marca-nombre">YoungIlA</span>
-          <span class="marca-flecha" aria-hidden="true">↘</span>
-        </a>
+      <nav class="marcas" aria-label="Marcas de ropa">
+        <div class="grupo-marcas">
+          <!-- Breath Divinity -->
+          <a class="marca marca--breath" href="#gallery">
+            <img
+              class="marca-logo"
+              src="Images/Logos/BreathDivinity/56916861-F0DC-449B-BA91-1B95CFCD21B7.webp"
+              alt="Breath Divinity"
+            >
+            <span class="marca-flecha" aria-hidden="true">↘</span>
+          </a>
 
-        <!-- Gymshark-->
-        <a class="marca marca--gymshark" href="#gallery">
-          <span class="marca-nombre">Gymshark</span>
-          <span class="marca-flecha" aria-hidden="true">↘</span>
-        </a>
+          <!-- YoungLA -->
+          <a class="marca marca--youngla" href="#gallery">
+            <img
+              class="marca-logo"
+              src="Images/Logos/YoungILA/4a79df2990cac2f4e747caa5754774ba.jpg"
+              alt="YoungLA"
+            >
+            <span class="marca-flecha" aria-hidden="true">↘</span>
+          </a>
 
-        <a class="marca marca--sinnombre" href="#gallery">
-          <span class="marca-nombre">SinNombre</span>
-          <span class="marca-flecha" aria-hidden="true">↘</span>
-        </a>
+          <!-- Gymshark -->
+          <a class="marca marca--gymshark" href="#gallery">
+            <img
+              class="marca-logo"
+              src="Images/Logos/Gymshark/images.png"
+              alt="Gymshark"
+            >
+            <span class="marca-flecha" aria-hidden="true">↘</span>
+          </a>
 
+          <!-- SinNombre -->
+          <a class="marca marca--sinnombre" href="#gallery">
+            <span class="marca-nombre">SinNombre</span>
+            <span class="marca-flecha" aria-hidden="true">↘</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="toolbar">
+        <h1>Breath Divinity</h1>
       </div>
-    </nav>
-    <div class="toolbar">
-      <h1>Breath Divinity</h1>
+
+      <div class="toolbar">
+        <span>Colección</span>
+        <!--button id="shuffleBtn" type="button">Mezclar ↻</button-->
+      </div>
+
+      <section
+        class="gallery"
+        id="gallery"
+        aria-label="Galería de prendas de Novva Athletic"
+      >
+        <article class="cat-card" tabindex="0">
+          <img
+            src="Images/BreathDivinity/SudaderaAzulNegro.jpg"
+            alt="Sudadera azul con negro"
+          >
+          <span>Prueba</span>
+        </article>
+      </section>
+
+      <footer>#Estilo</footer>
     </div>
-    <div class="toolbar">
-      <span>Colección</span>
-      <!--button id="shuffleBtn" type="button">Mezclar ↻</button-->
-    </div>
-    <section class="gallery" id="gallery" aria-label="Galería de prendas de Novva Athletic">
-      <article class="cat-card" tabindex="0"><img src="Images/BreathDivinity/SudaderaAzulNegro.jpg" alt="SudaderaAzulConNegro"><span>Prueba</span></article>
-      
-    </section>
   </main>
 
-
-  <footer>#Estilo</footer>
-<!-- parte de scripts, no mover de aquí -->
+  <!-- parte de scripts, no mover de aquí -->
   <script src="scripts/logic.js"></script>
-  
 </body>
 </html>
