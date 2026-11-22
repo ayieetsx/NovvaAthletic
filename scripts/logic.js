@@ -33,3 +33,17 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     observer.observe(marca);
   });
 }
+
+// funcionamiento de la logica del toolbar
+
+const head = document.querySelector("header.portada");
+function fondoBarra() {
+  const distance = Math.max(0, window.scrollY);
+  const progress = Math.min(distance / 240,1);
+  head.style.setProperty("--opacidad-barra", 0.8 * (1 - progress));
+}
+
+fondoBarra();
+window.addEventListener("scroll",
+  fondoBarra, {passive: true}
+);

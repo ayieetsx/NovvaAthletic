@@ -67,3 +67,24 @@ main.catalogo-novva {
   62%           { opacity: 1; }
   80%           { opacity: .35; }
 }
+
+body::before {
+  background-color: #07565c;
+  background-blend-mode: luminosity;
+
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body::before {
+    animation: novva-color-fondo 24s linear infinite;
+  }
+}
+
+@keyframes novva-color-fondo {
+  0%, 20% { background-color: #07565c; } /* Turquesa */
+  25%, 45% { background-color: rgb(255, 153, 0); } /* Naranja*/
+  50%, 70% { background-color: #6b018b; } /* Fucsia o morado */
+  75%, 95% {background-color: aliceblue;} /* Verde */
+  100% { background-color:#07565c} /* vuelve al primero*/
+
+}

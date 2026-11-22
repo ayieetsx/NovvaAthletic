@@ -5,34 +5,38 @@
     { id: "breath", nombre: "Breath Divinity" },
     { id: "youngla", nombre: "YoungLA" },
     { id: "gymshark", nombre: "Gymshark" },
-    { id: "sinnombre", nombre: "SinNombre" }
+    { id: "CivilRegime", nombre: "Civil Regime" }
   ];
-  const categoriasBase = ["Playeras", "Pants", "Oversize", "Hoodies", "Otros"];
 
-  // Agrega aquí una entrada por prenda. Para unisex usa ["Hombre", "Mujer"].
-  // La primera categoría indica su apartado. Puede llevar más, por ejemplo "Oversize".
+  
+  
+  // listado de todos las prendas
   const prendas = [
-
     // Comienzo marca BreathDivinity ///////////////////////////////////////////////////////////////////
 
     // { Hoodies }
 
     {
       marca: "breath",
+      nombre: "Sudadera Negra Rojo",
+      foto: "Images/BreathDivinity/SudaderaNegraRojo.jpg"
+    },
+
+    {
+      marca: "breath",
       nombre: "Sudadera azul con negro",
       foto: "Images/BreathDivinity/SudaderaAzulNegro.jpg",
       fotoTrasera: "Images/BreathDivinity/SudaderaAzulNegroAtras.jpg",
-      generos: ["Hombre"],
-      categorias: ["Hoodies"]
+
     },
     {
       marca: "breath",
       nombre: "Sudadera Blanca",
       foto: "Images/BreathDivinity/SudaderaBlanca.jpg",
       fotoTrasera: "Images/BreathDivinity/SudaderaBlancaAtras.jpg",
-      generos: ["Hombre"],
-      categorias: ["Hoodies"]
     },
+
+
 
     // { Pants }
 
@@ -40,8 +44,28 @@
       marca: "breath",
       nombre: "Pantalon Bordado Neon",
       foto: "Images/BreathDivinity/PantalonBordadoNeon.jpg",
-      generos: ["Hombre"],
-      categorias: ["Pants"]
+
+    },
+
+    {
+      marca: "breath",
+      nombre: "Pantalon negro bordado blanco",
+      foto: "Images/BreathDivinity/PantalonNegroBordadoBlanco.jpg"
+    },
+
+    {
+      marca: "breath",
+      nombre: "Pantalon Con Imagen",
+      foto: "Images/BreathDivinity/PantsNegroConImagen.jpg",
+    },
+
+    // { Camisas }
+
+    {
+      marca: "breath",
+      nombre: "Camisa Blanca",
+      foto: "Images/BreathDivinity/CamisaBlanca.jpg",
+      fotoTrasera: "Images/BreathDivinity/CamisaBlancaAtras.jpg"
     },
 
     // fin Marca BreathDivinity
@@ -53,9 +77,48 @@
       marca: "gymshark",
       nombre: "Playera Gris",
       foto: "Images/GymShark/Playera.jpg",
-      generos: ["Hombre"],
-      categorias: ["Playeras"]
+    },
+
+    // fin marca GymShark
+    // Comienzo Marca YoungLA /////////////////////////////////////////////////////////////////////////////
+
+    {
+      marca: "youngla",
+      nombre: "Esponja Negra",
+      foto: "Images/YoungLA/Esponja Negra.jpg"
+    },
+
+    {
+      marca: "youngla",
+      nombre: "NegraLA",
+      foto: "Images/YoungLA/NegraLA.jpg"
+    },
+
+    {
+      marca: "youngla",
+      nombre: "Superpoderosas #1",
+      foto: "Images/YoungLA/Superpoderosas 1.jpg"
+    },
+
+    {
+      marca: "youngla",
+      nombre: "Superpoderosas #2",
+      foto: "Images/YoungLA/Superpoderosas 2.jpg"
+    },
+
+    {
+      marca: "youngla",
+      nombre: "Trunks",
+      foto: "Images/YoungLA/Trunks.jpg"
+    },
+    //fin marca YoungLA
+
+    // Comienzo Marca Civil Regime /////////////////////////////////////////////////////////////////////////////
+    {
+      marca: "CivilRegime",
+      nombre: ""
     }
+    //fin marca Civil Regime
   ];
 
   function crear(etiqueta, clase, texto) {
@@ -107,7 +170,7 @@
     }
 
     const pie = crear("div", "prenda-pie");
-    const nombre = crear("h4", "prenda-nombre", prenda.nombre);
+    const nombre = crear("h3", "prenda-nombre", prenda.nombre);
     const mensaje = crear("button", "prenda-mensaje", "Enviar mensaje");
     mensaje.type = "button";
     mensaje.disabled = true; // Botón visual, pendiente de conectar.
@@ -147,84 +210,26 @@
   }
 
   function coleccion(marca) {
-    const inventario = prendas.filter(p => p.marca === marca.id);
-    const categorias = [...new Set([...categoriasBase, ...inventario.flatMap(p => p.categorias)])];
-    let genero = "";
-    let categoria = "";
     const seccion = crear("section", "coleccion-marca");
     seccion.id = "coleccion-" + marca.id;
     const titulo = crear("h2", "coleccion-titulo", marca.nombre);
-    titulo.id = "titulo-" + marca.id;
+    titulo.id = "titulo-" + marca.id.replace(/\s+/g, "-");
     seccion.setAttribute("aria-labelledby", titulo.id);
+    seccion.append(titulo);
 
-    const cabecera = crear("div", "coleccion-cabecera");
-    function boton(texto, clase, accion) {
-      const b = crear("button", clase, texto);
-      b.type = "button";
-      b.addEventListener("click", accion);
-      return b;
+    const inventario = prendas.filter(prenda => prenda.marca === marca.id);
+    if (!inventario.length) {
+      seccion.append(crear("p", "coleccion-estado", "Esta colección aún no tiene prendas."));
+      return seccion;
     }
-    function elegirGenero(valor) {
-      genero = genero === valor ? "" : valor;
-      actualizar();
-    }
-    const hombre = boton("Hombre", "filtro-genero hombre", () => elegirGenero("Hombre"));
-    const mujer = boton("Mujer", "filtro-genero mujer", () => elegirGenero("Mujer"));
-    cabecera.append(titulo, hombre, mujer);
-    const filtros = crear("div", "categorias-prendas");
-    filtros.setAttribute("role", "group");
-    filtros.setAttribute("aria-label", "Categorías de " + marca.nombre);
-    for (const valor of ["", ...categorias]) {
-      const b = boton(valor || "Todas", "filtro-categoria", () => {
-        categoria = valor;
-        actualizar();
-      });
-      b.dataset.categoria = valor;
-      filtros.append(b);
-    }
-    const estado = crear("p", "coleccion-estado");
-    estado.setAttribute("role", "status");
-    const borrar = boton("Quitar filtros", "quitar-filtros", () => {
-      categoria = "";
-      genero = "";
-      actualizar();
-      filtros.firstElementChild.focus();
-    });
-    const resumen = crear("div", "coleccion-resumen");
-    resumen.append(estado, borrar);
-    const resultados = crear("div", "coleccion-resultados");
-    seccion.append(cabecera, filtros, resumen, resultados);
 
-    function actualizar() {
-      hombre.setAttribute("aria-pressed", String(genero === "Hombre"));
-      mujer.setAttribute("aria-pressed", String(genero === "Mujer"));
-      for (const b of filtros.children) {
-        b.setAttribute("aria-pressed", String(b.dataset.categoria === categoria));
-      }
-      borrar.hidden = !categoria && !genero;
-      const lista = inventario.filter(p => (!genero || p.generos.includes(genero)) &&
-        (!categoria || p.categorias.includes(categoria)));
-      estado.textContent = lista.length
-        ? lista.length + (lista.length === 1 ? " prenda" : " prendas")
-        : inventario.length ? "No hay prendas con estos filtros." : "Esta colección aún no tiene prendas.";
-      for (const card of resultados.querySelectorAll(".ficha-prenda")) entrada?.unobserve(card);
-      resultados.replaceChildren();
-      const grupos = new Map();
-      for (const p of lista) {
-        const apartado = categoria || p.categorias[0] || "Otros";
-        if (!grupos.has(apartado)) {
-          const grupo = crear("section", "apartado-prendas");
-          const grid = crear("div", "rejilla-prendas");
-          grupo.append(crear("h3", "apartado-titulo", apartado), grid);
-          resultados.append(grupo);
-          grupos.set(apartado, grid);
-        }
-        const card = tarjeta(p);
-        grupos.get(apartado).append(card);
-        entrada?.observe(card);
-      }
+    const rejilla = crear("div", "rejilla-prendas");
+    for (const prenda of inventario) {
+      const ficha = tarjeta(prenda);
+      rejilla.append(ficha);
+      entrada?.observe(ficha);
     }
-    actualizar();
+    seccion.append(rejilla);
     return seccion;
   }
 
