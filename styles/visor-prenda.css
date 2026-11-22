@@ -16,7 +16,37 @@ dialog.visor-prenda {
   box-shadow: none;
 }
 .visor-prenda::backdrop { background: rgb(3 8 13 / 85%); }
-.visor-area { position: absolute; inset: 0; overflow: hidden; touch-action: none; }
+.visor-prenda[open] { display: flex; flex-direction: column; }
+.visor-area { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; }
+.visor-miniaturas:not([hidden]) {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 12px max(10px, env(safe-area-inset-bottom));
+}
+.visor-miniaturas button {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: 3px 5px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: white;
+  font: 600 .8rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.visor-miniaturas img {
+  width: clamp(48px, 8vh, 68px);
+  height: clamp(48px, 8vh, 68px);
+  box-sizing: border-box;
+  object-fit: cover;
+  border: 2px solid #ffffff50;
+  border-radius: 7px;
+}
+.visor-miniaturas [aria-pressed="true"] img { border-color: #fff; }
+.visor-miniaturas button:focus-visible { outline: 2px solid #8eeae5; }
 .visor-area.ampliada { cursor: grab; }
 .visor-area.ampliada:active { cursor: grabbing; }
 .visor-area img {

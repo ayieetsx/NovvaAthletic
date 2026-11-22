@@ -181,7 +181,7 @@
   padding: 12px 22px;
   border: 1px solid #a8deff;
   border-radius: 999px;
-  background: #09243c;
+  background: #0f538f;
   color: #f2f9ff;
   text-decoration: none;
 }
@@ -217,23 +217,20 @@ body::before {
   pointer-events: none;
 
   background:
-    /* Luces blancas: arriba a la izquierda, a la derecha y abajo */
+    
     radial-gradient(ellipse at 9% 10%, #fffffff0, transparent 17%),
     radial-gradient(ellipse at 99% 52%, #ffffffc4, transparent 18%),
     radial-gradient(ellipse at 22% 100%, #ffffff57, transparent 20%),
     radial-gradient(ellipse at 77% 0%, #ffffff52, transparent 23%),
 
-    /* Azul en el centro para suavizar las líneas detrás del texto */
     radial-gradient(ellipse 40% 85% at 50% 46%,
       #063966 12%, transparent 100%),
 
-    /* Líneas diagonales finas */
     repeating-linear-gradient(118deg,
       transparent 0 23px,
       #d5edff1c 23px 25px,
       transparent 25px 28px),
 
-    /* Reflejos azules sobre la base oscura */
     radial-gradient(ellipse at 4% 100%, #1b65ad, transparent 48%),
     radial-gradient(ellipse at 86% 0%, #3286b7, transparent 52%),
     #063966;
@@ -271,20 +268,42 @@ header.portada {
   letter-spacing: -.045em;
 }
 
+.panel-estelar > marcas {
+  row-gap: 32px;
+}
+
 .aviso-suplementos {
-  text-align: inherit;
-  justify-self: end;
-  text-align: right;
-  color: #d5edf5;
-  font-size: clamp(.8rem, 1vw, 1rem);
-  font-weight: 800;
+  display: inline-block;
+  margin: 0;
+  text-align: center;
+  color: white;
+  font-weight: 900;
+  display: inline-block;
+  margin-left: 6px;
+  padding: 3px 3px;
+  border: 1px solid white;
+  border-color: white;
+  border-radius: 30px;
+  color: #cef0f5;
+  font-size: 1.4em;
+}
+
+.marcas > .aviso-suplementos {
+  justify-self: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 0 8px;
+  border: 0;
+  border-radius: 0;
+  font-size: 1.1rem;
+  background: linear-gradient(white, white) center bottom / 70% 2px no-repeat;
 }
 header.portada {
   --opacidad-barra: 0.8;
   isolation: isolate;
 }
 
-/* degradado dibujado detrás del contenido */
 .portada .pestana-tienda {
   background: transparent;
 }
@@ -295,7 +314,7 @@ header.portada::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(110deg, #32506d, #024f70 72%, #013c55);
+  background: linear-gradient(110deg, #004d4d, #335461 72%, #002a3b);
   opacity: var(--opacidad-barra);
 }
 
@@ -411,17 +430,11 @@ header.portada::before {
   --alto-logo: 150px;
   background: linear-gradient(120deg, #07182e, #164c82);
   border: 1px solid #87caff;
-  border-radius: 15px;
+  border-radius: 10px;
   box-shadow: 0 0 22px #63b8ff66;
 
   color: #f2f9ff;
-  font-family: "Archivo Black", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  letter-spacing: .02cm;
-  text-transform: uppercase;
-  text-decoration: none;
-  text-shadow: 0 3px 8px #000000c9;
+
 
   --decoracion: radial-gradient(ellipse at 8% 105%, #2273d5, transparent 45%),
                 radial-gradient(ellipse at 85% 0%, #409ed7, transparent 42%);
@@ -442,17 +455,11 @@ header.portada::before {
   --tamano-nombre: clamp(1rem, 7.6cqi, 5.8rem);
   background: linear-gradient(115deg, #293642, #101820);
   border: 1px solid #e6ebf0;
-  border-radius: 16px;
+  border-radius: 10px;
   box-shadow: 0 0 20px #c8d9eb55;
 
   color: #ffffff;
-  font-family: "Archivo Black", sans-serif;
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: .02cm;
-  text-transform: uppercase;
-  text-decoration: none;
-  text-shadow: 0 2px 12px #fafafab3;
+
 
   --decoracion: linear-gradient(118deg, transparent 76%, #c5d7e426 76% 80%,
                 transparent 80% 81%, #d9e7f241 81% 82%, transparent 82%);
@@ -468,25 +475,17 @@ header.portada::before {
 .marca--gymshark {
   --alto-logo: 180px;
   background: linear-gradient(110deg, #080b10, #293039);
-  border: 1px solid #d1d7dc;
-  border-radius: 16px;
+  border: 1px solid #d1d7dc04;
+  border-radius: 10px;
   box-shadow: 0 0 18px #d1d7dc44;
 
-  color: #f5f5f5;
-  font-family: "Barlow Condensed", sans-serif;
-  font-weight: 800;
-  font-style: normal;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  text-shadow: 0 3px 8px #000000c9;
 
   --decoracion: none;
   --filtro-decoracion: none;
   --color-flecha: #a8deff;
   --fuente-flecha: 500 1.4rem/1 system-ui, sans-serif;
   --sombra-flecha: 0 4px 8px #e6ff06;
-  --borde-activo: #f3f9ff;
+  --borde-activo: #f3f9ff34;
   --contorno-foco: 3px solid #a8deff;
 }
 
@@ -494,25 +493,47 @@ header.portada::before {
 .marca--CivilRegime {
   --alto-logo: 140px;
   background: #14001a;
-  border: 1px solid #7cb8ff;
-  border-radius: 16px;
+  border: 1px solid #3c008b;
+  border-radius: 10px;
   box-shadow: 0 8px 48px 4px #4b99ff59;
 
   color: #fafafa;
-  font-family: "Archivo Black", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  letter-spacing: .02cm;
-  text-transform: uppercase;
-  text-decoration: none;
-  text-shadow: 0 3px 8px #000000c9;
+
 
   --decoracion: none;
   --filtro-decoracion: none;
   --color-flecha: #a8deff;
   --fuente-flecha: 500 1.4rem/1 system-ui, sans-serif;
   --sombra-flecha: 0 2px 12px #f0e9e9b3;
-  --borde-activo: #f3f9ff;
+  --borde-activo: #2c028d7c;
   --contorno-foco: 3px solid #a8deff;
+}
+
+/* lululemon */
+
+.marca--lululemon {
+  --alto-logo: 1000px;
+  background: #c40701;
+  border: 1px solid #ff7c7c;
+  border-radius: 10px;
+  box-shadow: 0 8px 48px 4px #ff000059;
+
+  --color-flecha: #fafafa;
+  --borde-activo: #ff4b4b71;
+  
+
+
+}
+
+.marca--aloyoga {
+  --alto-logo: 100px;
+  background: #6e3f18;
+  border: 1px solid #ffffff77;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px 1px #ffffff59;
+
+  color: #723b0e;
+
+  --color-flecha: #ffffff;
 }
 

@@ -10,12 +10,18 @@
       <img alt="" draggable="false">
       <p class="visor-error" role="status" hidden>No se pudo cargar esta foto.</p>
     </div>
+    <div class="visor-miniaturas" role="group" aria-label="Vistas de la prenda" hidden>
+      <button type="button" data-vista="frente"><img alt=""></button>
+      <button type="button" data-vista="espalda"><img alt=""></button>
+    </div>
     <button class="visor-cerrar" type="button" aria-label="Cerrar foto" autofocus>×</button>`;
   document.body.append(visor);
 
   const area = visor.querySelector(".visor-area");
   const foto = area.querySelector("img");
   const error = area.querySelector(".visor-error");
+  const miniaturas = visor.querySelector(".visor-miniaturas");
+  const opciones = miniaturas.querySelectorAll("button");
   const puntos = new Map();
   let nombre, frente, espalda, zoom, x, y;
   let inicioToque;
@@ -49,7 +55,17 @@
     foto.hidden = false;
     foto.alt = nombre + (trasera ? ", vista trasera" : ", vista frontal");
     foto.src = trasera ? espalda : frente;
+    for (const opcion of opciones) {
+      opcion.setAttribute("aria-pressed", String(opcion.dataset.vista === (trasera ? "espalda" : "frente")));
+    }
     dibujar();
+  }
+
+  for (const opcion of opciones) {
+    opcion.addEventListener("click", () => {
+      const trasera = opcion.dataset.vista === "espalda";
+      if (trasera !== deEspaldas) mostrarFoto(trasera);
+    });
   }
 
   for (const enlace of galeria.querySelectorAll(".prenda-foto")) {
@@ -66,10 +82,13 @@
     frente = principal.currentSrc || principal.src;
     espalda = reverso?.getAttribute("src");
     nombre = principal.alt;
-    const abrirEspalda = evento.pointerType === "mouse" && !!espalda &&
-      reverso.classList.contains("cargada") && reverso.getAttribute("aria-hidden") === "false";
+    miniaturas.hidden = !espalda;
+    if (espalda) {
+      opciones[0].querySelector("img").src = frente;
+      opciones[1].querySelector("img").src = espalda;
+    }
     visor.showModal();
-    mostrarFoto(abrirEspalda);
+    mostrarFoto(false);
   });
 
   foto.addEventListener("load", dibujar);
@@ -140,7 +159,6 @@
     const r = foto.getBoundingClientRect();
     if (!foto.hidden && (evento.clientX < r.left || evento.clientX > r.right ||
         evento.clientY < r.top || evento.clientY > r.bottom)) visor.close();
-    else if (espalda) mostrarFoto(!deEspaldas);
   });
   area.addEventListener("lostpointercapture", evento => {
     puntos.delete(evento.pointerId);
