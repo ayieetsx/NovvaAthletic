@@ -1,2 +1,2 @@
-# ClothingShop
-brother's friend, wants a shop so I have to do all the stuff 
+# Tienda de ropa
+Git está conectado con la tienda, todo cambio está sincronizado.
