@@ -52,6 +52,7 @@
   pointer-events: none;
 }
 
+
 .ficha-prenda.seleccionada .foto-trasera.cargada { opacity: 1; }
 .ficha-prenda::after { pointer-events: none; }
 .prenda-pie {
@@ -130,8 +131,6 @@
 .coleccion-estado:empty { margin: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-
   .coleccion-genero:enabled::after { animation: salto-flecha-genero 2.5s ease-in-out infinite; }
   @keyframes salto-flecha-genero {
     0%, 88%, 100% { transform: translateY(0) rotate(45deg); }
@@ -160,8 +159,8 @@
   min-width: 19px;
   padding: 2px 4px;
   border-radius: 99px;
-  background: #b9eeeb;
-  color: #0a2530;
+  background: #004e37;
+  color: #ffffff;
   font: 700 12px/15px system-ui, sans-serif;
 }
 .ficha-prenda .prenda-agregar {
@@ -185,9 +184,9 @@
   max-height: 85dvh;
   margin: auto;
   padding: 20px;
-  border: 1px solid #7f9da7;
+  border: 0px solid #7f9da7;
   border-radius: 16px;
-  background: #0c202c;
+  background: #0c202c0c;
   color: #f3faff;
 }
 #lista-pedidos::backdrop, #consulta-pedido::backdrop { background: #03111bcb; }

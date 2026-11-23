@@ -564,8 +564,21 @@ header.portada::before {
 .marca--Dfyne {
   --alto-logo: 200px;
   background: #004d4d;
+  border: 1px solid #066c9b8a;
+  border-radius: 10px;
 
-  --color-flecha: #ffffff
+  --color-flecha: #ffffff;
+  --borde-activo: #01505e;
+}
+
+.marca--nike {
+  --alto-log: 100px;
+  background: #000000;
+  border: 1px solid #ffffff54;
+  border-radius: 10px;
+
+  --borde-activo: #fafafa;
+  --color-flecha: #fafafa;
 }
 
 /* Nike */
