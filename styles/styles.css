@@ -323,8 +323,28 @@ header.portada::before {
   opacity: var(--opacidad-barra);
 }
 
+/* Luz del título, al ritmo de los cuatro banners. */
 .portada .pestana-tienda h1 {
-  color: #fcfcfc;
+  --luz-turquesa: 0 0 7px #4ae0d580, 0 0 20px #16beb877;
+  --luz-ambar: 0 0 7px #ffb55d80, 0 0 20px #f8903777;
+  --luz-violeta: 0 0 7px #dfa5ff80, 0 0 20px #c66df277;
+  --luz-hielo: 0 0 7px #b2e9ff80, 0 0 20px #7cbff077;
+  --sombra-letras: 0 2px 3px #081723e6;
+  color: #e1fffc;
+  text-shadow: var(--sombra-letras), var(--luz-turquesa);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portada .pestana-tienda h1 {
+    animation: novva-luz-titulo 24s ease-in-out infinite;
+  }
+}
+
+@keyframes novva-luz-titulo {
+  0%, 20%, 100% { color: #e1fffc; text-shadow: var(--sombra-letras), var(--luz-turquesa); }
+  25%, 45% { color: #fff1da; text-shadow: var(--sombra-letras), var(--luz-ambar); }
+  50%, 70% { color: #f6e6ff; text-shadow: var(--sombra-letras), var(--luz-violeta); }
+  75%, 95% { color: #edf9ff; text-shadow: var(--sombra-letras), var(--luz-hielo); }
 }
 
 @media (max-width: 620px) {
@@ -525,6 +545,8 @@ header.portada::before {
 
 }
 
+/* aloyoga */
+
 .marca--aloyoga {
   --alto-logo: 100px;
   background: #6e3f18;
@@ -536,4 +558,15 @@ header.portada::before {
 
   --color-flecha: #ffffff;
 }
+
+/* Dfyne */
+
+.marca--Dfyne {
+  --alto-logo: 200px;
+  background: #004d4d;
+
+  --color-flecha: #ffffff
+}
+
+/* Nike */
 

@@ -7,7 +7,9 @@
     { id: "gymshark", nombre: "Gymshark" },
     { id: "CivilRegime", nombre: "Civil Regime" },
     { id: "lulu", nombre: "Lululemon" },
-    { id: "aloyoga", nombre: "AloYoga" }
+    { id: "aloyoga", nombre: "AloYoga" },
+    { id: "dfyne", nombre: "DFYNE" },
+    { id: "nike", nombre: "Nike" }
   ];
 
   
@@ -21,6 +23,7 @@
     {
       marca: "breath",
       nombre: "Sudadera Negra Rojo",
+      genero: "hombre",
       foto: "Images/BreathDivinity/SudaderaNegraRojo.jpg"
     },
 
@@ -35,6 +38,7 @@
     {
       marca: "breath",
       nombre: "Sudadera Blanca",
+      genero: "hombre",
       foto: "Images/BreathDivinity/SudaderaBlanca.jpg",
       fotoTrasera: "Images/BreathDivinity/SudaderaBlancaAtras.jpg",
     },
@@ -46,6 +50,7 @@
     {
       marca: "breath",
       nombre: "Pantalon Bordado Neon",
+      genero: "hombre",
       foto: "Images/BreathDivinity/PantalonBordadoNeon.jpg",
 
     },
@@ -53,12 +58,14 @@
     {
       marca: "breath",
       nombre: "Pantalon negro bordado blanco",
+      genero: "hombre",
       foto: "Images/BreathDivinity/PantalonNegroBordadoBlanco.jpg"
     },
 
     {
       marca: "breath",
       nombre: "Pantalon Con Imagen",
+      genero: "hombre",
       foto: "Images/BreathDivinity/PantsNegroConImagen.jpg",
     },
 
@@ -67,10 +74,17 @@
     {
       marca: "breath",
       nombre: "Camisa Blanca",
+      genero: "hombre",
       foto: "Images/BreathDivinity/CamisaBlanca.jpg",
       fotoTrasera: "Images/BreathDivinity/CamisaBlancaAtras.jpg"
     },
 
+    {
+      marca: "breath",
+      nombre: "Playera verde olivo",
+      genero: "hombre",
+      foto: "Images/BreathDivinity/CamisaVerde.jpg"
+    },
     // fin Marca BreathDivinity
 
 
@@ -79,9 +93,34 @@
     {
       marca: "gymshark",
       nombre: "Playera Gris",
+      genero: "hombre",
       foto: "Images/GymShark/Playera.jpg",
     },
 
+    {
+      marca: "gymshark",
+      nombre: "Chamarra entallada con capucha",
+      genero: "mujer",
+      foto: "Images/GymShark/Chamarra1.jpg"
+    },
+    {
+      marca: "gymshark",
+      nombre: "Conjunto de top y short fruncidos",
+      genero: "mujer",
+      foto: "Images/GymShark/ConjuntoDeportivo.jpg"
+    },
+    {
+      marca: "gymshark",
+      nombre: "Conjunto negro de sudadera y pants",
+      genero: "mujer",
+      foto: "Images/GymShark/ConjuntoPantsSudadera.jpg"
+    },
+    {
+      marca: "gymshark",
+      nombre: "Conjunto rosa de sudadera y pants",
+      genero: "mujer",
+      foto: "Images/GymShark/ConjuntoPantsSudaderaRosa.jpg"
+    },
     // fin marca GymShark
     // Comienzo Marca YoungLA /////////////////////////////////////////////////////////////////////////////
 
@@ -95,25 +134,102 @@
     {
       marca: "youngla",
       nombre: "NegraLA",
+      genero: "hombre",
       foto: "Images/YoungLA/CamisaNegraLA.jpg"
     },
 
     {
       marca: "youngla",
       nombre: "Camisa Manga Larga Batman",
+      genero: "hombre",
       foto: "Images/YoungLA/CamisaMangaLargaBatman.jpg"
     },
 
     {
       marca: "youngla",
       nombre: "Camisa Batman",
+      genero: "hombre",
       foto: "Images/YoungLA/CamisaBatman.jpg"
     },
 
     {
       marca: "youngla",
       nombre: "Camisa Blanca",
+      genero: "hombre",
       foto: "Images/YoungLA/CamisaBlancaNegra.jpg"
+    },
+    {
+      marca: "youngla",
+      nombre: "Playera negra de entrenamiento",
+      genero: "hombre",
+      foto: "Images/YoungLA/CamisaNegraSLA.jpg"
+    },
+    {
+      marca: "youngla",
+      nombre: "Playera negra con estampado espartano",
+      genero: "hombre",
+      foto: "Images/YoungLA/CamisaSpartana.jpg"
+    },
+    {
+      marca: "youngla",
+      nombre: "Playera blanca de Superman",
+      genero: "hombre",
+      foto: "Images/YoungLA/CamisaSupermanBlanca.jpg"
+    },
+    {
+      marca: "youngla",
+      nombre: "Playera deslavada con logo YoungLA",
+      genero: "hombre",
+      foto: "Images/YoungLA/CamisaYoungLA.jpg"
+    },
+    {
+      marca: "youngla",
+      nombre: "Playera sin mangas de Superman",
+      genero: "hombre",
+      foto: "Images/YoungLA/Roja Superman.jpg"
+    },
+    {
+      marca: "youngla",
+      nombre: "Chamarra rosa con capucha",
+      genero: "mujer",
+      foto: "Images/YoungLA/Chamarra.jpg"
+    },
+    {
+      marca: "youngla",
+      nombre: "Chamarra blanca con capucha",
+      genero: "mujer",
+      foto: "Images/YoungLA/Chamarra2.jpg"
+    },
+    {
+      marca: "youngla",
+      nombre: "Pants azules con franjas blancas",
+      genero: "hombre",
+      foto: "Images/YoungLA/PantsAzules.jpg"
+    },
+    {
+      marca: "youngla",
+      nombre: "Pants claros con estampado",
+      genero: "hombre",
+      foto: "Images/YoungLA/PantsBordadoLA.jpg"
+    },
+    {
+      marca: "youngla",
+      nombre: "Pants negros con franjas blancas",
+      genero: "hombre",
+      foto: "Images/YoungLA/PantsLA.jpg"
+    },
+    {
+      marca: "youngla",
+      nombre: "Pants negros de Nezuko",
+      genero: "hombre",
+      foto: "Images/YoungLA/PantsNezuko.jpg"
+    },
+    {
+      marca: "youngla",
+      nombre: "Sudadera negra de Baki",
+      genero: "hombre",
+      foto: "Images/YoungLA/SudaderaBaki.jpg",
+      fotoTrasera: "Images/YoungLA/SudaderaBakiTrasera.jpg"
     },
     //fin marca YoungLA
 
@@ -123,6 +239,19 @@
       nombre: "Esponja Color Negra",
       genero: "hombre",
       foto: "Images/CivilRegime/EsponjaNegra.jpg"
+    },
+    {
+      marca: "CivilRegime",
+      nombre: "Playera negra de Trunks",
+      genero: "hombre",
+      foto: "Images/CivilRegime/Trunks.jpg"
+    },
+    {
+      marca: "CivilRegime",
+      nombre: "Playera de Las Chicas Superpoderosas",
+      genero: "hombre",
+      foto: "Images/CivilRegime/Superpoderosas 1.jpg",
+      fotoTrasera: "Images/CivilRegime/Superpoderosas 2.jpg"
     },
     //fin marca Civil Regime
 
@@ -139,7 +268,7 @@
       marca: "aloyoga",
       nombre: "Chamarra Rosa Alo",
       genero: "mujer",
-      foto: "Images/Aloyoga/ChamarraRosa.jpg"
+      foto: "Images/AloYoga/ChamarraRosa.jpg"
     },
 
     
@@ -147,7 +276,7 @@
       marca: "aloyoga",
       nombre: "Conjunto Azul Marino",
       genero: "mujer",
-      foto: "Images/Aloyoga/Conjunto1.jpg"
+      foto: "Images/AloYoga/Conjunto1.jpg"
     },
 
     
@@ -155,7 +284,7 @@
       marca: "aloyoga",
       nombre: "Conjunto Gris",
       genero: "mujer",
-      foto: "Images/Aloyoga/Conjunto2.jpg"
+      foto: "Images/AloYoga/Conjunto2.jpg"
     },
 
     
@@ -163,58 +292,142 @@
       marca: "aloyoga",
       nombre: "Conjunto Celeste",
       genero: "mujer",
-      foto: "Images/Aloyoga/ConjuntoCeleste.jpg"
+      foto: "Images/AloYoga/ConjuntoCeleste.jpg"
     },
     
     {
       marca: "aloyoga",
       nombre: "Conjunto Azul",
       genero: "mujer",
-      foto: "Images/Aloyoga/ConjuntoCeleste1.jpg"
+      foto: "Images/AloYoga/ConjuntoCeleste1.jpg"
     },
     
     {
       marca: "aloyoga",
       nombre: "Conjunto Crema",
       genero: "mujer",
-      foto: "Images/Aloyoga/ConjuntoCrema.jpg"
+      foto: "Images/AloYoga/ConjuntoCrema.jpg"
     },
     
     {
       marca: "aloyoga",
       nombre: "Conjunto Azul Marino 2",
       genero: "mujer",
-      foto: "Images/Aloyoga/ConjuntoMarino.jpg"
+      foto: "Images/AloYoga/ConjuntoMarino.jpg"
     },
     
     {
       marca: "aloyoga",
       nombre: "Conjunto Negro",
       genero: "mujer",
-      foto: "Images/Aloyoga/ConjuntoNegro.jpg"
+      foto: "Images/AloYoga/ConjuntoNegro.jpg"
     },
     
     {
       marca: "aloyoga",
       nombre: "Conjunto Negro 2",
       genero: "mujer",
-      foto: "Images/Aloyoga/ConjuntoNegro2.jpg"
+      foto: "Images/AloYoga/ConjuntoNegro2.jpg"
     },
     
     {
       marca: "aloyoga",
       nombre: "Conjunto Rosa",
       genero: "mujer",
-      foto: "Images/Aloyoga/ConjuntoRosa.jpg"
+      foto: "Images/AloYoga/ConjuntoRosa.jpg"
     },
 
 
     // fin marca AloYoga
-    // Comienzo Marca lululemon ///////////////////////////////////////////////////////////////////////////////////
+    // lululemon
+    {
+      marca: "lulu",
+      nombre: "Chamarra con capucha en azul y negro",
+      genero: "mujer",
+      foto: "Images/lululemon/chamarra1.jpg"
+    },
+    {
+      marca: "lulu",
+      nombre: "Chamarra con cierre en crema y azul grisáceo",
+      genero: "mujer",
+      foto: "Images/lululemon/chamarra2.jpg"
+    },
+    {
+      marca: "lulu",
+      nombre: "Chamarra negra con cierre",
+      genero: "mujer",
+      foto: "Images/lululemon/Chamarra3.jpg"
+    },
+    {
+      marca: "lulu",
+      nombre: "Conjunto de top y short color ciruela",
+      genero: "mujer",
+      foto: "Images/lululemon/Conjunto1.jpg"
+    },
+    {
+      marca: "lulu",
+      nombre: "Conjunto de top y short celeste",
+      genero: "mujer",
+      foto: "Images/lululemon/Conjunto2.jpg"
+    },
 
+    // Dfyne
+    {
+      marca: "dfyne",
+      nombre: "Chamarra verde olivo con cierre",
+      genero: "mujer",
+      foto: "Images/Dfyne/ChamarraVerde.jpg"
+    },
+    {
+      marca: "dfyne",
+      nombre: "Conjunto color arena con ribetes claros",
+      genero: "mujer",
+      foto: "Images/Dfyne/Conjunto Creama.jpg"
+    },
+    {
+      marca: "dfyne",
+      nombre: "Conjunto azul de top y leggings",
+      genero: "mujer",
+      foto: "Images/Dfyne/ConjuntoAzul.jpg"
+    },
+    {
+      marca: "dfyne",
+      nombre: "Conjunto blanco de top y leggings",
+      genero: "mujer",
+      foto: "Images/Dfyne/ConjuntoBlanco.jpg"
+    },
+    {
+      marca: "dfyne",
+      nombre: "Conjunto de tirantes en varios colores",
+      genero: "mujer",
+      foto: "Images/Dfyne/ConjuntoDfyne.jpg"
+    },
+    {
+      marca: "dfyne",
+      nombre: "Conjunto rosa y fucsia",
+      genero: "mujer",
+      foto: "Images/Dfyne/ConjuntoRosa.jpg"
+    },
+    {
+      marca: "dfyne",
+      nombre: "Conjunto gris de chamarra y leggings",
+      genero: "mujer",
+      foto: "Images/Dfyne/Conjuntogris.jpg"
+    },
+    {
+      marca: "dfyne",
+      nombre: "Conjunto de top crema y leggings beige",
+      genero: "mujer",
+      foto: "Images/Dfyne/CremaCremaSuave.jpg"
+    },
 
-
-    // fin marca AloYoga
+    // Nike
+    {
+      marca: "nike",
+      nombre: "Conjunto azul marino con franjas celestes",
+      genero: "mujer",
+      foto: "Images/Nike/ConjuntoAzul.jpg"
+    },
   ];
 
 
@@ -250,9 +463,10 @@
 
   function tarjeta(prenda) {
     const card = crear("article", "cat-card ficha-prenda");
+    card.dataset.idPrenda = prenda.foto; // Clave que ya usan las listas guardadas.
     const abrir = crear("button", "prenda-foto");
     abrir.type = "button";
-    abrir.setAttribute("aria-label", "Ver opción de mensaje para " + prenda.nombre);
+    abrir.setAttribute("aria-label", "Ampliar foto de " + prenda.nombre);
     abrir.setAttribute("aria-expanded", "false");
     const imagen = crear("img");
     imagen.src = prenda.foto;
@@ -274,10 +488,10 @@
     const nombre = crear("h3", "prenda-nombre", prenda.nombre);
     const mensaje = crear("button", "prenda-mensaje", "¡Me interesa!");
     mensaje.type = "button";
-    mensaje.disabled = false; 
-    mensaje.hidden = true;
+    const agregar = crear("button", "prenda-agregar", "Agregar a mi lista");
+    agregar.type = "button";
     pie.append(nombre, mensaje);
-    card.append(abrir, pie);
+    card.append(abrir, agregar, pie);
 
     function mostrar(visible) {
       card.classList.toggle("seleccionada", visible);
@@ -285,7 +499,6 @@
         if (visible && !trasera.hasAttribute("src")) trasera.src = prenda.fotoTrasera;
         trasera.setAttribute("aria-hidden", String(!visible));
       }
-      mensaje.hidden = !visible;
       abrir.setAttribute("aria-expanded", String(visible));
     }
 

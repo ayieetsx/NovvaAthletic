@@ -24,6 +24,13 @@
         <img src="Images/Logo.png" alt="">
       </div>
       <h1>Novva Athletic</h1>
+      <button type="button" id="abrir-lista" aria-label="Mi lista, 0 prendas" aria-haspopup="dialog" title="Mi lista">
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M4 7.5h16l1 14H3l1-14Z" stroke-linejoin="round"/>
+          <path d="M8 9V6a4 4 0 0 1 8 0v3" stroke-linecap="round"/>
+        </svg>
+        <span id="cuenta-lista" aria-hidden="true">0</span>
+      </button>
       
     </div>
     <!--span class="eyebrow">Select</span-->
@@ -81,22 +88,31 @@
           </a>
 
           <!-- Civil Regime -->
-          <a class="marca marca--CivilRegime" href="#coleccion-Civil Regime">
+          <a class="marca marca--CivilRegime" href="#coleccion-CivilRegime">
             <img class="marca-logo" src="Images/CivilRegime/Logo.webp" alt="Civil Regime">
             
             <span class="marca-flecha" aria-hidden="true">↘</span>
           </a>
-
-          <a class="marca marca--lululemon" href="#colleccion-lululemon">
+          <!-- lululemon -->
+          <a class="marca marca--lululemon" href="#coleccion-lulu">
             <img class="marca-logo" src="Images/Logos/lululemon/lululemon-1.jpg" alt="Lululemon">
             <span class="marca-flecha" aria-hidden="true">↘</span>
           </a>
-
+          <!-- aloyoga -->
           <a class="marca marca--aloyoga" href="#coleccion-aloyoga">
-            <img class="marca-logo" src="Images/Logos/AloYoga/976a6eece62d28addbca1e524d0061d0.jpg">
+            <img class="marca-logo" src="Images/Logos/AloYoga/976a6eece62d28addbca1e524d0061d0.jpg" alt="AloYoga">
             <span class="marca-flecha" aria-hidden="true">↘</span>
           </a>
-
+          <!-- Dfyne -->
+           <a class="marca marca--Dfyne" href="#coleccion-Dfyne">
+            <img class="marca-logo" src="Images/Logos/Dfyne/images.png">
+            <span class="marca-flecha" aria-hidden="true">↘</span>
+           </a>
+          <!-- Nike -->
+           <a class="marca marca--nike" href="#coleccion-nike">
+            <img class="marca-logo" src="Images/Logos/Nike/Logo_nike_principal.jpg">
+            <span class="marca-flecha" aria-hidden="true">↘</span>
+           </a>
         </div>
         <p class="aviso-suplementos">¡Suplementos<span> Próximanente!</span></p>
       </nav>
@@ -107,9 +123,34 @@
     </div>
   </main>
 
+  <dialog id="lista-pedidos" aria-labelledby="titulo-lista">
+    <div class="lista-cabecera">
+      <h2 id="titulo-lista">Mi lista</h2>
+      <button type="button" id="cerrar-lista" aria-label="Cerrar lista" autofocus>×</button>
+    </div>
+    <ul id="renglones-lista"></ul>
+    <p id="lista-vacia">Tu lista está vacía. Agrega una prenda para empezar.</p>
+    <div id="acciones-lista" hidden>
+      <p>¿Todo listo? ¡Envíanos un mensaje y te ayudaremos con tu lista!</p>
+      <button type="button" id="enviar-lista">Enviar mensaje</button>
+    </div>
+  </dialog>
+  <dialog id="consulta-pedido" aria-labelledby="titulo-consulta">
+    <div class="lista-cabecera">
+      <h2 id="titulo-consulta">Consultar por WhatsApp</h2>
+      <button type="button" id="cerrar-consulta" aria-label="Cerrar consulta" autofocus>×</button>
+    </div>
+    <p id="estado-pedido" role="status"></p>
+    <button type="button" id="compartir-fotos" hidden>Compartir JPG</button>
+    <div id="envio-manual" hidden>
+      <ul id="descargas-pedido"></ul>
+      <a id="abrir-whatsapp" target="_blank" rel="noopener noreferrer">Abrir WhatsApp con el mensaje</a>
+    </div>
+  </dialog>
   <!-- parte de scripts, no mover de aquí -->
   <script src="scripts/logic.js"></script>
   <script src="scripts/colecciones.js"></script>
   <script src="scripts/visor-prenda.js"></script>
+  <script src="scripts/pedidos.js"></script>
 </body>
 </html>

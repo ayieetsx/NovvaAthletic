@@ -130,9 +130,102 @@
 .coleccion-estado:empty { margin: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
   .coleccion-genero:enabled::after { animation: salto-flecha-genero 2.5s ease-in-out infinite; }
   @keyframes salto-flecha-genero {
     0%, 88%, 100% { transform: translateY(0) rotate(45deg); }
     94% { transform: translateY(-3px) rotate(45deg); }
   }
 }
+
+/* Pedidos y lista de prendas */
+.portada .pestana-tienda #abrir-lista {
+  justify-self: end;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: #00101ade;
+  color: #fff;
+  border-radius: 12px;
+  cursor: pointer;
+}
+#cuenta-lista {
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  min-width: 19px;
+  padding: 2px 4px;
+  border-radius: 99px;
+  background: #b9eeeb;
+  color: #0a2530;
+  font: 700 12px/15px system-ui, sans-serif;
+}
+.ficha-prenda .prenda-agregar {
+  z-index: 3;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  max-width: calc(100% - 12px);
+  padding: 7px 9px;
+  color: white;
+  border: 1px solid #ffffff80;
+  background: #10232fea;
+  border-radius: 99px;
+  font: 650 .75rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.prenda-mensaje { cursor: pointer; }
+#lista-pedidos, #consulta-pedido {
+  box-sizing: border-box;
+  width: min(440px, calc(100% - 24px));
+  max-height: 85dvh;
+  margin: auto;
+  padding: 20px;
+  border: 1px solid #7f9da7;
+  border-radius: 16px;
+  background: #0c202c;
+  color: #f3faff;
+}
+#lista-pedidos::backdrop, #consulta-pedido::backdrop { background: #03111bcb; }
+html:has(#lista-pedidos[open], #consulta-pedido[open]) { overflow: hidden; }
+.lista-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lista-cabecera h2 { margin: 0; font-size: 1.4rem; }
+#lista-pedidos button, #consulta-pedido button, #abrir-whatsapp {
+  border: 1px solid #809da8;
+  border-radius: 10px;
+  background: #123342;
+  color: white;
+  padding: 8px 12px;
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+}
+#lista-pedidos #enviar-lista, #consulta-pedido #compartir-fotos, #abrir-whatsapp {
+  background: #c3f6ed;
+  color: #123039;
+  font-weight: 700;
+}
+#renglones-lista { padding: 0; list-style: none; }
+#renglones-lista img { width: 46px; height: 56px; object-fit: cover; border-radius: 6px; }
+#renglones-lista li {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #ffffff26;
+}
+#acciones-lista p, #estado-pedido { line-height: 1.45; }
+#elegir-numero { margin-block: .75rem; }
+#descargas-pedido { padding-left: 20px; line-height: 1.8; }
+#descargas-pedido a { color: #b6e8f0; }
+#abrir-whatsapp { display: inline-block; text-decoration: none; }
