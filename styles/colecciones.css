@@ -35,12 +35,9 @@
   padding: 0;
   cursor: pointer;
 }
-.colecciones { --color-seleccion: #ffffff; }
-
-.ficha-prenda.seleccionada,
-.ficha-prenda:focus-within {
-  outline: 3px solid var(--color-seleccion);
-  outline-offset: 3px;
+.ficha-prenda:has(.prenda-foto:focus-visible) .prenda-nombre {
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
 .ficha-prenda .prenda-foto:focus-visible { outline: none; }

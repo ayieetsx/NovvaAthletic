@@ -130,18 +130,25 @@
       justify-items: center;
       gap: 14px;
       padding: 32px 20px;
-      color: #ecf9ff;
+      color: #ffffff;
     }
     .pie-texto {
       margin: 0;
-      font-family: "Barlow Condensed", system-ui, sans-serif;
-      font-size: clamp(1.5rem, 3vw, 2.25rem);
-      font-weight: 800;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: clamp(1rem, 1vw, 2rem);
+      font-weight: 400;
       letter-spacing: .09em;
-      line-height: 1.1;
+      line-height: 1;
       text-align: center;
-      text-transform: uppercase;
-      text-shadow: 0 2px 12px #76d7ff33;
+      text-shadow: 0 1px 12px #000000f8;
+    }
+
+    .pie-subtexto {
+      margin: 6px 0 0;
+      font-size: .875rem;
+      line-height: 1.4;
+      text-align: center;
+      color: #c6d7e0;
     }
     .pie-redes {
       display: flex;
