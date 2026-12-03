@@ -17,7 +17,6 @@
   <!--style></style-->
   <link rel="stylesheet" href="styles/colecciones.css">
   <style>
-    /* La portada y las marcas usan grid; hidden debe ocultarlas también. */
     .panel-estelar > [hidden], #gallery > [hidden] { display: none; }
     .volver-marcas {
       display: inline-block;
@@ -69,7 +68,7 @@
       <nav id="marcas" class="marcas" aria-label="Marcas de ropa">
         <div class="grupo-marcas">
           <!-- Breath Divinity -->
-          <a class="marca marca--breath" href="#coleccion-breath">
+          <a class="marca marca--breath" href="#/marcas/breath">
             <img
               class="marca-logo"
               src="Images/Logos/BreathDivinity/56916861-F0DC-449B-BA91-1B95CFCD21B7.webp"
@@ -89,7 +88,7 @@
           </a>
 
           <!-- Gymshark -->
-          <a class="marca marca--gymshark" href="#coleccion-gymshark">
+          <a class="marca marca--gymshark" href="#/marcas/gymshark">
             <img
               class="marca-logo"
               src="Images/Logos/Gymshark/images.png"
@@ -99,28 +98,28 @@
           </a>
 
           <!-- Civil Regime -->
-          <a class="marca marca--CivilRegime" href="#coleccion-CivilRegime">
+          <a class="marca marca--CivilRegime" href="#/marcas/CivilRegime">
             <img class="marca-logo" src="Images/CivilRegime/Logo.webp" alt="Civil Regime">
             
             <span class="marca-flecha" aria-hidden="true">↘</span>
           </a>
           <!-- lululemon -->
-          <a class="marca marca--lululemon" href="#coleccion-lulu">
+          <a class="marca marca--lululemon" href="#/marcas/lulu">
             <img class="marca-logo" src="Images/Logos/lululemon/lululemon-1.jpg" alt="Lululemon">
             <span class="marca-flecha" aria-hidden="true">↘</span>
           </a>
           <!-- aloyoga -->
-          <a class="marca marca--aloyoga" href="#coleccion-aloyoga">
+          <a class="marca marca--aloyoga" href="#/marcas/aloyoga">
             <img class="marca-logo" src="Images/Logos/AloYoga/976a6eece62d28addbca1e524d0061d0.jpg" alt="AloYoga">
             <span class="marca-flecha" aria-hidden="true">↘</span>
           </a>
           <!-- Dfyne -->
-           <a class="marca marca--Dfyne" href="#coleccion-dfyne">
-            <img class="marca-logo" src="Images/Logos/Dfyne/images.png">
+           <a class="marca marca--Dfyne" href="#/marcas/dfyne">
+            <img class="marca-logo" src="Images/Logos/Dfyne/images.png" alt="DFYNE">
             <span class="marca-flecha" aria-hidden="true">↘</span>
            </a>
           <!-- Nike -->
-           <a class="marca marca--nike" href="#coleccion-nike">
+           <a class="marca marca--nike" href="#/marcas/nike">
             <img class="marca-logo" src="Images/Logos/Nike/Logo_nike_principal.jpg" alt="nike">
             <span class="marca-flecha" aria-hidden="true">↘</span>
            </a>
@@ -129,9 +128,21 @@
       </nav>
 
       <a class="volver-marcas" href="#marcas" hidden>← Volver a marcas</a>
-      <div class="colecciones" id="gallery" aria-label="Colecciones por marca"></div>
+      <div class="colecciones" id="gallery" aria-label="Colecciones por marca" hidden></div>
 
-      <footer>#Estilo</footer>
+      <footer class="pie-tienda">
+        <p class="pie-texto">Novva Athletic</p>
+        <div class="pie-redes">
+          <a class="pie-icono" data-red="instagram" aria-label="Instagram">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="17.5" cy="6.7" r="1.2" fill="currentColor"/>
+            </svg>
+          </a>
+          <a class="pie-icono" data-red="otro" aria-label="Otro enlace de Novva Athletic"></a>
+        </div>
+      </footer>
     </div>
   </main>
 
@@ -164,40 +175,50 @@
   <script src="scripts/colecciones.js"></script>
   <script src="scripts/visor-prenda.js"></script>
   <script src="scripts/pedidos.js"></script>
-  <!-- Ejemplo de navegación por vistas: YoungLA -->
+  <!-- Navegación entre la portada y las colecciones por marca -->
   <script>
     (() => {
       const marcas = document.getElementById("marcas");
       const portada = document.querySelector(".bienvenida-novva");
       const volver = document.querySelector(".volver-marcas");
-      const boton = marcas.querySelector(".marca--youngla");
-      const coleccion = document.getElementById("coleccion-youngla");
-      const secciones = document.querySelectorAll("#gallery > .coleccion-marca");
+      const galeria = document.getElementById("gallery");
+      const secciones = galeria.querySelectorAll(".coleccion-marca");
+      const enlaces = Array.from(marcas.querySelectorAll("a.marca"));
       const tituloInicio = document.title;
+      let ultimoBoton;
 
       function mostrarVista() {
-        const enYoungLA = location.hash === boton.hash;
-        const estabaEnYoungLA = !volver.hidden;
-        portada.hidden = marcas.hidden = enYoungLA;
-        volver.hidden = !enYoungLA;
-        for (const seccion of secciones) {
-          seccion.hidden = enYoungLA && seccion !== coleccion;
-        }
-        document.title = enYoungLA ? "YoungLA · " + tituloInicio : tituloInicio;
+        
+        const ruta = location.hash.replace(/^#coleccion-/, "#/marcas/");
+        const boton = enlaces.find(enlace => enlace.hash === ruta);
+        const seccion = boton && document.getElementById("coleccion-" + ruta.slice("#/marcas/".length));
+        const enColeccion = Boolean(seccion);
 
-        if (enYoungLA) {
-          const titulo = coleccion.querySelector("h2");
+        portada.hidden = marcas.hidden = enColeccion;
+        volver.hidden = galeria.hidden = !enColeccion;
+        for (const coleccion of secciones) {
+          coleccion.hidden = coleccion !== seccion;
+        }
+
+        if (enColeccion) {
+          ultimoBoton = boton;
+          const titulo = seccion.querySelector("h2");
+          document.title = titulo.textContent + " · " + tituloInicio;
           titulo.tabIndex = -1;
           titulo.focus({ preventScroll: true });
           window.scrollTo({ top: 0, behavior: "instant" });
-        } else if (estabaEnYoungLA && (!location.hash || location.hash === "#marcas")) {
-          boton.focus({ preventScroll: true });
-          boton.scrollIntoView({ block: "center", behavior: "instant" });
+        } else {
+          document.title = tituloInicio;
+          if (ultimoBoton) {
+            ultimoBoton.focus({ preventScroll: true });
+            ultimoBoton.scrollIntoView({ block: "center", behavior: "instant" });
+            ultimoBoton = null;
+          }
         }
       }
 
       window.addEventListener("hashchange", mostrarVista);
-      mostrarVista(); // También funciona si abres el enlace de YoungLA directamente.
+      mostrarVista();
     })();
   </script>
 </body>

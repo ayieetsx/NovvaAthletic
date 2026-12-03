@@ -1,3 +1,18 @@
+// Cambia aqui los destinos de los botones del pie de pagina.
+const ENLACES_PIE = {
+  instagram: "https://www.instagram.com/",
+  otro: ""
+};
+
+for (const boton of document.querySelectorAll(".pie-redes [data-red]")) {
+  const destino = ENLACES_PIE[boton.dataset.red]?.trim();
+  if (destino) {
+    boton.href = destino;
+  } else {
+    boton.setAttribute("aria-hidden", "true");
+  }
+}
+
 const gallery = document.getElementById("gallery");
 const duratioN = 500;
 
