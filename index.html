@@ -16,6 +16,17 @@
   >
   <!--style></style-->
   <link rel="stylesheet" href="styles/colecciones.css">
+  <style>
+    /* La portada y las marcas usan grid; hidden debe ocultarlas también. */
+    .panel-estelar > [hidden], #gallery > [hidden] { display: none; }
+    .volver-marcas {
+      display: inline-block;
+      margin: 16px 0;
+      padding: 10px 4px;
+      color: #e4faff;
+      font-weight: 700;
+    }
+  </style>
 </head>
 <body>
   <header class="portada">
@@ -55,7 +66,7 @@
         </div>
       </section>
 
-      <nav class="marcas" aria-label="Marcas de ropa">
+      <nav id="marcas" class="marcas" aria-label="Marcas de ropa">
         <div class="grupo-marcas">
           <!-- Breath Divinity -->
           <a class="marca marca--breath" href="#coleccion-breath">
@@ -68,7 +79,7 @@
           </a>
 
           <!-- YoungLA -->
-          <a class="marca marca--youngla" href="#coleccion-youngla">
+          <a class="marca marca--youngla" href="#/marcas/youngla">
             <img
               class="marca-logo"
               src="Images/Logos/YoungILA/4a79df2990cac2f4e747caa5754774ba.jpg"
@@ -117,6 +128,7 @@
         <p class="aviso-suplementos">¡Suplementos<span> Próximanente!</span></p>
       </nav>
 
+      <a class="volver-marcas" href="#marcas" hidden>← Volver a marcas</a>
       <div class="colecciones" id="gallery" aria-label="Colecciones por marca"></div>
 
       <footer>#Estilo</footer>
@@ -152,5 +164,41 @@
   <script src="scripts/colecciones.js"></script>
   <script src="scripts/visor-prenda.js"></script>
   <script src="scripts/pedidos.js"></script>
+  <!-- Ejemplo de navegación por vistas: YoungLA -->
+  <script>
+    (() => {
+      const marcas = document.getElementById("marcas");
+      const portada = document.querySelector(".bienvenida-novva");
+      const volver = document.querySelector(".volver-marcas");
+      const boton = marcas.querySelector(".marca--youngla");
+      const coleccion = document.getElementById("coleccion-youngla");
+      const secciones = document.querySelectorAll("#gallery > .coleccion-marca");
+      const tituloInicio = document.title;
+
+      function mostrarVista() {
+        const enYoungLA = location.hash === boton.hash;
+        const estabaEnYoungLA = !volver.hidden;
+        portada.hidden = marcas.hidden = enYoungLA;
+        volver.hidden = !enYoungLA;
+        for (const seccion of secciones) {
+          seccion.hidden = enYoungLA && seccion !== coleccion;
+        }
+        document.title = enYoungLA ? "YoungLA · " + tituloInicio : tituloInicio;
+
+        if (enYoungLA) {
+          const titulo = coleccion.querySelector("h2");
+          titulo.tabIndex = -1;
+          titulo.focus({ preventScroll: true });
+          window.scrollTo({ top: 0, behavior: "instant" });
+        } else if (estabaEnYoungLA && (!location.hash || location.hash === "#marcas")) {
+          boton.focus({ preventScroll: true });
+          boton.scrollIntoView({ block: "center", behavior: "instant" });
+        }
+      }
+
+      window.addEventListener("hashchange", mostrarVista);
+      mostrarVista(); // También funciona si abres el enlace de YoungLA directamente.
+    })();
+  </script>
 </body>
 </html>
