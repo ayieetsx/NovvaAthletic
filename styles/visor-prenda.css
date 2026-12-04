@@ -76,6 +76,9 @@ dialog.visor-prenda {
   cursor: pointer;
 }
 .visor-cerrar:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+
+
+
 .visor-detalles {
   align-self: center;
   width: min(100%, 580px);
@@ -85,14 +88,20 @@ dialog.visor-prenda {
   padding: 12px 20px max(16px, env(safe-area-inset-bottom));
   color: var(--blanco-ficha);
   border-radius: 16px 16px 0 0;
+  
 }
-.visor-detalles h2 { margin: 0; font-size: clamp(1.1rem, 2vw, 1.5rem); }
+.visor-detalles h2 {
+  margin: 0;
+  font-size: clamp(1.1rem, 2vw, 1.5rem); 
+  
+}
 
 .visor-detalles select, .visor-acciones button {
+  box-shadow: 0.5px 1.5px 7px rgb(255, 255, 255);
   min-width: 0; min-height: 42px; padding: 6px 10px; 
   border-radius: 9px;
   background: var(--negro-ficha);
-  color: var(--blanco-ficha); 
+  color: var(--blanco-ficha);
   font: inherit;
 }
 .visor-precio { margin: 4px 0 12px; color: var(--blanco-ficha); }
@@ -182,17 +191,24 @@ dialog.visor-prenda {
 .visor-acciones { margin-top: var(--espacio-antes-de-compra); }
 .visor-acciones button { cursor: pointer; font-weight: 610; }
 .visor-acciones button:first-child { background: var(--blanco-ficha); color: var(--negro-ficha); }
-.visor-detalles a { color: var(--blanco-ficha); }
+.visor-detalles a { 
+  color: var(--blanco-ficha);
+  
+}
 @media (min-width: 760px) {
   .visor-prenda[open] {
     display: grid;
     grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
     gap: 0 clamp(20px, 4vw, 64px);
-    padding: var(--margen-superior-ficha) clamp(20px, 3vw, 56px);
+    /* padding: var(--margen-superior-ficha) clamp(20px, 3vw, 56px); */
+    padding: 0 clamp(16px, 2vw, 32px) 24px 16px;
     box-sizing: border-box;
   }
-  .visor-detalles h2 { padding-right: 40px; font-size: clamp(1.5rem, 2.4vw, 2.4rem); }
+  .visor-detalles h2 {
+    padding-right: 40px;
+    font-size: clamp(1.5rem, 2.4vw, 2.4rem); 
+  }
   .visor-precio { margin-block: 8px 24px; }
   .visor-area { grid-column: 1; grid-row: 1; }
   .visor-miniaturas { grid-column: 1; grid-row: 2; }

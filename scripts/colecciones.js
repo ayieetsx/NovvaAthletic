@@ -80,7 +80,11 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       foto: "Images/BreathDivinity/SudaderaNegraRojo.jpg",
       precio: null, // Importe en pesos mexicanos, cuando esté confirmado
       variantes: [
-        { color: "Negro con rojo", tallas: ["S", "M", "L"] } // Escribe aquí las tallas disponibles.
+        {
+          precio: 350,
+          color: "Negro con rojo", tallas: ["S", "M", "L"],
+          foto: "Images/BreathDivinity/SudaderaNegraRojo.jpg"
+        }
       ]
     },
 
