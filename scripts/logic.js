@@ -1,7 +1,7 @@
 // Cambia aqui los destinos de los botones del pie de pagina.
 const ENLACES_PIE = {
-  instagram: "https://www.instagram.com/",
-  otro: ""
+  instagram: "https://www.instagram.com/nova_athletic_slw?bqrl=MWNtczFweGFuaG1zMw==",
+  facebook: "https://www.facebook.com/share/1JW6vMZY7w/?mibextid=wwXIfr"
 };
 
 for (const boton of document.querySelectorAll(".pie-redes [data-red]")) {
