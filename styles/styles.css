@@ -338,7 +338,6 @@ header.portada {
   background: linear-gradient(white, white) center bottom / 70% 2px no-repeat;
 }
 header.portada {
-  --opacidad-barra: 0.8;
   isolation: isolate;
 }
 
@@ -346,19 +345,11 @@ header.portada {
   background: transparent;
 }
 
-header.portada::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(110deg, #004d4d, #335461 72%, #002a3b);
-  opacity: var(--opacidad-barra);
-}
+
 
 .portada .pestana-tienda::before,
 .portada .pestana-tienda::after {
-  opacity: var(--opacidad-barra);
+  opacity: 0.8;
 }
 
 /* Luz del título, al ritmo de los cuatro banners. */

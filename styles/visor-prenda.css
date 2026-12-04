@@ -2,6 +2,10 @@
 html:has(.visor-prenda[open]) { overflow: hidden; }
 
 dialog.visor-prenda {
+  --blanco-ficha: #fff;
+  --negro-ficha: #101010;
+  --margen-superior-ficha: clamp(18px, 3vh, 32px);
+  --espacio-antes-de-compra: clamp(32px, 6vh, 64px);
   position: fixed;
   inset: 0;
   width: 100%;
@@ -46,7 +50,7 @@ dialog.visor-prenda {
   border-radius: 7px;
 }
 .visor-miniaturas [aria-pressed="true"] img { border-color: #fff; }
-.visor-miniaturas button:focus-visible { outline: 2px solid #8eeae5; }
+.visor-miniaturas button:focus-visible { outline: 2px solid var(--blanco-ficha); }
 .visor-area.ampliada { cursor: grab; }
 .visor-area.ampliada:active { cursor: grabbing; }
 .visor-area img {
@@ -72,4 +76,134 @@ dialog.visor-prenda {
   cursor: pointer;
 }
 .visor-cerrar:focus-visible { outline: 2px solid white; outline-offset: -4px; }
+.visor-detalles {
+  align-self: center;
+  width: min(100%, 580px);
+  max-height: 46dvh;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 12px 20px max(16px, env(safe-area-inset-bottom));
+  color: var(--blanco-ficha);
+  border-radius: 16px 16px 0 0;
+}
+.visor-detalles h2 { margin: 0; font-size: clamp(1.1rem, 2vw, 1.5rem); }
+
+.visor-detalles select, .visor-acciones button {
+  min-width: 0; min-height: 42px; padding: 6px 10px; 
+  border-radius: 9px;
+  background: var(--negro-ficha);
+  color: var(--blanco-ficha); 
+  font: inherit;
+}
+.visor-precio { margin: 4px 0 12px; color: var(--blanco-ficha); }
+.visor-variantes, .visor-acciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.visor-variantes { grid-template-columns: 1fr; }
+.visor-colores, .visor-tallas { min-width: 0; margin: 0; padding: 0; border: 0; }
+.visor-colores legend, .visor-tallas legend { padding: 0; font-size: .85rem; }
+.visor-color-actual { font-weight: 650; }
+.visor-muestras { display: flex; flex-wrap: wrap; gap: 2px; }
+.visor-muestra { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
+.visor-muestra input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.visor-muestra span {
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #aaa;
+  border-radius: 50%;
+  background: #333;
+}
+.visor-muestra input:checked + span { outline: 2px solid var(--blanco-ficha); outline-offset: 2px; }
+.visor-muestra input:focus-visible + span { outline: 3px dashed white; outline-offset: 3px; }
+.visor-muestra input:disabled { cursor: not-allowed; }
+.visor-muestra input:disabled + span { opacity: .4; }
+.visor-muestra input:disabled + span::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 2px;
+  background: white;
+  box-shadow: 0 1px 1px var(--negro-ficha);
+  transform: rotate(-45deg);
+}
+.visor-acciones button:disabled { cursor: not-allowed; opacity: .45; }
+.visor-tallas legend {
+  font-weight: 650;
+  color: var(--blanco-ficha);
+}
+.visor-estado-tallas {
+  font-weight: 400;
+  color: #ccc;
+}
+.visor-opciones-talla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 72px), 1fr));
+  gap: 8px;
+  margin-block: 10px 4px;
+}
+.visor-talla {
+  appearance: none;
+  min-height: 44px;
+  padding: 8px 5px;
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  background: var(--blanco-ficha);
+  box-shadow: 0 2px 4px #0003;
+  color: var(--negro-ficha);
+  font: 650 .8125rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .visor-talla:enabled:hover {
+    border-color: var(--blanco-ficha);
+    box-shadow: 0 0 0 1px var(--blanco-ficha), 0 3px 8px #0006;
+  }
+}
+.visor-talla[aria-pressed="true"] {
+  background: var(--negro-ficha);
+  border-color: var(--blanco-ficha);
+  box-shadow: inset 0 0 0 1px var(--blanco-ficha);
+  color: var(--blanco-ficha);
+  font-weight: 750;
+}
+.visor-talla:focus-visible {
+  outline: 2px solid var(--blanco-ficha);
+  outline-offset: 3px;
+}
+.visor-talla:disabled {
+  opacity: 1;
+  background: #292929;
+  border-color: #666;
+  box-shadow: inset 0 1px 0 #ffffff12;
+  color: #ccc;
+  cursor: not-allowed;
+}
+.visor-acciones { margin-top: var(--espacio-antes-de-compra); }
+.visor-acciones button { cursor: pointer; font-weight: 610; }
+.visor-acciones button:first-child { background: var(--blanco-ficha); color: var(--negro-ficha); }
+.visor-detalles a { color: var(--blanco-ficha); }
+@media (min-width: 760px) {
+  .visor-prenda[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0 clamp(20px, 4vw, 64px);
+    padding: var(--margen-superior-ficha) clamp(20px, 3vw, 56px);
+    box-sizing: border-box;
+  }
+  .visor-detalles h2 { padding-right: 40px; font-size: clamp(1.5rem, 2.4vw, 2.4rem); }
+  .visor-precio { margin-block: 8px 24px; }
+  .visor-area { grid-column: 1; grid-row: 1; }
+  .visor-miniaturas { grid-column: 1; grid-row: 2; }
+  .visor-detalles {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: start;
+    width: 100%;
+    max-height: 100%;
+    padding: 0 clamp(16px, 2vw, 32px) 24px 0;
+    border-radius: 16px;
+  }
+}
 .visor-error { color: white; text-align: center; margin-top: 35vh; }

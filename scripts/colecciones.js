@@ -1,7 +1,44 @@
+const catalogoNovva = new Map();
+const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" });
+
 (() => {
   "use strict";
 
   
+
+  // Paleta reutilizable. En cada prenda: { ...COLORES.azul, tallas: ["M"], disponible: true }.
+  const COLORES = {
+    negro: { color: "Negro", muestra: "#16171a" },
+    blanco: { color: "Blanco", muestra: "#f7f5ef" },
+    gris: { color: "Gris", muestra: "#888d95" },
+    azul: { color: "Azul", muestra: "#316ac4" },
+    rojo: { color: "Rojo", muestra: "#c93943" },
+    rosa: { color: "Rosa", muestra: "#e6a0bc" },
+    verde: { color: "Verde", muestra: "#478168" },
+    beige: { color: "Beige", muestra: "#d8c3a1" },
+    azulMarino: { color: "Azul marino", muestra: "#192d50" },
+    celeste: { color: "Celeste", muestra: "#89c9eb" },
+    crema: { color: "Crema", muestra: "#f2e5ce" },
+    olivo: { color: "Verde olivo", muestra: "#697348" },
+    ciruela: { color: "Ciruela", muestra: "#724568" },
+    azulNegro: { color: "Azul con negro", muestra: "linear-gradient(135deg, #316ac4 50%, #16171a 50%)" },
+    negroBlanco: { color: "Negro con blanco", muestra: "linear-gradient(135deg, #16171a 50%, #f7f5ef 50%)" },
+    negroRojo: { color: "Negro con rojo", muestra: "linear-gradient(135deg, #16171a 50%, #c93943 50%)" }
+  };
+
+  const muestrasPorNombre = new Map(
+    Object.values(COLORES).map(({ color, muestra }) => [color.toLowerCase(), muestra])
+  );
+
+  function variantesDe(prenda) {
+    const variantes = prenda.variantes ?? (prenda.color ? [prenda] : []);
+    return variantes.map(variante => {
+      const nombre = variante.color.trim().toLowerCase();
+      const muestra = variante.muestra || muestrasPorNombre.get(nombre) ||
+        (CSS.supports("color", nombre) ? nombre : "transparent");
+      return { ...variante, muestra };
+    });
+  }
 
   const marcas = [
     { id: "breath", nombre: "Breath Divinity" },
@@ -22,17 +59,36 @@
 
     // { Hoodies }
 
+    // Ejemplo de las variante de colores, tallas y precio de una prenda:
+    // {
+    //   marca: "breath",
+    //   nombre: "Sudadera Negra Rojo",
+    //   genero: "hombre",
+    //   foto: "Images/BreathDivinity/SudaderaNegraRojo.jpg",
+    //
+    //   precio: 1200, --- MXN, cuando no hay variantes de color y talla. Si hay variantes, se ignora este precio
+    //   variantes: [
+    //     { color: "Negro con rojo", tallas: ["S", "M", "L", "XL"], *precio: 1200* }, no sé si añadir precios a cada prenda pero si quieren lo puedo poner lol
+    //     { color: "Negro con blanco", tallas: ["S", "M", "L"], disponible : true or false }
+    //   ]
+    // },
+
     {
       marca: "breath",
       nombre: "Sudadera Negra Rojo",
       genero: "hombre",
-      foto: "Images/BreathDivinity/SudaderaNegraRojo.jpg"
+      foto: "Images/BreathDivinity/SudaderaNegraRojo.jpg",
+      precio: null, // Importe en pesos mexicanos, cuando esté confirmado
+      variantes: [
+        { color: "Negro con rojo", tallas: ["S", "M", "L"] } // Escribe aquí las tallas disponibles.
+      ]
     },
 
     {
       marca: "breath",
       nombre: "Sudadera azul con negro",
       genero: "hombre",
+      color: "Azul con negro",
       foto: "Images/BreathDivinity/SudaderaAzulNegro.jpg",
       fotoTrasera: "Images/BreathDivinity/SudaderaAzulNegroAtras.jpg",
 
@@ -41,6 +97,7 @@
       marca: "breath",
       nombre: "Sudadera Blanca",
       genero: "hombre",
+      color: "Blanco",
       foto: "Images/BreathDivinity/SudaderaBlanca.jpg",
       fotoTrasera: "Images/BreathDivinity/SudaderaBlancaAtras.jpg",
     },
@@ -77,6 +134,7 @@
       marca: "breath",
       nombre: "Camisa Blanca",
       genero: "hombre",
+      color: "Blanco",
       foto: "Images/BreathDivinity/CamisaBlanca.jpg",
       fotoTrasera: "Images/BreathDivinity/CamisaBlancaAtras.jpg"
     },
@@ -85,6 +143,7 @@
       marca: "breath",
       nombre: "Playera verde olivo",
       genero: "hombre",
+      color: "Verde olivo",
       foto: "Images/BreathDivinity/CamisaVerde.jpg"
     },
     // fin Marca BreathDivinity
@@ -96,6 +155,7 @@
       marca: "gymshark",
       nombre: "Playera Gris",
       genero: "hombre",
+      color: "Gris",
       foto: "Images/GymShark/Playera.jpg",
     },
 
@@ -115,12 +175,14 @@
       marca: "gymshark",
       nombre: "Conjunto negro de sudadera y pants",
       genero: "mujer",
+      color: "Negro",
       foto: "Images/GymShark/ConjuntoPantsSudadera.jpg"
     },
     {
       marca: "gymshark",
       nombre: "Conjunto rosa de sudadera y pants",
       genero: "mujer",
+      color: "Rosa",
       foto: "Images/GymShark/ConjuntoPantsSudaderaRosa.jpg"
     },
     // fin marca GymShark
@@ -130,6 +192,7 @@
       marca: "youngla",
       nombre: "Camisa Azul",
       genero: "hombre",
+      color: "Azul",
       foto: "Images/YoungLA/CamisaAzul.jpg"
     },
 
@@ -137,6 +200,7 @@
       marca: "youngla",
       nombre: "NegraLA",
       genero: "hombre",
+      color: "Negro",
       foto: "Images/YoungLA/CamisaNegraLA.jpg"
     },
 
@@ -164,18 +228,21 @@
       marca: "youngla",
       nombre: "Playera negra de entrenamiento",
       genero: "hombre",
+      color: "Negro",
       foto: "Images/YoungLA/CamisaNegraSLA.jpg"
     },
     {
       marca: "youngla",
       nombre: "Playera negra con estampado espartano",
       genero: "hombre",
+      color: "Negro",
       foto: "Images/YoungLA/CamisaSpartana.jpg"
     },
     {
       marca: "youngla",
       nombre: "Playera blanca de Superman",
       genero: "hombre",
+      color: "Blanco",
       foto: "Images/YoungLA/CamisaSupermanBlanca.jpg"
     },
     {
@@ -188,18 +255,21 @@
       marca: "youngla",
       nombre: "Playera sin mangas de Superman",
       genero: "hombre",
+      color: "Rojo",
       foto: "Images/YoungLA/Roja Superman.jpg"
     },
     {
       marca: "youngla",
       nombre: "Chamarra rosa con capucha",
       genero: "mujer",
+      color: "Rosa",
       foto: "Images/YoungLA/Chamarra.jpg"
     },
     {
       marca: "youngla",
       nombre: "Chamarra blanca con capucha",
       genero: "mujer",
+      color: "Blanco",
       foto: "Images/YoungLA/Chamarra2.jpg"
     },
     {
@@ -224,12 +294,14 @@
       marca: "youngla",
       nombre: "Pants negros de Nezuko",
       genero: "hombre",
+      color: "Negro",
       foto: "Images/YoungLA/PantsNezuko.jpg"
     },
     {
       marca: "youngla",
       nombre: "Sudadera negra de Baki",
       genero: "hombre",
+      color: "Negro",
       foto: "Images/YoungLA/SudaderaBaki.jpg",
       fotoTrasera: "Images/YoungLA/SudaderaBakiTrasera.jpg"
     },
@@ -240,12 +312,14 @@
       marca: "CivilRegime",
       nombre: "Esponja Color Negra",
       genero: "hombre",
+      color: "Negro",
       foto: "Images/CivilRegime/EsponjaNegra.jpg"
     },
     {
       marca: "CivilRegime",
       nombre: "Playera negra de Trunks",
       genero: "hombre",
+      color: "Negro",
       foto: "Images/CivilRegime/Trunks.jpg"
     },
     {
@@ -270,6 +344,7 @@
       marca: "aloyoga",
       nombre: "Chamarra Rosa Alo",
       genero: "mujer",
+      color: "Rosa",
       foto: "Images/AloYoga/ChamarraRosa.jpg"
     },
 
@@ -278,6 +353,7 @@
       marca: "aloyoga",
       nombre: "Conjunto Azul Marino",
       genero: "mujer",
+      color: "Azul marino",
       foto: "Images/AloYoga/Conjunto1.jpg"
     },
 
@@ -286,6 +362,7 @@
       marca: "aloyoga",
       nombre: "Conjunto Gris",
       genero: "mujer",
+      color: "Gris",
       foto: "Images/AloYoga/Conjunto2.jpg"
     },
 
@@ -294,6 +371,7 @@
       marca: "aloyoga",
       nombre: "Conjunto Celeste",
       genero: "mujer",
+      color: "Celeste",
       foto: "Images/AloYoga/ConjuntoCeleste.jpg"
     },
     
@@ -308,6 +386,7 @@
       marca: "aloyoga",
       nombre: "Conjunto Crema",
       genero: "mujer",
+      color: "Crema",
       foto: "Images/AloYoga/ConjuntoCrema.jpg"
     },
     
@@ -315,6 +394,7 @@
       marca: "aloyoga",
       nombre: "Conjunto Azul Marino 2",
       genero: "mujer",
+      color: "Azul marino",
       foto: "Images/AloYoga/ConjuntoMarino.jpg"
     },
     
@@ -322,6 +402,7 @@
       marca: "aloyoga",
       nombre: "Conjunto Negro",
       genero: "mujer",
+      color: "Negro",
       foto: "Images/AloYoga/ConjuntoNegro.jpg"
     },
     
@@ -329,6 +410,7 @@
       marca: "aloyoga",
       nombre: "Conjunto Negro 2",
       genero: "mujer",
+      color: "Negro",
       foto: "Images/AloYoga/ConjuntoNegro2.jpg"
     },
     
@@ -336,6 +418,7 @@
       marca: "aloyoga",
       nombre: "Conjunto Rosa",
       genero: "mujer",
+      color: "Rosa",
       foto: "Images/AloYoga/ConjuntoRosa.jpg"
     },
 
@@ -358,18 +441,21 @@
       marca: "lulu",
       nombre: "Chamarra negra con cierre",
       genero: "mujer",
+      color: "Negro",
       foto: "Images/lululemon/Chamarra3.jpg"
     },
     {
       marca: "lulu",
       nombre: "Conjunto de top y short color ciruela",
       genero: "mujer",
+      color: "Ciruela",
       foto: "Images/lululemon/Conjunto1.jpg"
     },
     {
       marca: "lulu",
       nombre: "Conjunto de top y short celeste",
       genero: "mujer",
+      color: "Celeste",
       foto: "Images/lululemon/Conjunto2.jpg"
     },
 
@@ -378,6 +464,7 @@
       marca: "dfyne",
       nombre: "Chamarra verde olivo con cierre",
       genero: "mujer",
+      color: "Verde olivo",
       foto: "Images/Dfyne/ChamarraVerde.jpg"
     },
     {
@@ -390,12 +477,14 @@
       marca: "dfyne",
       nombre: "Conjunto azul de top y leggings",
       genero: "mujer",
+      color: "Azul",
       foto: "Images/Dfyne/ConjuntoAzul.jpg"
     },
     {
       marca: "dfyne",
       nombre: "Conjunto blanco de top y leggings",
       genero: "mujer",
+      color: "Blanco",
       foto: "Images/Dfyne/ConjuntoBlanco.jpg"
     },
     {
@@ -414,6 +503,7 @@
       marca: "dfyne",
       nombre: "Conjunto gris de chamarra y leggings",
       genero: "mujer",
+      color: "Gris",
       foto: "Images/Dfyne/Conjuntogris.jpg"
     },
     {
@@ -465,18 +555,18 @@
 
   function tarjeta(prenda) {
     const card = crear("article", "cat-card ficha-prenda");
-    card.dataset.idPrenda = prenda.foto; // Clave que ya usan las listas guardadas.
+    card.dataset.idPrenda = prenda.foto; // clave que ya usan las listas guardadas!!
     const abrir = crear("button", "prenda-foto");
     abrir.type = "button";
-    abrir.setAttribute("aria-label", "Ampliar foto de " + prenda.nombre);
-    abrir.setAttribute("aria-expanded", "false");
+    abrir.setAttribute("aria-label", "Ver detalles de " + prenda.nombre);
+    abrir.setAttribute("aria-haspopup", "dialog");
     const imagen = crear("img");
     imagen.src = prenda.foto;
     imagen.alt = prenda.nombre;
     imagen.loading = "lazy";
     abrir.append(imagen);
 
-    // La cara delantera sigue debajo hasta que termina de cargar la trasera.
+    // la cara delantera sigue debajo hasta que termina de cargar la trasera
     let trasera;
     if (prenda.fotoTrasera) {
       trasera = crear("img", "foto-trasera");
@@ -488,12 +578,8 @@
 
     const pie = crear("div", "prenda-pie");
     const nombre = crear("h3", "prenda-nombre", prenda.nombre);
-    const mensaje = crear("button", "prenda-mensaje", "¡Me interesa!");
-    mensaje.type = "button";
-    const agregar = crear("button", "prenda-agregar", "Agregar a mi lista");
-    agregar.type = "button";
-    pie.append(nombre, mensaje);
-    card.append(abrir, agregar, pie);
+    pie.append(nombre);
+    card.append(abrir, pie);
 
     function mostrar(visible) {
       card.classList.toggle("seleccionada", visible);
@@ -501,7 +587,6 @@
         if (visible && !trasera.hasAttribute("src")) trasera.src = prenda.fotoTrasera;
         trasera.setAttribute("aria-hidden", String(!visible));
       }
-      abrir.setAttribute("aria-expanded", String(visible));
     }
 
     card.addEventListener("pointerenter", e => {
@@ -509,11 +594,6 @@
     });
     card.addEventListener("pointerleave", e => {
       if (e.pointerType === "mouse" && !abrir.matches(":focus-visible")) mostrar(false);
-    });
-    abrir.addEventListener("click", e => {
-      const cerrar = e.pointerType === "touch" && card.classList.contains("seleccionada");
-      abrir.focus({ preventScroll: true });
-      mostrar(!cerrar);
     });
     abrir.addEventListener("focus", () => {
       if (abrir.matches(":focus-visible")) mostrar(true);
@@ -551,6 +631,7 @@
 
     const rejilla = crear("div", "rejilla-prendas");
     for (const prenda of inventario) {
+      catalogoNovva.set(prenda.foto, { ...prenda, variantes: variantesDe(prenda), marcaNombre: marca.nombre });
       const ficha = tarjeta(prenda);
       ficha.dataset.genero = prenda.genero || "";
       rejilla.append(ficha);

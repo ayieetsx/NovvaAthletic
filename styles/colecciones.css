@@ -70,15 +70,6 @@
   color: white;
   text-shadow: 0 1px 4px #000;
 }
-.prenda-mensaje {
-  pointer-events: auto;
-  padding: 8px 14px;
-  font: 650 .9rem/1.2 system-ui, sans-serif;
-  border: 1px solid #e5ffff;
-  border-radius: 999px;
-  background: #d4f7f5;
-  color: #07303c;
-}
 @media (max-width: 550px) {
   .coleccion-titulo { font-size: clamp(1.1rem, 5vw, 1.65rem); overflow-wrap: anywhere; }
   .rejilla-prendas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -160,21 +151,6 @@
   color: #ffffff;
   font: 700 12px/15px system-ui, sans-serif;
 }
-.ficha-prenda .prenda-agregar {
-  z-index: 3;
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  max-width: calc(100% - 12px);
-  padding: 7px 9px;
-  color: white;
-  border: 1px solid #ffffff80;
-  background: #10232fea;
-  border-radius: 99px;
-  font: 650 .75rem/1.2 system-ui, sans-serif;
-  cursor: pointer;
-}
-.prenda-mensaje { cursor: pointer; }
 #lista-pedidos, #consulta-pedido {
   box-sizing: border-box;
   width: min(440px, calc(100% - 24px));
