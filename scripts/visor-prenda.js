@@ -98,9 +98,8 @@
   function dibujarModelos(variantes) {
     muestras.replaceChildren();
     const principal = new URL(prenda.foto, document.baseURI).href;
-    const inicial = variantes.find(item =>
-      item.disponible !== false && new URL(item.foto, document.baseURI).href === principal
-    );
+    const conFotoPrincipal = variantes.filter(item => new URL(item.foto, document.baseURI).href === principal);
+    const inicial = conFotoPrincipal.find(item => item.disponible !== false) ?? conFotoPrincipal[0] ?? prenda;
     varianteElegida = inicial;
     const otras = variantes.filter(item => item !== inicial);
     const opciones = [inicial, ...otras];
@@ -110,14 +109,14 @@
       const boton = document.createElement("button");
       boton.type = "button";
       boton.className = "visor-muestra";
-      boton.disabled = item?.disponible === false;
+      boton.disabled = prenda.disponible === false || item.disponible === false;
       boton.setAttribute("aria-pressed", String(item === inicial));
-      const etiqueta = item?.nombre || "Foto principal";
+      const etiqueta = item === prenda ? "Foto principal" : item.nombre;
       boton.title = boton.disabled ? etiqueta + " (agotado)" : etiqueta;
       boton.setAttribute("aria-label", boton.title);
       const miniatura = new Image();
       miniatura.alt = "";
-      miniatura.src = item?.foto || prenda.foto;
+      miniatura.src = item.foto;
       boton.append(miniatura);
       boton.addEventListener("click", () => {
         if (varianteElegida === item) return;
@@ -149,13 +148,11 @@
 
   function actualizarVariante() {
     const variante = varianteElegida;
-    const faltaModelo = Boolean(prenda.variantes?.length && !variante);
-    const agotada = faltaModelo && prenda.variantes.every(item => item.disponible === false);
-    estadoModelo.textContent = agotada ? "· Agotado" : faltaModelo ? "· Elige una foto" : "";
-    for (const boton of acciones) boton.disabled = faltaModelo || prenda.disponible === false;
-    const tallas = faltaModelo ? [] : variante?.tallas ?? prenda.tallas ?? [];
-    dibujarTallas(tallas, agotada);
-    opcionesTalla.closest("fieldset").hidden = faltaModelo && !agotada;
+    const agotada = prenda.disponible === false || variante.disponible === false;
+    estadoModelo.textContent = agotada ? "· Agotado" : "";
+    for (const boton of acciones) boton.disabled = agotada;
+    const tallas = variante.tallas ?? prenda.tallas ?? [];
+    dibujarTallas(agotada ? [] : tallas, agotada);
 
     const precio = variante?.precio ?? prenda.precio;
     detalles.querySelector(".visor-precio").textContent = Number.isFinite(precio)
@@ -183,7 +180,7 @@
 
   detalles.addEventListener("submit", evento => {
     evento.preventDefault();
-    if (prenda.disponible === false || (prenda.variantes?.length && !varianteElegida)) return;
+    if (prenda.disponible === false || varianteElegida.disponible === false) return;
     const talla = opcionesTalla.querySelector('button[aria-pressed="true"]')?.value || "";
     const primeraTalla = opcionesTalla.querySelector("button:enabled");
     if (primeraTalla && !talla) {
@@ -193,7 +190,7 @@
     }
     visor.dispatchEvent(new CustomEvent("pedido-prenda", { detail: {
       accion: evento.submitter?.value || "consultar",
-      id: prenda.foto, modelo: varianteElegida?.id || "", talla
+      id: prenda.foto, modelo: varianteElegida === prenda ? "" : varianteElegida.id, talla
     } }));
   });
 
@@ -274,10 +271,14 @@
     if (!inicioToque || !puntos.has(evento.pointerId)) return;
     const esToque = distancia(inicioToque, punto(evento)) <= 6;
     inicioToque = null;
-    if (!esToque) return;
+    if (!esToque || foto.hidden) return;
     const r = foto.getBoundingClientRect();
-    if (!foto.hidden && (evento.clientX < r.left || evento.clientX > r.right ||
-        evento.clientY < r.top || evento.clientY > r.bottom)) visor.close();
+    if (evento.clientX < r.left || evento.clientX > r.right ||
+        evento.clientY < r.top || evento.clientY > r.bottom) {
+      visor.close();
+      return;
+    }
+    cambiarZoom(zoom > 1 ? 1 : 2, punto(evento));
   });
   area.addEventListener("lostpointercapture", evento => {
     puntos.delete(evento.pointerId);

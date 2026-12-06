@@ -6,14 +6,38 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
 
   
 
+  // Paleta reutilizable. En cada prenda: { ...COLORES.azul, tallas: ["M"], disponible: true }.
+  const COLORES = {
+    negro: { color: "Negro", muestra: "#16171a" },
+    blanco: { color: "Blanco", muestra: "#f7f5ef" },
+    gris: { color: "Gris", muestra: "#888d95" },
+    azul: { color: "Azul", muestra: "#316ac4" },
+    rojo: { color: "Rojo", muestra: "#c93943" },
+    rosa: { color: "Rosa", muestra: "#e6a0bc" },
+    verde: { color: "Verde", muestra: "#478168" },
+    beige: { color: "Beige", muestra: "#d8c3a1" },
+    azulMarino: { color: "Azul marino", muestra: "#192d50" },
+    celeste: { color: "Celeste", muestra: "#89c9eb" },
+    crema: { color: "Crema", muestra: "#f2e5ce" },
+    olivo: { color: "Verde olivo", muestra: "#697348" },
+    ciruela: { color: "Ciruela", muestra: "#724568" },
+    azulNegro: { color: "Azul con negro", muestra: "linear-gradient(135deg, #316ac4 50%, #16171a 50%)" },
+    negroBlanco: { color: "Negro con blanco", muestra: "linear-gradient(135deg, #16171a 50%, #f7f5ef 50%)" },
+    negroRojo: { color: "Negro con rojo", muestra: "linear-gradient(135deg, #16171a 50%, #c93943 50%)" },
+    moradoAzul: { color: "Morado con azul", muestra: "linear-gradient(135deg, #800080 50%, #316ac4 50%)" }
+  };
+
+  const muestrasPorNombre = new Map(
+    Object.values(COLORES).map(({ color, muestra }) => [color.toLowerCase(), muestra])
+  );
+
   function variantesDe(prenda) {
-    const variantes = prenda.variantes || [];
-    return variantes.map((item, indice) => {
-      const foto = item.foto || prenda.foto;
-      const nombre = item.nombre || item.color || "Modelo " + (indice + 1);
-      const mismaFoto = variantes.filter(otra => (otra.foto || prenda.foto) === foto);
-      const id = item.id || (mismaFoto.length > 1 ? JSON.stringify([foto, nombre, indice]) : foto);
-      return { ...item, foto, nombre, id };
+    const variantes = prenda.variantes ?? (prenda.color ? [prenda] : []);
+    return variantes.map(variante => {
+      const nombre = variante.color.trim().toLowerCase();
+      const muestra = variante.muestra || muestrasPorNombre.get(nombre) ||
+        (CSS.supports("color", nombre) ? nombre : "transparent");
+      return { ...variante, muestra };
     });
   }
 
@@ -36,7 +60,19 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
 
     // { Hoodies }
 
-    // Cada variante admite foto, fotoTrasera, nombre, tallas, precio y disponible.
+    // Ejemplo de las variante de colores, tallas y precio de una prenda:
+    // {
+    //   marca: "breath",
+    //   nombre: "Sudadera Negra Rojo",
+    //   genero: "hombre",
+    //   foto: "Images/BreathDivinity/SudaderaNegraRojo.jpg",
+    //
+    //   precio: 1200, --- MXN, cuando no hay variantes de color y talla. Si hay variantes, se ignora este precio
+    //   variantes: [
+    //     { color: "Negro con rojo", tallas: ["S", "M", "L", "XL"], *precio: 1200* }, no sé si añadir precios a cada prenda pero si quieren lo puedo poner lol
+    //     { color: "Negro con blanco", tallas: ["S", "M", "L"], disponible : true or false }
+    //   ]
+    // },
 
     {
       marca: "breath",
@@ -47,7 +83,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       variantes: [
         {
           precio: 350,
-          nombre: "Negro con rojo", tallas: ["S", "M", "L"],
+          color: "Negro con rojo", tallas: ["S", "M", "L"],
           foto: "Images/BreathDivinity/SudaderaNegraRojo.jpg"
         }
       ]
@@ -57,6 +93,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "breath",
       nombre: "Sudadera azul con negro",
       genero: "hombre",
+      color: "Azul con negro",
       foto: "Images/BreathDivinity/SudaderaAzulNegro.jpg",
       fotoTrasera: "Images/BreathDivinity/SudaderaAzulNegroAtras.jpg",
 
@@ -65,6 +102,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "breath",
       nombre: "Sudadera Blanca",
       genero: "hombre",
+      color: "Blanco",
       foto: "Images/BreathDivinity/SudaderaBlanca.jpg",
       fotoTrasera: "Images/BreathDivinity/SudaderaBlancaAtras.jpg",
     },
@@ -75,19 +113,26 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
 
     {
       marca: "breath",
-      nombre: "Pantalon Bordado Neon",
-      genero: "hombre",
-      foto: "Images/BreathDivinity/PantalonBordadoNeon.jpg",
-
-    },
-
-    {
-      marca: "breath",
       nombre: "Pantalon negro bordado blanco",
       genero: "hombre",
       foto: "Images/BreathDivinity/PantalonNegroBordadoBlanco.jpg",
+      disponible: true,
+      tallas: ["S", "M", "L"],
 
-      precio: null
+      precio: 1000,
+
+      variantes:[
+        {
+          marca: "breath",
+          nombre: "Neon",
+          genero: "hombre",
+          color: "Morado con azul",
+          tallas: ["S", "M", "L"],
+          disponible: true,
+          precio: 1200,
+          foto: "Images/BreathDivinity/PantalonBordadoNeon.jpg",
+        }
+      ]
     },
 
     {
@@ -103,6 +148,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "breath",
       nombre: "Camisa Blanca",
       genero: "hombre",
+      color: "Blanco",
       foto: "Images/BreathDivinity/CamisaBlanca.jpg",
       fotoTrasera: "Images/BreathDivinity/CamisaBlancaAtras.jpg"
     },
@@ -111,6 +157,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "breath",
       nombre: "Playera verde olivo",
       genero: "hombre",
+      color: "Verde olivo",
       foto: "Images/BreathDivinity/CamisaVerde.jpg"
     },
     // fin Marca BreathDivinity
@@ -122,6 +169,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "gymshark",
       nombre: "Playera Gris",
       genero: "hombre",
+      color: "Gris",
       foto: "Images/GymShark/Playera.jpg",
     },
 
@@ -141,12 +189,14 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "gymshark",
       nombre: "Conjunto negro de sudadera y pants",
       genero: "mujer",
+      color: "Negro",
       foto: "Images/GymShark/ConjuntoPantsSudadera.jpg"
     },
     {
       marca: "gymshark",
       nombre: "Conjunto rosa de sudadera y pants",
       genero: "mujer",
+      color: "Rosa",
       foto: "Images/GymShark/ConjuntoPantsSudaderaRosa.jpg"
     },
     // fin marca GymShark
@@ -156,6 +206,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "youngla",
       nombre: "Camisa Azul",
       genero: "hombre",
+      color: "Azul",
       foto: "Images/YoungLA/CamisaAzul.jpg"
     },
 
@@ -163,6 +214,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "youngla",
       nombre: "NegraLA",
       genero: "hombre",
+      color: "Negro",
       foto: "Images/YoungLA/CamisaNegraLA.jpg"
     },
 
@@ -190,18 +242,21 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "youngla",
       nombre: "Playera negra de entrenamiento",
       genero: "hombre",
+      color: "Negro",
       foto: "Images/YoungLA/CamisaNegraSLA.jpg"
     },
     {
       marca: "youngla",
       nombre: "Playera negra con estampado espartano",
       genero: "hombre",
+      color: "Negro",
       foto: "Images/YoungLA/CamisaSpartana.jpg"
     },
     {
       marca: "youngla",
       nombre: "Playera blanca de Superman",
       genero: "hombre",
+      color: "Blanco",
       foto: "Images/YoungLA/CamisaSupermanBlanca.jpg"
     },
     {
@@ -214,18 +269,21 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "youngla",
       nombre: "Playera sin mangas de Superman",
       genero: "hombre",
+      color: "Rojo",
       foto: "Images/YoungLA/Roja Superman.jpg"
     },
     {
       marca: "youngla",
       nombre: "Chamarra rosa con capucha",
       genero: "mujer",
+      color: "Rosa",
       foto: "Images/YoungLA/Chamarra.jpg"
     },
     {
       marca: "youngla",
       nombre: "Chamarra blanca con capucha",
       genero: "mujer",
+      color: "Blanco",
       foto: "Images/YoungLA/Chamarra2.jpg"
     },
     {
@@ -250,12 +308,14 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "youngla",
       nombre: "Pants negros de Nezuko",
       genero: "hombre",
+      color: "Negro",
       foto: "Images/YoungLA/PantsNezuko.jpg"
     },
     {
       marca: "youngla",
       nombre: "Sudadera negra de Baki",
       genero: "hombre",
+      color: "Negro",
       foto: "Images/YoungLA/SudaderaBaki.jpg",
       fotoTrasera: "Images/YoungLA/SudaderaBakiTrasera.jpg"
     },
@@ -266,12 +326,14 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "CivilRegime",
       nombre: "Esponja Color Negra",
       genero: "hombre",
+      color: "Negro",
       foto: "Images/CivilRegime/EsponjaNegra.jpg"
     },
     {
       marca: "CivilRegime",
       nombre: "Playera negra de Trunks",
       genero: "hombre",
+      color: "Negro",
       foto: "Images/CivilRegime/Trunks.jpg"
     },
     {
@@ -296,6 +358,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "aloyoga",
       nombre: "Chamarra Rosa Alo",
       genero: "mujer",
+      color: "Rosa",
       foto: "Images/AloYoga/ChamarraRosa.jpg"
     },
 
@@ -304,6 +367,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "aloyoga",
       nombre: "Conjunto Azul Marino",
       genero: "mujer",
+      color: "Azul marino",
       foto: "Images/AloYoga/Conjunto1.jpg"
     },
 
@@ -312,6 +376,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "aloyoga",
       nombre: "Conjunto Gris",
       genero: "mujer",
+      color: "Gris",
       foto: "Images/AloYoga/Conjunto2.jpg"
     },
 
@@ -320,6 +385,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "aloyoga",
       nombre: "Conjunto Celeste",
       genero: "mujer",
+      color: "Celeste",
       foto: "Images/AloYoga/ConjuntoCeleste.jpg"
     },
     
@@ -334,6 +400,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "aloyoga",
       nombre: "Conjunto Crema",
       genero: "mujer",
+      color: "Crema",
       foto: "Images/AloYoga/ConjuntoCrema.jpg"
     },
     
@@ -341,6 +408,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "aloyoga",
       nombre: "Conjunto Azul Marino 2",
       genero: "mujer",
+      color: "Azul marino",
       foto: "Images/AloYoga/ConjuntoMarino.jpg"
     },
     
@@ -348,6 +416,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "aloyoga",
       nombre: "Conjunto Negro",
       genero: "mujer",
+      color: "Negro",
       foto: "Images/AloYoga/ConjuntoNegro.jpg"
     },
     
@@ -355,6 +424,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "aloyoga",
       nombre: "Conjunto Negro 2",
       genero: "mujer",
+      color: "Negro",
       foto: "Images/AloYoga/ConjuntoNegro2.jpg"
     },
     
@@ -362,6 +432,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "aloyoga",
       nombre: "Conjunto Rosa",
       genero: "mujer",
+      color: "Rosa",
       foto: "Images/AloYoga/ConjuntoRosa.jpg"
     },
 
@@ -384,18 +455,21 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "lulu",
       nombre: "Chamarra negra con cierre",
       genero: "mujer",
+      color: "Negro",
       foto: "Images/lululemon/Chamarra3.jpg"
     },
     {
       marca: "lulu",
       nombre: "Conjunto de top y short color ciruela",
       genero: "mujer",
+      color: "Ciruela",
       foto: "Images/lululemon/Conjunto1.jpg"
     },
     {
       marca: "lulu",
       nombre: "Conjunto de top y short celeste",
       genero: "mujer",
+      color: "Celeste",
       foto: "Images/lululemon/Conjunto2.jpg"
     },
 
@@ -404,6 +478,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "dfyne",
       nombre: "Chamarra verde olivo con cierre",
       genero: "mujer",
+      color: "Verde olivo",
       foto: "Images/Dfyne/ChamarraVerde.jpg"
     },
     {
@@ -416,12 +491,14 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "dfyne",
       nombre: "Conjunto azul de top y leggings",
       genero: "mujer",
+      color: "Azul",
       foto: "Images/Dfyne/ConjuntoAzul.jpg"
     },
     {
       marca: "dfyne",
       nombre: "Conjunto blanco de top y leggings",
       genero: "mujer",
+      color: "Blanco",
       foto: "Images/Dfyne/ConjuntoBlanco.jpg"
     },
     {
@@ -440,6 +517,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "dfyne",
       nombre: "Conjunto gris de chamarra y leggings",
       genero: "mujer",
+      color: "Gris",
       foto: "Images/Dfyne/Conjuntogris.jpg"
     },
     {
