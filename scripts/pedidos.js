@@ -9,12 +9,12 @@
   const abrirLista = porId("abrir-lista");
   const elegidas = new Map();
 
-  function lineaPedido(id, color = "", talla = "") {
+  function lineaPedido(id, modelo = "", talla = "") {
     const prenda = catalogoNovva.get(id);
-    const variante = prenda.variantes?.find(item => item.color === color);
+    const variante = prenda.variantes?.find(item => item.id === modelo);
     const precio = variante?.precio ?? prenda.precio;
-    const detalles = [color && "Color: " + color, talla && "Talla: " + talla];
-    if (Number.isFinite(precio) && (!color || variante)) detalles.push(monedaNovva.format(precio) + " MXN");
+    const detalles = [variante && "Modelo: " + variante.nombre, talla && "Talla: " + talla];
+    if (Number.isFinite(precio) && (!modelo || variante)) detalles.push(monedaNovva.format(precio) + " MXN");
     return {
       foto: variante?.foto || prenda.foto,
       texto: [prenda.marcaNombre + " — " + prenda.nombre, ...detalles].filter(Boolean).join(" · ")
@@ -22,8 +22,8 @@
   }
 
   visor.addEventListener("pedido-prenda", evento => {
-    const { id, color, talla, accion } = evento.detail;
-    const seleccion = [id, color, talla];
+    const { id, modelo, talla, accion } = evento.detail;
+    const seleccion = [id, modelo, talla];
     if (accion === "agregar") {
       elegidas.set(JSON.stringify(seleccion), seleccion);
       guardar();
@@ -43,6 +43,10 @@
         const seleccion = typeof dato === "string" ? [dato, "", ""] : dato;
         if (!Array.isArray(seleccion) || seleccion.length !== 3 ||
             !seleccion.every(valor => typeof valor === "string") || !catalogoNovva.has(seleccion[0])) continue;
+        const variantes = catalogoNovva.get(seleccion[0]).variantes;
+        const guardada = variantes.find(item => item.id === seleccion[1] || item.nombre === seleccion[1]);
+        if (guardada) seleccion[1] = guardada.id;
+        else if (!variantes.length) seleccion[1] = "";
         elegidas.set(JSON.stringify(seleccion), seleccion);
       }
     } catch { /* usa la memoria para la lista */ }

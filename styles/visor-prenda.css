@@ -45,7 +45,7 @@ dialog.visor-prenda {
   width: clamp(48px, 8vh, 68px);
   height: clamp(48px, 8vh, 68px);
   box-sizing: border-box;
-  object-fit: cover;
+  object-fit: contain;
   border: 2px solid #ffffff50;
   border-radius: 7px;
 }
@@ -107,35 +107,33 @@ dialog.visor-prenda {
 .visor-precio { margin: 4px 0 12px; color: var(--blanco-ficha); }
 .visor-variantes, .visor-acciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .visor-variantes { grid-template-columns: 1fr; }
-.visor-colores, .visor-tallas { min-width: 0; margin: 0; padding: 0; border: 0; }
-.visor-colores legend, .visor-tallas legend { padding: 0; font-size: .85rem; }
-.visor-color-actual { font-weight: 650; }
-.visor-muestras { display: flex; flex-wrap: wrap; gap: 2px; }
-.visor-muestra { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
-.visor-muestra input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.visor-muestra span {
-  pointer-events: none;
+.visor-modelos, .visor-tallas { min-width: 0; margin: 0; padding: 0; border: 0; }
+.visor-modelos legend, .visor-tallas legend { padding: 0; font-size: .85rem; }
+.visor-muestras { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px; }
+.visor-muestra {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 1px solid #aaa;
-  border-radius: 50%;
-  background: #333;
+  box-sizing: border-box;
+  width: 54px;
+  height: 60px;
+  padding: 3px;
+  overflow: hidden;
+  border: 1px solid #777;
+  border-radius: 7px;
+  background: #171717;
+  cursor: pointer;
 }
-.visor-muestra input:checked + span { outline: 2px solid var(--blanco-ficha); outline-offset: 2px; }
-.visor-muestra input:focus-visible + span { outline: 3px dashed white; outline-offset: 3px; }
-.visor-muestra input:disabled { cursor: not-allowed; }
-.visor-muestra input:disabled + span { opacity: .4; }
-.visor-muestra input:disabled + span::after {
-  content: "";
-  position: absolute;
-  width: 30px;
-  height: 2px;
-  background: white;
-  box-shadow: 0 1px 1px var(--negro-ficha);
-  transform: rotate(-45deg);
+.visor-muestra img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
 }
+.visor-muestra[aria-pressed="true"] { border: 2px solid white; padding: 2px; }
+.visor-muestra:focus-visible { outline: 2px dashed white; outline-offset: 2px; }
+.visor-muestra:disabled { opacity: .4; cursor: not-allowed; }
 .visor-acciones button:disabled { cursor: not-allowed; opacity: .45; }
 .visor-tallas legend {
   font-weight: 650;

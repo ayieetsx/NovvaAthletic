@@ -18,8 +18,8 @@
       <h2 id="visor-nombre"></h2>
       <p class="visor-precio"></p>
       <div class="visor-variantes">
-        <fieldset class="visor-colores">
-          <legend>Color · <span class="visor-color-actual"></span></legend>
+        <fieldset class="visor-modelos">
+          <legend>Modelo <span class="visor-estado-modelo"></span></legend>
           <div class="visor-muestras"></div>
         </fieldset>
         <fieldset class="visor-tallas">
@@ -42,7 +42,8 @@
   const opciones = miniaturas.querySelectorAll("button");
   const detalles = visor.querySelector(".visor-detalles");
   const muestras = detalles.querySelector(".visor-muestras");
-  const colorActual = detalles.querySelector(".visor-color-actual");
+  const estadoModelo = detalles.querySelector(".visor-estado-modelo");
+  let varianteElegida;
   const acciones = detalles.querySelectorAll("button[type=submit]");
   const opcionesTalla = detalles.querySelector(".visor-opciones-talla");
   const estadoTallas = detalles.querySelector(".visor-estado-tallas");
@@ -94,29 +95,39 @@
     });
   }
 
-  function dibujarColores(variantes) {
+  function dibujarModelos(variantes) {
     muestras.replaceChildren();
-    let primeraDisponible = true;
-    for (const variante of variantes) {
-      const etiqueta = document.createElement("label");
-      etiqueta.className = "visor-muestra";
-      const nombre = variante.color + (variante.disponible === false ? " (agotado)" : "");
-      etiqueta.title = nombre;
-      const radio = document.createElement("input");
-      radio.type = "radio";
-      radio.name = "color";
-      radio.value = variante.color;
-      radio.setAttribute("aria-label", nombre);
-      radio.disabled = variante.disponible === false;
-      if (!radio.disabled && primeraDisponible) {
-        radio.checked = true;
-        primeraDisponible = false;
-      }
-      const circulo = document.createElement("span");
-      circulo.setAttribute("aria-hidden", "true");
-      circulo.style.background = variante.muestra;
-      etiqueta.append(radio, circulo);
-      muestras.append(etiqueta);
+    const principal = new URL(prenda.foto, document.baseURI).href;
+    const inicial = variantes.find(item =>
+      item.disponible !== false && new URL(item.foto, document.baseURI).href === principal
+    );
+    varianteElegida = inicial;
+    const otras = variantes.filter(item => item !== inicial);
+    const opciones = [inicial, ...otras];
+    muestras.closest("fieldset").hidden = opciones.length < 2;
+    if (opciones.length < 2) return;
+    for (const item of opciones) {
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "visor-muestra";
+      boton.disabled = item?.disponible === false;
+      boton.setAttribute("aria-pressed", String(item === inicial));
+      const etiqueta = item?.nombre || "Foto principal";
+      boton.title = boton.disabled ? etiqueta + " (agotado)" : etiqueta;
+      boton.setAttribute("aria-label", boton.title);
+      const miniatura = new Image();
+      miniatura.alt = "";
+      miniatura.src = item?.foto || prenda.foto;
+      boton.append(miniatura);
+      boton.addEventListener("click", () => {
+        if (varianteElegida === item) return;
+        varianteElegida = item;
+        for (const opcion of muestras.children) {
+          opcion.setAttribute("aria-pressed", String(opcion === boton));
+        }
+        actualizarVariante();
+      });
+      muestras.append(boton);
     }
   }
 
@@ -137,13 +148,14 @@
   }
 
   function actualizarVariante() {
-    const elegido = muestras.querySelector("input:checked")?.value;
-    const variante = prenda.variantes?.find(item => item.color === elegido);
-    const agotada = Boolean(prenda.variantes?.length && !variante);
-    colorActual.textContent = variante?.color ?? (agotada ? "Agotado" : "Por confirmar");
-    for (const boton of acciones) boton.disabled = agotada;
-    const tallas = agotada ? [] : variante?.tallas ?? prenda.tallas ?? [];
+    const variante = varianteElegida;
+    const faltaModelo = Boolean(prenda.variantes?.length && !variante);
+    const agotada = faltaModelo && prenda.variantes.every(item => item.disponible === false);
+    estadoModelo.textContent = agotada ? "· Agotado" : faltaModelo ? "· Elige una foto" : "";
+    for (const boton of acciones) boton.disabled = faltaModelo || prenda.disponible === false;
+    const tallas = faltaModelo ? [] : variante?.tallas ?? prenda.tallas ?? [];
     dibujarTallas(tallas, agotada);
+    opcionesTalla.closest("fieldset").hidden = faltaModelo && !agotada;
 
     const precio = variante?.precio ?? prenda.precio;
     detalles.querySelector(".visor-precio").textContent = Number.isFinite(precio)
@@ -169,11 +181,9 @@
     estadoTallas.textContent = "";
   });
 
-  muestras.addEventListener("change", actualizarVariante);
   detalles.addEventListener("submit", evento => {
     evento.preventDefault();
-    const color = muestras.querySelector("input:checked:enabled")?.value || "";
-    if (prenda.variantes?.length && !color) return;
+    if (prenda.disponible === false || (prenda.variantes?.length && !varianteElegida)) return;
     const talla = opcionesTalla.querySelector('button[aria-pressed="true"]')?.value || "";
     const primeraTalla = opcionesTalla.querySelector("button:enabled");
     if (primeraTalla && !talla) {
@@ -183,7 +193,7 @@
     }
     visor.dispatchEvent(new CustomEvent("pedido-prenda", { detail: {
       accion: evento.submitter?.value || "consultar",
-      id: prenda.foto, color, talla
+      id: prenda.foto, modelo: varianteElegida?.id || "", talla
     } }));
   });
 
@@ -195,7 +205,7 @@
     visor.querySelector("#ayuda-chat-pedido")?.remove();
     nombre = prenda.nombre;
     detalles.querySelector("h2").textContent = nombre;
-    dibujarColores(prenda.variantes || []);
+    dibujarModelos(prenda.variantes || []);
     visor.showModal();
     actualizarVariante();
   });
