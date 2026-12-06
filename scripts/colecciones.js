@@ -209,15 +209,6 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       color: "Azul",
       foto: "Images/YoungLA/CamisaAzul.jpg"
     },
-
-    {
-      marca: "youngla",
-      nombre: "NegraLA",
-      genero: "hombre",
-      color: "Negro",
-      foto: "Images/YoungLA/CamisaNegraLA.jpg"
-    },
-
     {
       marca: "youngla",
       nombre: "Camisa Manga Larga Batman",
@@ -334,7 +325,8 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       nombre: "Playera negra de Trunks",
       genero: "hombre",
       color: "Negro",
-      foto: "Images/CivilRegime/Trunks.jpg"
+      foto: "Images/CivilRegime/Trunks.jpg",
+      fotoTrasera: "Images/YoungLA/CamisaNegraLA.jpg",
     },
     {
       marca: "CivilRegime",

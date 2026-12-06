@@ -38,7 +38,7 @@
     animation: novva-barrido 24s linear infinite;
     animation-delay: -1.2s;
   }
-  .bienvenida-banners img:nth-child(2) { animation-delay: -19.2s; }
+  .bienvenida-banners img:nth-child(2) { animation-delay: -19s; } /* 19s */
   .bienvenida-banners img:nth-child(3) { animation-delay: -13.2s; }
   .bienvenida-banners img:nth-child(4) { animation-delay: -7.2s; }
 }

@@ -145,6 +145,20 @@ dialog.visor-prenda {
   font-weight: 400;
   color: #ccc;
 }
+.visor-aviso-talla {
+  display: inline-block;
+  transform-origin: left center;
+  animation: resaltar-aviso-talla 750ms ease-in-out;
+}
+@keyframes resaltar-aviso-talla {
+  35%, 55% {
+    color: #ff7373;
+    transform: scale(var(--escala-aviso-talla, 1.18));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visor-aviso-talla { --escala-aviso-talla: 1; }
+}
 .visor-opciones-talla {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 72px), 1fr));

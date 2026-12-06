@@ -184,7 +184,10 @@
     const talla = opcionesTalla.querySelector('button[aria-pressed="true"]')?.value || "";
     const primeraTalla = opcionesTalla.querySelector("button:enabled");
     if (primeraTalla && !talla) {
-      estadoTallas.textContent = "· Elige tu talla";
+      const aviso = document.createElement("span");
+      aviso.textContent = "· Elige una talla";
+      if (evento.submitter?.value === "agregar") aviso.className = "visor-aviso-talla";
+      estadoTallas.replaceChildren(aviso);
       primeraTalla.focus();
       return;
     }
