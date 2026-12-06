@@ -170,9 +170,8 @@
       place-items: center;
       width: 38px;
       height: 38px;
-      border: 1px solid #c9edff70;
       border-radius: 12px;
-      background: #08172299;
+      
     }
     @media (max-width: 900px) {
       .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }

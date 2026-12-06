@@ -23,7 +23,8 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
     ciruela: { color: "Ciruela", muestra: "#724568" },
     azulNegro: { color: "Azul con negro", muestra: "linear-gradient(135deg, #316ac4 50%, #16171a 50%)" },
     negroBlanco: { color: "Negro con blanco", muestra: "linear-gradient(135deg, #16171a 50%, #f7f5ef 50%)" },
-    negroRojo: { color: "Negro con rojo", muestra: "linear-gradient(135deg, #16171a 50%, #c93943 50%)" }
+    negroRojo: { color: "Negro con rojo", muestra: "linear-gradient(135deg, #16171a 50%, #c93943 50%)" },
+    moradoAzul: { color: "Morado con azul", muestra: "linear-gradient(135deg, #800080 50%, #316ac4 50%)" }
   };
 
   const muestrasPorNombre = new Map(
@@ -122,7 +123,9 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "breath",
       nombre: "Pantalon negro bordado blanco",
       genero: "hombre",
-      foto: "Images/BreathDivinity/PantalonNegroBordadoBlanco.jpg"
+      foto: "Images/BreathDivinity/PantalonNegroBordadoBlanco.jpg",
+
+      precio: null
     },
 
     {
