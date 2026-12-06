@@ -6,7 +6,6 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
 
   
 
-  // Paleta reutilizable. En cada prenda: { ...COLORES.azul, tallas: ["M"], disponible: true }.
   const COLORES = {
     negro: { color: "Negro", muestra: "#16171a" },
     blanco: { color: "Blanco", muestra: "#f7f5ef" },
@@ -431,6 +430,21 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
 
     // fin marca AloYoga
     // lululemon
+
+    {
+      marca: "lulu",
+      nombre: "Chamarras De Compresión",
+      genero: "mujer",
+      foto: "Images/lululemon/ChamarrasComp1.jpg",
+      fotosExtra: ["Images/lululemon/ChamarrasComp2.jpg", "Images/lululemon/ChamarrasComp3.jpg"],
+      tallas: ["Unitalla"],
+      precio: 390,
+      textoConMarcas: [
+        "Todos los colores disponibles.",
+        "Logo vinil textil.",
+      ]
+
+    },
     {
       marca: "lulu",
       nombre: "Chamarra con capucha en azul y negro",
@@ -465,7 +479,72 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       foto: "Images/lululemon/Conjunto2.jpg"
     },
 
+
+
+
+
     // Dfyne
+
+    {
+      marca: "dfyne",
+      nombre: "Chamarras",
+      genero: "mujer",
+      tallas: ["Unitalla"],
+      foto: "Images/Dfyne/ConjuntosChamarras.jpg",
+      fotoTrasera: "Images/Dfyne/ConjuntosChamarras2.jpg",
+      mensaje: {texto: ""},
+      textoConMarcas: [
+        "Excelente Calidad.",
+        "Cierre hasta el cuello.",
+        "Bolsas Funcionales.",
+        "¡Todos los colores disponibles!",
+      ],
+      precio: 390,
+      variantes: [ // Conjunto de colores solo imagenes
+        { 
+          color: "Rosa",
+          marca: "dfyne",
+          nombre: "Rosa",
+          foto: "Images/Dfyne/Rosa.jpg",
+          genero: "mujer",
+          precio: 390,
+        },
+        {
+          color: "Verde",
+          marca: "dfyne",
+          nombre: "Verde",
+          foto: "Images/Dfyne/Verde.jpg",
+          genero: "mujer",
+          precio: 390,
+        },
+        {
+          color: "Negro",
+          marca: "dfyne",
+          nombre: "Negro",
+          foto: "Images/Dfyne/Negro.jpg",
+          genero: "mujer",
+          precio: 390,
+        },
+        
+        {
+          color: "Negro Oscuro",
+          marca: "dfyne",
+          nombre: "Negro Oscuro",
+          foto: "Images/Dfyne/Negro Oscuro.jpg",
+          genero: "mujer",
+          precio: 390,
+        },
+        {
+          color: "Beige",
+          marca: "dfyne",
+          nombre: "Beige",
+          foto: "Images/Dfyne/Beige.jpg",
+          genero: "mujer",
+          precio: 390,
+        }
+        
+      ]
+    },
     {
       marca: "dfyne",
       nombre: "Chamarra verde olivo con cierre",

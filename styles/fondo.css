@@ -68,6 +68,10 @@ main.catalogo-novva {
   80%           { opacity: .35; }
 }
 
+:root {
+  --ciclo-portada: 24s;
+}
+
 body::before {
   background-color: #07565c;
   background-blend-mode: luminosity;
@@ -76,7 +80,7 @@ body::before {
 
 @media (prefers-reduced-motion: no-preference) {
   body::before {
-    animation: novva-color-fondo 24s linear infinite;
+    animation: novva-color-fondo var(--ciclo-portada) linear infinite;
   }
 }
 

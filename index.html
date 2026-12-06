@@ -32,7 +32,13 @@
       <div class="pestana-logo">
         <img src="Images/Logo.png" alt="">
       </div>
-      <h1>Novva Athletic</h1>
+      <div class="pestana-enlaces">
+        <h1><a href="#inicio">Novva Athletic</a></h1>
+        <div class="pestana-apartados">
+          <a class="pestana-accesorios" href="#/accesorios">Accesorios</a>
+          <span class="pestana-suplementos">Suplementos <small>(¡Próximamente!)</small></span>
+        </div>
+      </div>
       <button type="button" id="abrir-lista" aria-label="Mi lista, 0 prendas" aria-haspopup="dialog" title="Mi lista">
         <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
           <path d="M4 7.5h16l1 14H3l1-14Z" stroke-linejoin="round"/>
@@ -123,11 +129,14 @@
             <span class="marca-flecha" aria-hidden="true">↘</span>
            </a>
         </div>
-        <p class="aviso-suplementos">¡Suplementos<span> Próximanente!</span></p>
       </nav>
 
-      <a class="volver-marcas" href="#marcas" aria-hidden="true">← Volver</a>
+      <a class="volver-marcas" href="#marcas" hidden>← Volver</a>
       <div class="colecciones" id="gallery" aria-label="Colecciones por marca" hidden></div>
+      <section class="coleccion-marca" id="vista-accesorios" aria-labelledby="titulo-accesorios" hidden>
+        <h2 id="titulo-accesorios">Accesorios</h2>
+        <p>Próximamente.</p>
+      </section>
 
       <footer class="pie-tienda">
         <div>

@@ -35,34 +35,34 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .bienvenida-banners img {
-    animation: novva-barrido 24s linear infinite;
-    animation-delay: -1.2s;
+    animation: novva-barrido var(--ciclo-portada) linear infinite;
+    animation-delay: calc(var(--ciclo-portada) * -.05);
   }
-  .bienvenida-banners img:nth-child(2) { animation-delay: -19s; } /* 19s */
-  .bienvenida-banners img:nth-child(3) { animation-delay: -13.2s; }
-  .bienvenida-banners img:nth-child(4) { animation-delay: -7.2s; }
+  .bienvenida-banners img:nth-child(2) { animation-delay: calc(var(--ciclo-portada) * -.80); }
+  .bienvenida-banners img:nth-child(3) { animation-delay: calc(var(--ciclo-portada) * -.55); }
+  .bienvenida-banners img:nth-child(4) { animation-delay: calc(var(--ciclo-portada) * -.30); }
 }
 
 @keyframes novva-barrido {
   0% {
     z-index: 2;
     opacity: 1;
-    clip-path: polygon(-25% 0, -25% 0, -50% 100%, -50% 100%);
+    clip-path: polygon(-25% 0, 0% 0, -25% 100%, -25% 100%);
   }
   5%, 24.99% {
     z-index: 2;
     opacity: 1;
-    clip-path: polygon(-25% 0, 130% 0, 105% 100%, -50% 100%);
+    clip-path: polygon(-25% 0, 125% 0, 100% 100%, -25% 100%);
   }
   25%, 30% {
     z-index: 1;
     opacity: 1;
-    clip-path: polygon(-25% 0, 130% 0, 105% 100%, -50% 100%);
+    clip-path: polygon(-25% 0, 125% 0, 100% 100%, -25% 100%);
   }
   30.01%, 100% {
     z-index: 0;
     opacity: 0;
-    clip-path: polygon(-25% 0, -25% 0, -50% 100%, -50% 100%);
+    clip-path: polygon(-25% 0, 0% 0, -25% 100%, -25% 100%);
   }
 }
 
