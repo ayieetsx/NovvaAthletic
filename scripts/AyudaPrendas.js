@@ -18,3 +18,6 @@
     //     { color: "Negro con blanco", tallas: ["S", "M", "L"], disponible : true or false }
     //   ]
     // },d
+
+      // Agrega accesorios aquí con nombre, foto, precio y tallas.
+

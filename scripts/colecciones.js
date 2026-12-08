@@ -54,6 +54,44 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
   
   
   // listado de todos las prendas
+  // Agrega productos en el apartado correspondiente.
+  const accesorios = [
+    {
+      titulo: "Diademas de mujer",
+      subsecciones: [
+        {
+          titulo: "Diademas Gymshark",
+          marca: "Gymshark",
+          productos: [
+            {
+              nombre: "Diadema Gymshark (ejemplo)",
+              foto: "Images/Logos/Gymshark/images",
+              tallas: ["Unitalla"],
+              disponible: false,
+              mensaje: "Ficha de muestra con una imagen temporal.",
+            },
+          ],
+        },
+        { titulo: "Diademas Alo", marca: "Alo", productos: [] },
+      ],
+    },
+    {
+      titulo: "Pulseras (Ejemplo)",
+      subsecciones: [
+        {
+          marca: "Accesorios",
+          productos: [
+            {
+              nombre: "Pulsera",
+              foto: "Images/Accesorios/EsponjaMaquillaje.jpg",
+              precio: 50,
+            },
+          ],
+        },
+      ],
+    },
+  ];
+
   const prendas = [
     // Comienzo marca BreathDivinity ///////////////////////////////////////////////////////////////////
 
@@ -690,6 +728,18 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
     return card;
   }
 
+  function rejillaDe(inventario, marcaNombre) {
+    const rejilla = crear("div", "rejilla-prendas");
+    for (const prenda of inventario) {
+      catalogoNovva.set(prenda.foto, { ...prenda, variantes: variantesDe(prenda), marcaNombre: prenda.marcaNombre ?? marcaNombre });
+      const ficha = tarjeta(prenda);
+      ficha.dataset.genero = prenda.genero || "";
+      rejilla.append(ficha);
+      entrada?.observe(ficha);
+    }
+    return rejilla;
+  }
+
   function coleccion(marca) {
     const seccion = crear("section", "coleccion-marca");
     seccion.id = "coleccion-" + marca.id;
@@ -714,14 +764,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       return seccion;
     }
 
-    const rejilla = crear("div", "rejilla-prendas");
-    for (const prenda of inventario) {
-      catalogoNovva.set(prenda.foto, { ...prenda, variantes: variantesDe(prenda), marcaNombre: marca.nombre });
-      const ficha = tarjeta(prenda);
-      ficha.dataset.genero = prenda.genero || "";
-      rejilla.append(ficha);
-      entrada?.observe(ficha);
-    }
+    const rejilla = rejillaDe(inventario, marca.nombre);
     const estado = crear("p", "coleccion-estado");
     estado.setAttribute("role", "status");
     seccion.append(rejilla, estado);
@@ -742,6 +785,21 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
     return seccion;
   }
 
-  contenedor.replaceChildren(...marcas.map(coleccion));
+  const vistaAccesorios = document.getElementById("vista-accesorios");
+  if (vistaAccesorios) {
+    for (const categoria of accesorios) {
+      const seccion = crear("section", "accesorios-categoria");
+      seccion.append(crear("h3", "accesorios-categoria-titulo", categoria.titulo));
+      for (const grupo of categoria.subsecciones) {
+        const subseccion = crear("section", "accesorios-subseccion");
+        if (grupo.titulo) subseccion.append(crear("h4", "accesorios-subseccion-titulo", grupo.titulo));
+        const inventario = grupo.productos.filter(item => item?.nombre?.trim() && item?.foto?.trim());
+        if (inventario.length) subseccion.append(rejillaDe(inventario, grupo.marca));
+        seccion.append(subseccion);
+      }
+      vistaAccesorios.append(seccion);
+    }
+  }
+  contenedor.append(...marcas.map(coleccion));
 })();
 

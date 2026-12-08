@@ -32,8 +32,7 @@
 
         portada.hidden = marcas.hidden = enApartado;
         volver.hidden = !enApartado;
-        galeria.hidden = !enApartado || enAccesorios;
-        accesorios.hidden = !enAccesorios;
+        galeria.hidden = !enApartado;
         if (enAccesorios) enlaceAccesorios.setAttribute("aria-current", "page");
         else enlaceAccesorios.removeAttribute("aria-current");
         for (const coleccion of secciones) {
