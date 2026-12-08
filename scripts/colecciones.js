@@ -424,23 +424,44 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
     //fin marca Civil Regime
 
     // Comienzo Marca AloYoga ///////////////////////////////////////////////////////////////////////////////////
-
-    {
-      marca: "aloyoga",
-      nombre: "Chamarra Alo 1",
-      genero: "mujer",
-      foto: "Images/AloYoga/Chamarra2.jpg"
-    },
-
-    {
-      marca: "aloyoga",
-      nombre: "Chamarra Rosa Alo",
-      genero: "mujer",
-      color: "Rosa",
-      foto: "Images/AloYoga/ChamarraRosa.jpg"
-    },
-
     
+    {
+      marca: "aloyoga",
+      nombre: "Chamarra Aloyoga",
+      genero: "mujer",
+      foto: "Images/AloYoga/Conjuntos/Conjunto1/ChamarraPrev.jpg",
+      precio: 350,
+      textoConMarcas: [
+        "Orificio para el dedo pulgar",
+
+      ],
+      variantes: [
+        {
+          nombreColor: "Azul Claro",
+          color: "azul",
+          foto: "Images/AloYoga/Conjuntos/Conjunto1/AzulClaro.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Rosa Pollo",
+          color: "rosa",
+          disponible: true,
+          foto: "Images/AloYoga/Conjuntos/Conjunto1/rosapastel.jpg"
+        },
+        {
+          nombreColor: "Negro",
+          color: "negro",
+          foto: "Images/AloYoga/Conjuntos/Conjunto1/Negra.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Blanca",
+          color: "azul",
+          foto: "Images/AloYoga/Conjuntos/Conjunto1/Blanca.jpg",
+          disponible: true,
+        },
+      ],
+    },
     {
       marca: "aloyoga",
       nombre: "Conjunto Azul Marino",
@@ -467,21 +488,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       foto: "Images/AloYoga/ConjuntoCeleste.jpg"
     },
     
-    {
-      marca: "aloyoga",
-      nombre: "Conjunto Azul",
-      genero: "mujer",
-      foto: "Images/AloYoga/ConjuntoCeleste1.jpg"
-    },
-    
-    {
-      marca: "aloyoga",
-      nombre: "Conjunto Crema",
-      genero: "mujer",
-      color: "Crema",
-      foto: "Images/AloYoga/ConjuntoCrema.jpg"
-    },
-    
+
     {
       marca: "aloyoga",
       nombre: "Conjunto Azul Marino 2",
@@ -575,6 +582,44 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
     },
     {
       marca: "lulu",
+      nombre: "Conjunto Lululemon",
+      genero: "mujer",
+      foto: "Images/lululemon/Conjuntos/Conjunto1/ConjuntoPrev.jpg",
+      precio: 650,
+      tallas: ["Unitalla"],
+      textoConMarcas: [
+        "Bolsas funcionales",
+        "Cierre hasta el cuello"
+      ],
+      variantes: [
+        {
+          nombreColor: "Beige",
+          color: "beige",
+          foto: "Images/lululemon/Conjuntos/Conjunto1/Beige.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Azul Celeste",
+          color: "azul",
+          foto: "Images/lululemon/Conjuntos/Conjunto1/AzulCeleste.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Blanco",
+          color: "blanco",
+          foto: "Images/lululemon/Conjuntos/Conjunto1/Blanco.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Negro",
+          color: "negro",
+          foto: "Images/lululemon/Conjuntos/Conjunto1/Negro.jpg",
+          disponible: true,
+        }
+      ],
+    },
+    {
+      marca: "lulu",
       nombre: "Chamarra con capucha en azul y negro",
       genero: "mujer",
       foto: "Images/lululemon/chamarra1.jpg"
@@ -592,21 +637,6 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       color: "Negro",
       foto: "Images/lululemon/Chamarra3.jpg"
     },
-    {
-      marca: "lulu",
-      nombre: "Conjunto de top y short color ciruela",
-      genero: "mujer",
-      color: "Ciruela",
-      foto: "Images/lululemon/Conjunto1.jpg"
-    },
-    {
-      marca: "lulu",
-      nombre: "Conjunto de top y short celeste",
-      genero: "mujer",
-      color: "Celeste",
-      foto: "Images/lululemon/Conjunto2.jpg"
-    },
-
 
 
 
@@ -732,62 +762,85 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
     {
       marca: "dfyne",
       genero: "mujer",
-      tallas: ["Unitalla"],
+      tallas: ["S", "M", "L", "XL"],
+      nombre: "Conjunto Deportivo",
+      precio: 650,
       foto: "Images/Dfyne/Conjuntos/Chamarras/Chamarras1/Prev1.jpg",
+      textoConMarcas: [
+        "Pretinca ancha.",
+        "Logo en ambas piezas.",
+        "Chamarra compresiva.",
+        "Chamarra con cierre hasta el cuello.",
+        "Orificio para el dedo pulgar.",
+      ],
       variantes: [
-      {
-        color: "Beige",
-        nombreColor: "Arena",
-        nombre: "Conjunto con ribetes claros",
-        marca: "dfyne",
-        foto: "Images/Dfyne/Conjunto Creama.jpg",
-        genero: "mujer",
-      },
+        {
+          color: "Beige",
+          nombreColor: "Arena",
+          nombre: "Conjunto con ribetes claros",
+          foto: "Images/Dfyne/Conjunto Creama.jpg",
+          genero: "mujer",
+        },
+        {
+          color: "gris",
+          nombre: "Conjunto gris de chamarra y leggings",
+          genero: "mujer",
+          nombreColor: "Gris",
+          foto: "Images/Dfyne/Conjuntogris.jpg"
+        },
       ],
       
     },
     {
       marca: "dfyne",
-      nombre: "Chamarra con cuello mao",
+      nombre: "Chamarras con cuello mao",
       genero: "mujer",
-      tallas: ["S", "M", "L", "XL"],
+      precio: 390,
+      tallas: ["Unitalla"],
+      textoConMarcas: [
+        "Medio cierre.",
+        "Cuello mao",
+        "Logo reflejante DFYNE"
+      ],
       foto: "Images/Dfyne/Conjuntos/Chamarras/Chamarras1/Prev2.jpg",
-    },
-    {
-      marca: "dfyne",
-      nombre: "Chamarra verde olivo con cierre",
-      genero: "mujer",
-      color: "Verde olivo",
-      foto: "Images/Dfyne/ChamarraVerde.jpg"
+      variantes: [
+        {
+          marca: "dfyne",
+          genero: "mujer",
+          color: "Verde olivo",
+          foto: "Images/Dfyne/ChamarraVerde.jpg"
+        },
+        {
+          marca: "dfyne",
+          genero: "mujer",
+          color: "blanco",
+          nombreColor: "Blanco",
+          foto: "Images/Dfyne/Conjuntos/Chamarras/Chamarras2/ChamarraBlanca.jpg"
+        },
+        {
+          marca: "dfyne",
+          genero: "mujer",
+          color: "Azul",
+          nombreColor: "Azul Marino",
+          foto: "Images/Dfyne/Conjuntos/Chamarras/Chamarras2/ChamarraAzul.jpg"
+        },
+        {
+          marca: "dfyne",
+          genero: "mujer",
+          color: "negro",
+          nombreColor: "Negro",
+          foto: "Images/Dfyne/Conjuntos/Chamarras/Chamarras2/ChamarraNegra.jpg"
+        },
+      ],
     },
 
-    {
-      marca: "dfyne",
-      nombre: "Conjunto azul de top y leggings",
-      genero: "mujer",
-      color: "Azul",
-      foto: "Images/Dfyne/ConjuntoAzul.jpg"
-    },
-    {
-      marca: "dfyne",
-      nombre: "Conjunto blanco de top y leggings",
-      genero: "mujer",
-      color: "Blanco",
-      foto: "Images/Dfyne/ConjuntoBlanco.jpg"
-    },
     {
       marca: "dfyne",
       nombre: "Conjunto rosa y fucsia",
       genero: "mujer",
       foto: "Images/Dfyne/ConjuntoRosa.jpg"
     },
-    {
-      marca: "dfyne",
-      nombre: "Conjunto gris de chamarra y leggings",
-      genero: "mujer",
-      color: "Gris",
-      foto: "Images/Dfyne/Conjuntogris.jpg"
-    },
+
     {
       marca: "dfyne",
       nombre: "Conjunto de top crema y leggings beige",
@@ -803,9 +856,6 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       foto: "Images/Nike/ConjuntoAzul.jpg"
     },
   ];
-
-
-
 
 
 
