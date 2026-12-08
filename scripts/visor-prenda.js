@@ -127,11 +127,15 @@
     mostrarFoto(0);
   }
 
+  function tallaSeleccionada() {
+    return opcionesTalla.querySelector('button[aria-pressed="true"]')?.value || "";
+  }
+
   fotosGenerales.addEventListener("click", () => {
     if (varianteElegida === prenda) return;
     varianteElegida = prenda;
     for (const opcion of muestras.children) opcion.setAttribute("aria-pressed", "false");
-    actualizarVariante();
+    actualizarVariante(tallaSeleccionada());
   });
 
   function dibujarModelos(variantes) {
@@ -162,13 +166,13 @@
         for (const opcion of muestras.children) {
           opcion.setAttribute("aria-pressed", String(opcion === boton));
         }
-        actualizarVariante();
+        actualizarVariante(tallaSeleccionada());
       });
       muestras.append(boton);
     }
   }
 
-  function dibujarTallas(tallas, agotada) {
+  function dibujarTallas(tallas, agotada, tallaAnterior) {
     opcionesTalla.replaceChildren();
     const confirmadas = tallas.length > 0;
     estadoTallas.textContent = agotada ? "· Agotado" : confirmadas ? "" : "· Por confirmar";
@@ -179,13 +183,13 @@
       boton.value = valor;
       boton.disabled = !confirmadas;
       const unitalla = tallas.length === 1 && String(valor).trim().toLowerCase() === "unitalla";
-      boton.setAttribute("aria-pressed", String(unitalla));
+      boton.setAttribute("aria-pressed", String(confirmadas && (unitalla || boton.value === tallaAnterior)));
       boton.textContent = nombresTalla[String(valor).trim().toUpperCase()] ?? valor;
       opcionesTalla.append(boton);
     }
   }
 
-  function actualizarVariante() {
+  function actualizarVariante(tallaAnterior = "") {
     const variante = varianteElegida;
     fotosGenerales.setAttribute("aria-pressed", String(variante === prenda));
     const agotada = prenda.disponible === false || variante.disponible === false;
@@ -196,7 +200,7 @@
       .join(" ");
     for (const boton of acciones) boton.disabled = agotada;
     const tallas = variante.tallas ?? prenda.tallas ?? [];
-    dibujarTallas(agotada ? [] : tallas, agotada);
+    dibujarTallas(agotada ? [] : tallas, agotada, tallaAnterior);
 
     const mensaje = variante.mensaje ?? prenda.mensaje;
     nota.textContent = (typeof mensaje === "string" ? mensaje : mensaje?.texto || "").trim();
@@ -229,17 +233,24 @@
     estadoTallas.textContent = "";
   });
 
+  function mostrarAviso(estado, texto) {
+    const aviso = document.createElement("span");
+    aviso.className = "visor-aviso-seleccion";
+    aviso.textContent = "· " + texto;
+    estado.replaceChildren(aviso);
+  }
+
   detalles.addEventListener("submit", evento => {
     evento.preventDefault();
     if (prenda.disponible === false || varianteElegida.disponible === false) return;
-    const talla = opcionesTalla.querySelector('button[aria-pressed="true"]')?.value || "";
-    const primeraTalla = opcionesTalla.querySelector("button:enabled");
-    if (primeraTalla && !talla) {
-      const aviso = document.createElement("span");
-      aviso.textContent = "· Elige una talla";
-      if (evento.submitter?.value === "agregar") aviso.className = "visor-aviso-talla";
-      estadoTallas.replaceChildren(aviso);
-      primeraTalla.focus();
+    const talla = tallaSeleccionada();
+    const faltaColor = varianteElegida === prenda && muestras.childElementCount > 0;
+    const primerColor = faltaColor ? muestras.querySelector("button:enabled") : null;
+    const primeraTalla = talla ? null : opcionesTalla.querySelector("button:enabled");
+    if (faltaColor) mostrarAviso(estadoModelo, primerColor ? "Elige un color" : "Sin colores disponibles");
+    if (primeraTalla) mostrarAviso(estadoTallas, "Elige una talla");
+    if (faltaColor || primeraTalla) {
+      (primerColor || primeraTalla)?.focus();
       return;
     }
     visor.dispatchEvent(new CustomEvent("pedido-prenda", { detail: {

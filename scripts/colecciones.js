@@ -248,6 +248,8 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "youngla",
       nombre: "ChamarraLA",
       genero: "hombre",
+      precio: 390,
+      tallas: ["Unitalla"],
       foto: "Images/YoungLA/CojuntoPrevLA.jpg",
       textoConMarcas: [
         "Tela ligeramente afelpada.",
@@ -256,6 +258,33 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
         "Chamarra con gorra.",
         "Bolsas funcionales.",
         "Orificio en el dedo pulgar.",
+      ],
+
+      variantes: [
+        {
+          nombreColor: "Rosa",
+          color: "rosa",
+          disponible: true,
+          foto: "Images/YoungLA/Chamarra.jpg"
+        },
+                {
+          nombreColor: "Blanco",
+          color: "blanco",
+          disponible: true,
+          foto: "Images/YoungLA/Chamarra2.jpg"
+        },
+                {
+          nombreColor: "Verde",
+          color: "verde",
+          disponible: true,
+          foto: "Images/YoungLA/Chamarra3.jpg"
+        },
+        {
+          nombreColor: "Negro",
+          color: "negro",
+          disponible: true,
+          foto: "Images/YoungLA/Chamarra4.jpg"
+        }
       ]
     },
     {
@@ -636,7 +665,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
         {
           color: "Beige",
           marca: "dfyne",
-          nombre: "Beige",
+          nombreColor: "Beige",
           foto: "Images/Dfyne/Beige.jpg",
           genero: "mujer",
           precio: 390,
@@ -659,6 +688,23 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
         "Short largo con pretina ancha",
       ]
 
+    },
+    {
+      marca: "dfyne",
+      nombre: "Conjunto deportivo DFYNE",
+      genero: "mujer",
+      tallas: ["S", "M", "G", "XL"],
+      foto: "Images/Dfyne/Conjuntos/Conjunto1/Conjuntosprev.jpg",
+      precio: 630,
+
+      variantes: [
+        {
+          nombreColor: "Azul Oceano",
+          color: "Azul",
+          foto: "Images/Dfyne/Conjuntos/Conjunto1/Conjunto1.jpg",
+          disponible: true,
+        }
+      ],
     },
     {
       marca: "dfyne",

@@ -52,6 +52,7 @@ const ejemploConColor = {
           marca: "breath",
           nombre: "Neon",
           genero: "hombre",
+          nombreColor: "Neon increible",
           color: "Morado con azul",
           tallas: ["S", "M", "L"],
           disponible: true,
