@@ -30,13 +30,18 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
     Object.values(COLORES).map(({ color, muestra }) => [color.toLowerCase(), muestra])
   );
 
+  // En cada variante puedes poner nombreColor: "Azul marino".
   function variantesDe(prenda) {
-    const variantes = prenda.variantes ?? (prenda.color ? [prenda] : []);
+    const variantes = prenda.variantes ?? [];
     return variantes.map(variante => {
-      const nombre = variante.color.trim().toLowerCase();
+      const color = variante.color?.trim();
+      const nombreColor = variante.nombreColor?.trim() || color || "";
+      const nombre = (color || nombreColor).toLowerCase();
       const muestra = variante.muestra || muestrasPorNombre.get(nombre) ||
         (CSS.supports("color", nombre) ? nombre : "transparent");
-      return { ...variante, muestra };
+      const foto = variante.foto || prenda.foto;
+      const id = variante.id ?? variante.nombre ?? color ?? foto;
+      return { ...variante, foto, id, nombreColor, nombre: variante.nombre || nombreColor || prenda.nombre, muestra };
     });
   }
 
@@ -241,6 +246,20 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
 
     {
       marca: "youngla",
+      nombre: "ChamarraLA",
+      genero: "hombre",
+      foto: "Images/YoungLA/CojuntoPrevLA.jpg",
+      textoConMarcas: [
+        "Tela ligeramente afelpada.",
+        "Logo YOUNGLA.",
+        "Cierre hasta al cuello.",
+        "Chamarra con gorra.",
+        "Bolsas funcionales.",
+        "Orificio en el dedo pulgar.",
+      ]
+    },
+    {
+      marca: "youngla",
       nombre: "Camisa Azul",
       genero: "hombre",
       color: "Azul",
@@ -325,6 +344,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       nombre: "Pants claros con estampado",
       genero: "hombre",
       foto: "Images/YoungLA/PantsBordadoLA.jpg"
+      
     },
     {
       marca: "youngla",
@@ -485,6 +505,47 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
     },
     {
       marca: "lulu",
+      nombre: "Short pretina ancha con bolsos incluidos",
+      genero: "mujer",
+      foto: "Images/lululemon/pretinaprev1.jpg",
+      fotosExtra: ["Images/lululemon/pretinaprev2.jpg"],
+      tallas: ["Unitalla"],
+      textoConMarcas: [
+        "Logo en ambas piezas.",
+        "Bicolor.",
+        "Blusa con copas incluidas.",
+        "Tela ligera y fresca.",
+      ],
+      precio: 490,
+      variantes: [
+        {
+          nombreColor: "Azul Pastel",
+          color: "azul",
+          foto: "Images/lululemon/pretina1.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Rojo Cereza",
+          color: "Rojo",
+          foto: "Images/lululemon/pretinaroja.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Beige",
+          color: "Beige",
+          foto: "Images/lululemon/pretinabeige.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Negro",
+          color: "Beige",
+          foto: "Images/lululemon/pretinanegra.jpg",
+          disponible: true,
+        },
+      ],
+    },
+    {
+      marca: "lulu",
       nombre: "Chamarra con capucha en azul y negro",
       genero: "mujer",
       foto: "Images/lululemon/chamarra1.jpg"
@@ -585,6 +646,22 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
     },
     {
       marca: "dfyne",
+      nombre: "Conjunto de tirantes en varios colores",
+      genero: "mujer",
+      foto: "Images/Dfyne/ConjuntoDfyne.jpg",
+      tallas: ["Unitalla"],
+      precio: 430,
+      mensaje: {texto: "¡Puedes preguntar por colores disponibles!"},
+      textoConMarcas: [
+        "Top con copas incluidas.",
+        "Escote en la espalda.",
+        "Logo DFYNE en ambas piezas",
+        "Short largo con pretina ancha",
+      ]
+
+    },
+    {
+      marca: "dfyne",
       nombre: "Chamarra verde olivo con cierre",
       genero: "mujer",
       color: "Verde olivo",
@@ -609,12 +686,6 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       genero: "mujer",
       color: "Blanco",
       foto: "Images/Dfyne/ConjuntoBlanco.jpg"
-    },
-    {
-      marca: "dfyne",
-      nombre: "Conjunto de tirantes en varios colores",
-      genero: "mujer",
-      foto: "Images/Dfyne/ConjuntoDfyne.jpg"
     },
     {
       marca: "dfyne",

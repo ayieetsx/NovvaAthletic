@@ -15,8 +15,9 @@
       <h2 id="visor-nombre"></h2>
       <p class="visor-precio"></p>
       <div class="visor-variantes">
+        <button type="button" class="visor-fotos-generales" aria-label="Ver fotos generales" hidden><img alt=""></button>
         <fieldset class="visor-modelos">
-          <legend>Colores <span class="visor-estado-modelo"></span></legend>
+          <legend>Colores <span class="visor-estado-modelo" aria-live="polite"></span></legend>
           <div class="visor-muestras"></div>
         </fieldset>
         <fieldset class="visor-tallas">
@@ -42,6 +43,7 @@
   const nota = detalles.querySelector(".visor-mensaje");
   const listaDePuntos = detalles.querySelector(".visor-puntos");
   const muestras = detalles.querySelector(".visor-muestras");
+  const fotosGenerales = detalles.querySelector(".visor-fotos-generales");
   const estadoModelo = detalles.querySelector(".visor-estado-modelo");
   let varianteElegida;
   const acciones = detalles.querySelectorAll("button[type=submit]");
@@ -125,23 +127,29 @@
     mostrarFoto(0);
   }
 
+  fotosGenerales.addEventListener("click", () => {
+    if (varianteElegida === prenda) return;
+    varianteElegida = prenda;
+    for (const opcion of muestras.children) opcion.setAttribute("aria-pressed", "false");
+    actualizarVariante();
+  });
+
   function dibujarModelos(variantes) {
     muestras.replaceChildren();
     const principal = new URL(prenda.foto, document.baseURI).href;
     const conFotoPrincipal = variantes.filter(item => new URL(item.foto, document.baseURI).href === principal);
     const inicial = conFotoPrincipal.find(item => item.disponible !== false) ?? conFotoPrincipal[0] ?? prenda;
     varianteElegida = inicial;
-    const otras = variantes.filter(item => item !== inicial);
-    const opciones = [inicial, ...otras];
-    muestras.closest("fieldset").hidden = opciones.length < 2;
-    if (opciones.length < 2) return;
-    for (const item of opciones) {
+    fotosGenerales.hidden = !variantes.length || inicial !== prenda;
+    if (!fotosGenerales.hidden) fotosGenerales.querySelector("img").src = prenda.foto;
+    muestras.closest("fieldset").hidden = !variantes.length;
+    for (const item of variantes) {
       const boton = document.createElement("button");
       boton.type = "button";
       boton.className = "visor-muestra";
       boton.disabled = prenda.disponible === false || item.disponible === false;
       boton.setAttribute("aria-pressed", String(item === inicial));
-      const etiqueta = item === prenda ? "Foto principal" : item.nombre;
+      const etiqueta = item.nombreColor || item.nombre;
       boton.title = boton.disabled ? etiqueta + " (agotado)" : etiqueta;
       boton.setAttribute("aria-label", boton.title);
       const miniatura = new Image();
@@ -179,8 +187,13 @@
 
   function actualizarVariante() {
     const variante = varianteElegida;
+    fotosGenerales.setAttribute("aria-pressed", String(variante === prenda));
     const agotada = prenda.disponible === false || variante.disponible === false;
-    estadoModelo.textContent = agotada ? "· Agotado" : "";
+    const color = variante === prenda ? "" : variante.nombreColor;
+    estadoModelo.textContent = [color, agotada ? "Agotado" : ""]
+      .filter(Boolean)
+      .map(texto => "· " + texto)
+      .join(" ");
     for (const boton of acciones) boton.disabled = agotada;
     const tallas = variante.tallas ?? prenda.tallas ?? [];
     dibujarTallas(agotada ? [] : tallas, agotada);

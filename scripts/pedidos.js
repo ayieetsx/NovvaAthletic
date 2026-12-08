@@ -13,7 +13,13 @@
     const prenda = catalogoNovva.get(id);
     const variante = prenda.variantes?.find(item => item.id === modelo);
     const precio = variante?.precio ?? prenda.precio;
-    const detalles = [variante && "Modelo: " + variante.nombre, talla && "Talla: " + talla];
+    const color = variante ? variante.nombreColor : (!modelo ? prenda.color : "");
+    const nombreModelo = variante?.nombre;
+    const detalles = [
+      nombreModelo && nombreModelo !== color && "Modelo: " + nombreModelo,
+      color && "Color: " + color,
+      talla && "Talla: " + talla
+    ];
     if (Number.isFinite(precio) && (!modelo || variante)) detalles.push(monedaNovva.format(precio) + " MXN");
     return {
       foto: variante?.foto || prenda.foto,

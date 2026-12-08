@@ -19,5 +19,44 @@
     //   ]
     // },d
 
-      // Agrega accesorios aquí con nombre, foto, precio y tallas.
+      // agregar accesorios aquí con nombre, foto, precio y tallas
 
+const ejemplo = {
+      marca: "lulu",
+      nombre: "Chamarras De Compresión",
+      genero: "mujer",
+      foto: "Images/lululemon/ChamarrasComp1.jpg",
+      fotosExtra: ["Images/lululemon/ChamarrasComp2.jpg", "Images/lululemon/ChamarrasComp3.jpg"],
+      tallas: ["Unitalla"],
+      precio: 390,
+      mensaje: {texto: "UN EJEMPLOO JHEHJEJHE"},
+      textoConMarcas: [
+        "Todos los colores disponibles.",
+        "Logo vinil textil.",
+      ]
+
+}
+
+const ejemploConColor = {
+      marca: "breath",
+      nombre: "Pantalon negro bordado blanco",
+      genero: "hombre",
+      foto: "Images/BreathDivinity/PantalonNegroBordadoBlanco.jpg",
+      disponible: true,
+      tallas: ["S", "M", "L"],
+
+      precio: 1000,
+
+      variantes:[
+        {
+          marca: "breath",
+          nombre: "Neon",
+          genero: "hombre",
+          color: "Morado con azul",
+          tallas: ["S", "M", "L"],
+          disponible: true,
+          precio: 1200,
+          foto: "Images/BreathDivinity/PantalonBordadoNeon.jpg",
+        }
+      ]
+    }
