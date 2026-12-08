@@ -693,18 +693,65 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       marca: "dfyne",
       nombre: "Conjunto deportivo DFYNE",
       genero: "mujer",
-      tallas: ["S", "M", "G", "XL"],
+      tallas: ["S", "M", "L", "XL"],
       foto: "Images/Dfyne/Conjuntos/Conjunto1/Conjuntosprev.jpg",
       precio: 630,
+      textoConMarcas: [
+        "Logo bordado.",
+
+        "Copas incluidas."
+      ],
 
       variantes: [
         {
           nombreColor: "Azul Oceano",
-          color: "Azul",
+          color: "azul",
           foto: "Images/Dfyne/Conjuntos/Conjunto1/Conjunto1.jpg",
           disponible: true,
-        }
+        },
+        {
+          nombreColor: "Negro",
+          color: "negro",
+          foto: "Images/Dfyne/Conjuntos/Conjunto1/Conjuntonegro.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Rosa",
+          color: "rosa",
+          foto: "Images/Dfyne/Conjuntos/Conjunto1/ConjuntoRosa.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Blanco",
+          color: "blanco",
+          foto: "Images/Dfyne/Conjuntos/Conjunto1/ConjuntoBlanco.jpg",
+          disponible: true,
+        },
       ],
+    },
+    {
+      marca: "dfyne",
+      genero: "mujer",
+      tallas: ["Unitalla"],
+      foto: "Images/Dfyne/Conjuntos/Chamarras/Chamarras1/Prev1.jpg",
+      variantes: [
+      {
+        color: "Beige",
+        nombreColor: "Arena",
+        nombre: "Conjunto con ribetes claros",
+        marca: "dfyne",
+        foto: "Images/Dfyne/Conjunto Creama.jpg",
+        genero: "mujer",
+      },
+      ],
+      
+    },
+    {
+      marca: "dfyne",
+      nombre: "Chamarra con cuello mao",
+      genero: "mujer",
+      tallas: ["S", "M", "L", "XL"],
+      foto: "Images/Dfyne/Conjuntos/Chamarras/Chamarras1/Prev2.jpg",
     },
     {
       marca: "dfyne",
@@ -713,12 +760,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       color: "Verde olivo",
       foto: "Images/Dfyne/ChamarraVerde.jpg"
     },
-    {
-      marca: "dfyne",
-      nombre: "Conjunto color arena con ribetes claros",
-      genero: "mujer",
-      foto: "Images/Dfyne/Conjunto Creama.jpg"
-    },
+
     {
       marca: "dfyne",
       nombre: "Conjunto azul de top y leggings",
