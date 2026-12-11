@@ -10,10 +10,12 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
     negro: { color: "Negro", muestra: "#16171a" },
     negroOscuro: { color: "Negro oscuro", muestra: "#09090b" },
     blanco: { color: "Blanco", muestra: "#f7f5ef" },
+    crema: { color: "crema", muestra: "#faecd7" },
     gris: { color: "Gris", muestra: "#888d95" },
     azul: { color: "Azul", muestra: "#316ac4" },
     rojo: { color: "Rojo", muestra: "#c93943" },
     rosa: { color: "Rosa", muestra: "#e6a0bc" },
+    melon: { color: "melon", muestra: "#f8b756" },
     verde: { color: "Verde", muestra: "#478168" },
     beige: { color: "Beige", muestra: "#d8c3a1" },
     azulMarino: { color: "Azul marino", muestra: "#192d50" },
@@ -226,9 +228,24 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
     },
     {
       marca: "gymshark",
-      nombre: "Conjunto de top y short fruncidos",
+      nombre: "Crop Top Manga Corta y Short",
       genero: "mujer",
-      foto: "Images/GymShark/ConjuntoDeportivo.jpg"
+      foto: "Images/GymShark/ConjuntoDeportivo.jpg",
+      precio: 400,
+      tallas: ["Unitalla"],
+      textoConMarcas: [
+        "Logo bordado en ambas piezas.",
+        "Efecto push en el glúteo."
+      ],
+      
+      variantes: [
+        {
+          foto: "",
+          nombreColor: "Melon",
+          color: "melon",
+          disponible: true,
+        }
+      ]
     },
     {
       marca: "gymshark",
@@ -440,8 +457,8 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       ],
       variantes: [
         {
-          nombreColor: "Azul Claro",
-          color: "azul",
+          nombreColor: "Blanco",
+          color: "blanco",
           foto: "Images/AloYoga/Conjuntos/Conjunto1/AzulClaro.jpg",
           disponible: true,
         },
@@ -458,70 +475,70 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
           disponible: true,
         },
         {
-          nombreColor: "Blanca",
-          color: "azul",
+          nombreColor: "Crema",
+          color: "crema",
           foto: "Images/AloYoga/Conjuntos/Conjunto1/Blanca.jpg",
           disponible: true,
-        },
+        }
       ],
     },
     {
       marca: "aloyoga",
-      nombre: "Conjunto Azul Marino",
+      nombre: "Conjunto Deportivo ALO",
       genero: "mujer",
-      color: "Azul marino",
-      foto: "Images/AloYoga/Conjunto1.jpg"
+      foto: "Images/AloYoga/Conjuntos/Conjunto2/Prev.jpg",
+      precio: 550,
+      tallas: ["Unitalla"],
+      textoConMarcas: [
+        "Elástico bordado.",
+        "Blusita bordada.",
+        "Copas incluidas.",
+        "Baggy con bolsas funcionales.",
+      ],
+
+      variantes: [
+        {
+          nombreColor: "Hueso",
+          color: "crema",
+          disponible: true,
+          foto: ""
+        },
+        {
+          nombreColor: "Marino",
+          color: "azulMarino",
+          disponible: true,
+          foto: "Images/AloYoga/Conjuntos/Conjunto2/AzulMarino.jpg"
+          
+        },
+        {
+          nombreColor: "Negro",
+          color: "negro",
+          disponible: true,
+          foto: "Images/AloYoga/Conjuntos/Conjunto2/Negro.jpg"
+        }
+      ],
+    },
+    {
+
+    //  foto: "Images/AloYoga/Conjunto1.jpg"
     },
 
     
     {
-      marca: "aloyoga",
-      nombre: "Conjunto Gris",
-      genero: "mujer",
-      color: "Gris",
-      foto: "Images/AloYoga/Conjunto2.jpg"
+     // foto: "Images/AloYoga/Conjunto2.jpg"
     },
 
     
     {
-      marca: "aloyoga",
-      nombre: "Conjunto Celeste",
-      genero: "mujer",
-      color: "Celeste",
-      foto: "Images/AloYoga/ConjuntoCeleste.jpg"
-    },
-    
-
-    {
-      marca: "aloyoga",
-      nombre: "Conjunto Azul Marino 2",
-      genero: "mujer",
-      color: "Azul marino",
-      foto: "Images/AloYoga/ConjuntoMarino.jpg"
+      //foto: "Images/AloYoga/ConjuntoCeleste.jpg"
     },
     
     {
-      marca: "aloyoga",
-      nombre: "Conjunto Negro",
-      genero: "mujer",
-      color: "Negro",
-      foto: "Images/AloYoga/ConjuntoNegro.jpg"
+      //foto: "Images/AloYoga/ConjuntoNegro.jpg"
     },
     
     {
-      marca: "aloyoga",
-      nombre: "Conjunto Negro 2",
-      genero: "mujer",
-      color: "Negro",
-      foto: "Images/AloYoga/ConjuntoNegro2.jpg"
-    },
-    
-    {
-      marca: "aloyoga",
-      nombre: "Conjunto Rosa",
-      genero: "mujer",
-      color: "Rosa",
-      foto: "Images/AloYoga/ConjuntoRosa.jpg"
+     // foto: "Images/AloYoga/ConjuntoRosa.jpg"
     },
 
 
