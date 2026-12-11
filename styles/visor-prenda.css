@@ -144,8 +144,18 @@ dialog.visor-prenda {
 }
 .visor-modelos, .visor-tallas { min-width: 0; margin: 0; padding: 0; border: 0; }
 .visor-modelos legend, .visor-tallas legend { padding: 0; font-size: .85rem; }
-.visor-muestras { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px; }
-:is(.visor-muestra, .visor-fotos-generales) {
+.visor-muestras { display: flex; flex-wrap: wrap; gap: 10px; padding: 6px; }
+.visor-muestra {
+  box-sizing: border-box;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  background: var(--muestra-color, transparent);
+  cursor: pointer;
+}
+.visor-fotos-generales {
   box-sizing: border-box;
   width: 54px;
   height: 60px;
@@ -156,7 +166,7 @@ dialog.visor-prenda {
   background: #171717;
   cursor: pointer;
 }
-:is(.visor-muestra, .visor-fotos-generales) img {
+.visor-fotos-generales img {
   display: block;
   width: 100%;
   height: 100%;
@@ -164,7 +174,8 @@ dialog.visor-prenda {
   min-height: 0;
   object-fit: cover;
 }
-:is(.visor-muestra, .visor-fotos-generales)[aria-pressed="true"] { border: 2px solid white; }
+.visor-fotos-generales[aria-pressed="true"] { border: 2px solid white; }
+.visor-muestra[aria-pressed="true"] { outline: 2px solid white; outline-offset: 2px; }
 :is(.visor-muestra, .visor-fotos-generales):focus-visible { outline: 2px dashed white; outline-offset: 2px; }
 .visor-muestra:disabled { opacity: .4; cursor: not-allowed; }
 .visor-acciones button:disabled { cursor: not-allowed; opacity: .45; }

@@ -156,10 +156,7 @@
       const etiqueta = item.nombreColor || item.nombre;
       boton.title = boton.disabled ? etiqueta + " (agotado)" : etiqueta;
       boton.setAttribute("aria-label", boton.title);
-      const miniatura = new Image();
-      miniatura.alt = "";
-      miniatura.src = item.foto;
-      boton.append(miniatura);
+      boton.style.setProperty("--muestra-color", item.muestra);
       boton.addEventListener("click", () => {
         if (varianteElegida === item) return;
         varianteElegida = item;

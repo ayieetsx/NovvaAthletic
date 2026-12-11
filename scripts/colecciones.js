@@ -8,6 +8,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
 
   const COLORES = {
     negro: { color: "Negro", muestra: "#16171a" },
+    negroOscuro: { color: "Negro oscuro", muestra: "#09090b" },
     blanco: { color: "Blanco", muestra: "#f7f5ef" },
     gris: { color: "Gris", muestra: "#888d95" },
     azul: { color: "Azul", muestra: "#316ac4" },
@@ -27,7 +28,9 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
   };
 
   const muestrasPorNombre = new Map(
-    Object.values(COLORES).map(({ color, muestra }) => [color.toLowerCase(), muestra])
+    Object.entries(COLORES).flatMap(([clave, { color, muestra }]) => [
+      [clave.toLowerCase(), muestra], [color.toLowerCase(), muestra]
+    ])
   );
 
   // En cada variante puedes poner nombreColor: "Azul marino".
@@ -574,7 +577,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
         },
         {
           nombreColor: "Negro",
-          color: "Beige",
+          color: "negro",
           foto: "Images/lululemon/pretinanegra.jpg",
           disponible: true,
         },
