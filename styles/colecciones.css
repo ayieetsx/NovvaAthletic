@@ -201,3 +201,26 @@ html:has(#lista-pedidos[open], #consulta-pedido[open]) { overflow: hidden; }
 #descargas-pedido { padding-left: 20px; line-height: 1.8; }
 #descargas-pedido a { color: #b6e8f0; }
 #abrir-whatsapp { display: inline-block; text-decoration: none; }
+
+#titulo-accesorios {
+  margin: 0 0 clamp(28px, 5vw, 56px);
+  text-align: center;
+  font: 400 clamp(2rem, 5vw, 4rem)/1.1 "Archivo Black", system-ui, sans-serif;
+}
+.accesorios-categoria {
+  padding-block: clamp(18px, 3vw, 36px);
+  border-block-start: 1px solid rgb(255 255 255 / 55%);
+}
+.accesorios-categoria-titulo,
+.accesorios-subseccion-titulo {
+  text-align: center;
+}
+.accesorios-categoria-titulo {
+  margin: 0 0 20px;
+  font-size: clamp(1.35rem, 2.7vw, 2.1rem);
+}
+.accesorios-subseccion + .accesorios-subseccion { margin-block-start: 24px; }
+.accesorios-subseccion-titulo {
+  margin: 0 0 12px;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+}

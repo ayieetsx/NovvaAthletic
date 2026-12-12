@@ -6,14 +6,16 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
 
   
 
-  // Paleta reutilizable. En cada prenda: { ...COLORES.azul, tallas: ["M"], disponible: true }.
   const COLORES = {
     negro: { color: "Negro", muestra: "#16171a" },
+    negroOscuro: { color: "Negro oscuro", muestra: "#09090b" },
     blanco: { color: "Blanco", muestra: "#f7f5ef" },
+    crema: { color: "crema", muestra: "#faecd7" },
     gris: { color: "Gris", muestra: "#888d95" },
     azul: { color: "Azul", muestra: "#316ac4" },
     rojo: { color: "Rojo", muestra: "#c93943" },
     rosa: { color: "Rosa", muestra: "#e6a0bc" },
+    melon: { color: "melon", muestra: "#f8b756" },
     verde: { color: "Verde", muestra: "#478168" },
     beige: { color: "Beige", muestra: "#d8c3a1" },
     azulMarino: { color: "Azul marino", muestra: "#192d50" },
@@ -28,16 +30,23 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
   };
 
   const muestrasPorNombre = new Map(
-    Object.values(COLORES).map(({ color, muestra }) => [color.toLowerCase(), muestra])
+    Object.entries(COLORES).flatMap(([clave, { color, muestra }]) => [
+      [clave.toLowerCase(), muestra], [color.toLowerCase(), muestra]
+    ])
   );
 
+  // En cada variante puedes poner nombreColor: "Azul marino".
   function variantesDe(prenda) {
-    const variantes = prenda.variantes ?? (prenda.color ? [prenda] : []);
+    const variantes = prenda.variantes ?? [];
     return variantes.map(variante => {
-      const nombre = variante.color.trim().toLowerCase();
+      const color = variante.color?.trim();
+      const nombreColor = variante.nombreColor?.trim() || color || "";
+      const nombre = (color || nombreColor).toLowerCase();
       const muestra = variante.muestra || muestrasPorNombre.get(nombre) ||
         (CSS.supports("color", nombre) ? nombre : "transparent");
-      return { ...variante, muestra };
+      const foto = variante.foto || prenda.foto;
+      const id = variante.id ?? variante.nombre ?? color ?? foto;
+      return { ...variante, foto, id, nombreColor, nombre: variante.nombre || nombreColor || prenda.nombre, muestra };
     });
   }
 
@@ -55,6 +64,44 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
   
   
   // listado de todos las prendas
+  // Agrega productos en el apartado correspondiente.
+  const accesorios = [
+    {
+      titulo: "Diademas de mujer",
+      subsecciones: [
+        {
+          titulo: "Diademas Gymshark",
+          marca: "Gymshark",
+          productos: [
+            {
+              nombre: "Diadema Gymshark (ejemplo)",
+              foto: "Images/Logos/Gymshark/images",
+              tallas: ["Unitalla"],
+              disponible: false,
+              mensaje: "Ficha de muestra con una imagen temporal.",
+            },
+          ],
+        },
+        { titulo: "Diademas Alo", marca: "Alo", productos: [] },
+      ],
+    },
+    {
+      titulo: "Pulseras (Ejemplo)",
+      subsecciones: [
+        {
+          marca: "Accesorios",
+          productos: [
+            {
+              nombre: "Pulsera",
+              foto: "Images/Accesorios/EsponjaMaquillaje.jpg",
+              precio: 50,
+            },
+          ],
+        },
+      ],
+    },
+  ];
+
   const prendas = [
     // Comienzo marca BreathDivinity ///////////////////////////////////////////////////////////////////
 
@@ -181,9 +228,24 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
     },
     {
       marca: "gymshark",
-      nombre: "Conjunto de top y short fruncidos",
+      nombre: "Crop Top Manga Corta y Short",
       genero: "mujer",
-      foto: "Images/GymShark/ConjuntoDeportivo.jpg"
+      foto: "Images/GymShark/ConjuntoDeportivo.jpg",
+      precio: 400,
+      tallas: ["Unitalla"],
+      textoConMarcas: [
+        "Logo bordado en ambas piezas.",
+        "Efecto push en el glúteo."
+      ],
+      
+      variantes: [
+        {
+          foto: "",
+          nombreColor: "Melon",
+          color: "melon",
+          disponible: true,
+        }
+      ]
     },
     {
       marca: "gymshark",
@@ -202,6 +264,49 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
     // fin marca GymShark
     // Comienzo Marca YoungLA /////////////////////////////////////////////////////////////////////////////
 
+    {
+      marca: "youngla",
+      nombre: "ChamarraLA",
+      genero: "hombre",
+      precio: 390,
+      tallas: ["Unitalla"],
+      foto: "Images/YoungLA/CojuntoPrevLA.jpg",
+      textoConMarcas: [
+        "Tela ligeramente afelpada.",
+        "Logo YOUNGLA.",
+        "Cierre hasta al cuello.",
+        "Chamarra con gorra.",
+        "Bolsas funcionales.",
+        "Orificio en el dedo pulgar.",
+      ],
+
+      variantes: [
+        {
+          nombreColor: "Rosa",
+          color: "rosa",
+          disponible: true,
+          foto: "Images/YoungLA/Chamarra.jpg"
+        },
+                {
+          nombreColor: "Blanco",
+          color: "blanco",
+          disponible: true,
+          foto: "Images/YoungLA/Chamarra2.jpg"
+        },
+                {
+          nombreColor: "Verde",
+          color: "verde",
+          disponible: true,
+          foto: "Images/YoungLA/Chamarra3.jpg"
+        },
+        {
+          nombreColor: "Negro",
+          color: "negro",
+          disponible: true,
+          foto: "Images/YoungLA/Chamarra4.jpg"
+        }
+      ]
+    },
     {
       marca: "youngla",
       nombre: "Camisa Azul",
@@ -288,6 +393,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       nombre: "Pants claros con estampado",
       genero: "hombre",
       foto: "Images/YoungLA/PantsBordadoLA.jpg"
+      
     },
     {
       marca: "youngla",
@@ -338,99 +444,200 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
     //fin marca Civil Regime
 
     // Comienzo Marca AloYoga ///////////////////////////////////////////////////////////////////////////////////
+    
+    {
+      marca: "aloyoga",
+      nombre: "Chamarra Aloyoga",
+      genero: "mujer",
+      foto: "Images/AloYoga/Conjuntos/Conjunto1/ChamarraPrev.jpg",
+      precio: 350,
+      textoConMarcas: [
+        "Orificio para el dedo pulgar",
 
+      ],
+      variantes: [
+        {
+          nombreColor: "Blanco",
+          color: "blanco",
+          foto: "Images/AloYoga/Conjuntos/Conjunto1/AzulClaro.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Rosa Pollo",
+          color: "rosa",
+          disponible: true,
+          foto: "Images/AloYoga/Conjuntos/Conjunto1/rosapastel.jpg"
+        },
+        {
+          nombreColor: "Negro",
+          color: "negro",
+          foto: "Images/AloYoga/Conjuntos/Conjunto1/Negra.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Crema",
+          color: "crema",
+          foto: "Images/AloYoga/Conjuntos/Conjunto1/Blanca.jpg",
+          disponible: true,
+        }
+      ],
+    },
     {
       marca: "aloyoga",
-      nombre: "Chamarra Alo 1",
+      nombre: "Conjunto Deportivo ALO",
       genero: "mujer",
-      foto: "Images/AloYoga/Chamarra2.jpg"
+      foto: "Images/AloYoga/Conjuntos/Conjunto2/Prev.jpg",
+      precio: 550,
+      tallas: ["Unitalla"],
+      textoConMarcas: [
+        "Elástico bordado.",
+        "Blusita bordada.",
+        "Copas incluidas.",
+        "Baggy con bolsas funcionales.",
+      ],
+
+      variantes: [
+        {
+          nombreColor: "Hueso",
+          color: "crema",
+          disponible: true,
+          foto: ""
+        },
+        {
+          nombreColor: "Marino",
+          color: "azulMarino",
+          disponible: true,
+          foto: "Images/AloYoga/Conjuntos/Conjunto2/AzulMarino.jpg"
+          
+        },
+        {
+          nombreColor: "Negro",
+          color: "negro",
+          disponible: true,
+          foto: "Images/AloYoga/Conjuntos/Conjunto2/Negro.jpg"
+        }
+      ],
+    },
+    {
+
+    //  foto: "Images/AloYoga/Conjunto1.jpg"
     },
 
+    
     {
-      marca: "aloyoga",
-      nombre: "Chamarra Rosa Alo",
-      genero: "mujer",
-      color: "Rosa",
-      foto: "Images/AloYoga/ChamarraRosa.jpg"
+     // foto: "Images/AloYoga/Conjunto2.jpg"
     },
 
     
     {
-      marca: "aloyoga",
-      nombre: "Conjunto Azul Marino",
-      genero: "mujer",
-      color: "Azul marino",
-      foto: "Images/AloYoga/Conjunto1.jpg"
-    },
-
-    
-    {
-      marca: "aloyoga",
-      nombre: "Conjunto Gris",
-      genero: "mujer",
-      color: "Gris",
-      foto: "Images/AloYoga/Conjunto2.jpg"
-    },
-
-    
-    {
-      marca: "aloyoga",
-      nombre: "Conjunto Celeste",
-      genero: "mujer",
-      color: "Celeste",
-      foto: "Images/AloYoga/ConjuntoCeleste.jpg"
+      //foto: "Images/AloYoga/ConjuntoCeleste.jpg"
     },
     
     {
-      marca: "aloyoga",
-      nombre: "Conjunto Azul",
-      genero: "mujer",
-      foto: "Images/AloYoga/ConjuntoCeleste1.jpg"
+      //foto: "Images/AloYoga/ConjuntoNegro.jpg"
     },
     
     {
-      marca: "aloyoga",
-      nombre: "Conjunto Crema",
-      genero: "mujer",
-      color: "Crema",
-      foto: "Images/AloYoga/ConjuntoCrema.jpg"
-    },
-    
-    {
-      marca: "aloyoga",
-      nombre: "Conjunto Azul Marino 2",
-      genero: "mujer",
-      color: "Azul marino",
-      foto: "Images/AloYoga/ConjuntoMarino.jpg"
-    },
-    
-    {
-      marca: "aloyoga",
-      nombre: "Conjunto Negro",
-      genero: "mujer",
-      color: "Negro",
-      foto: "Images/AloYoga/ConjuntoNegro.jpg"
-    },
-    
-    {
-      marca: "aloyoga",
-      nombre: "Conjunto Negro 2",
-      genero: "mujer",
-      color: "Negro",
-      foto: "Images/AloYoga/ConjuntoNegro2.jpg"
-    },
-    
-    {
-      marca: "aloyoga",
-      nombre: "Conjunto Rosa",
-      genero: "mujer",
-      color: "Rosa",
-      foto: "Images/AloYoga/ConjuntoRosa.jpg"
+     // foto: "Images/AloYoga/ConjuntoRosa.jpg"
     },
 
 
     // fin marca AloYoga
     // lululemon
+
+    {
+      marca: "lulu",
+      nombre: "Chamarras De Compresión",
+      genero: "mujer",
+      foto: "Images/lululemon/ChamarrasComp1.jpg",
+      fotosExtra: ["Images/lululemon/ChamarrasComp2.jpg", "Images/lululemon/ChamarrasComp3.jpg"],
+      tallas: ["Unitalla"],
+      precio: 390,
+      textoConMarcas: [
+        "Todos los colores disponibles.",
+        "Logo vinil textil.",
+      ]
+
+    },
+    {
+      marca: "lulu",
+      nombre: "Short pretina ancha con bolsos incluidos",
+      genero: "mujer",
+      foto: "Images/lululemon/pretinaprev1.jpg",
+      fotosExtra: ["Images/lululemon/pretinaprev2.jpg"],
+      tallas: ["Unitalla"],
+      textoConMarcas: [
+        "Logo en ambas piezas.",
+        "Bicolor.",
+        "Blusa con copas incluidas.",
+        "Tela ligera y fresca.",
+      ],
+      precio: 490,
+      variantes: [
+        {
+          nombreColor: "Azul Pastel",
+          color: "azul",
+          foto: "Images/lululemon/pretina1.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Rojo Cereza",
+          color: "Rojo",
+          foto: "Images/lululemon/pretinaroja.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Beige",
+          color: "Beige",
+          foto: "Images/lululemon/pretinabeige.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Negro",
+          color: "negro",
+          foto: "Images/lululemon/pretinanegra.jpg",
+          disponible: true,
+        },
+      ],
+    },
+    {
+      marca: "lulu",
+      nombre: "Conjunto Lululemon",
+      genero: "mujer",
+      foto: "Images/lululemon/Conjuntos/Conjunto1/ConjuntoPrev.jpg",
+      precio: 650,
+      tallas: ["Unitalla"],
+      textoConMarcas: [
+        "Bolsas funcionales",
+        "Cierre hasta el cuello"
+      ],
+      variantes: [
+        {
+          nombreColor: "Beige",
+          color: "beige",
+          foto: "Images/lululemon/Conjuntos/Conjunto1/Beige.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Azul Celeste",
+          color: "azul",
+          foto: "Images/lululemon/Conjuntos/Conjunto1/AzulCeleste.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Blanco",
+          color: "blanco",
+          foto: "Images/lululemon/Conjuntos/Conjunto1/Blanco.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Negro",
+          color: "negro",
+          foto: "Images/lululemon/Conjuntos/Conjunto1/Negro.jpg",
+          disponible: true,
+        }
+      ],
+    },
     {
       marca: "lulu",
       nombre: "Chamarra con capucha en azul y negro",
@@ -450,68 +657,210 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       color: "Negro",
       foto: "Images/lululemon/Chamarra3.jpg"
     },
-    {
-      marca: "lulu",
-      nombre: "Conjunto de top y short color ciruela",
-      genero: "mujer",
-      color: "Ciruela",
-      foto: "Images/lululemon/Conjunto1.jpg"
-    },
-    {
-      marca: "lulu",
-      nombre: "Conjunto de top y short celeste",
-      genero: "mujer",
-      color: "Celeste",
-      foto: "Images/lululemon/Conjunto2.jpg"
-    },
+
+
+
 
     // Dfyne
+
     {
       marca: "dfyne",
-      nombre: "Chamarra verde olivo con cierre",
+      nombre: "Chamarras",
       genero: "mujer",
-      color: "Verde olivo",
-      foto: "Images/Dfyne/ChamarraVerde.jpg"
-    },
-    {
-      marca: "dfyne",
-      nombre: "Conjunto color arena con ribetes claros",
-      genero: "mujer",
-      foto: "Images/Dfyne/Conjunto Creama.jpg"
-    },
-    {
-      marca: "dfyne",
-      nombre: "Conjunto azul de top y leggings",
-      genero: "mujer",
-      color: "Azul",
-      foto: "Images/Dfyne/ConjuntoAzul.jpg"
-    },
-    {
-      marca: "dfyne",
-      nombre: "Conjunto blanco de top y leggings",
-      genero: "mujer",
-      color: "Blanco",
-      foto: "Images/Dfyne/ConjuntoBlanco.jpg"
+      tallas: ["Unitalla"],
+      foto: "Images/Dfyne/ConjuntosChamarras.jpg",
+      fotoTrasera: "Images/Dfyne/ConjuntosChamarras2.jpg",
+      mensaje: {texto: ""},
+      textoConMarcas: [
+        "Excelente Calidad.",
+        "Cierre hasta el cuello.",
+        "Bolsas Funcionales.",
+        "¡Todos los colores disponibles!",
+      ],
+      precio: 390,
+      variantes: [ // Conjunto de colores solo imagenes
+        { 
+          color: "Rosa",
+          marca: "dfyne",
+          nombre: "Rosa",
+          foto: "Images/Dfyne/Rosa.jpg",
+          genero: "mujer",
+          precio: 390,
+        },
+        {
+          color: "Verde",
+          marca: "dfyne",
+          nombre: "Verde",
+          foto: "Images/Dfyne/Verde.jpg",
+          genero: "mujer",
+          precio: 390,
+        },
+        {
+          color: "Negro",
+          marca: "dfyne",
+          nombre: "Negro",
+          foto: "Images/Dfyne/Negro.jpg",
+          genero: "mujer",
+          precio: 390,
+        },
+        
+        {
+          color: "Negro Oscuro",
+          marca: "dfyne",
+          nombre: "Negro Oscuro",
+          foto: "Images/Dfyne/Negro Oscuro.jpg",
+          genero: "mujer",
+          precio: 390,
+        },
+        {
+          color: "Beige",
+          marca: "dfyne",
+          nombreColor: "Beige",
+          foto: "Images/Dfyne/Beige.jpg",
+          genero: "mujer",
+          precio: 390,
+        }
+        
+      ]
     },
     {
       marca: "dfyne",
       nombre: "Conjunto de tirantes en varios colores",
       genero: "mujer",
-      foto: "Images/Dfyne/ConjuntoDfyne.jpg"
+      foto: "Images/Dfyne/ConjuntoDfyne.jpg",
+      tallas: ["Unitalla"],
+      precio: 430,
+      mensaje: {texto: "¡Puedes preguntar por colores disponibles!"},
+      textoConMarcas: [
+        "Top con copas incluidas.",
+        "Escote en la espalda.",
+        "Logo DFYNE en ambas piezas",
+        "Short largo con pretina ancha",
+      ]
+
     },
+    {
+      marca: "dfyne",
+      nombre: "Conjunto deportivo DFYNE",
+      genero: "mujer",
+      tallas: ["S", "M", "L", "XL"],
+      foto: "Images/Dfyne/Conjuntos/Conjunto1/Conjuntosprev.jpg",
+      precio: 630,
+      textoConMarcas: [
+        "Logo bordado.",
+
+        "Copas incluidas."
+      ],
+
+      variantes: [
+        {
+          nombreColor: "Azul Oceano",
+          color: "azul",
+          foto: "Images/Dfyne/Conjuntos/Conjunto1/Conjunto1.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Negro",
+          color: "negro",
+          foto: "Images/Dfyne/Conjuntos/Conjunto1/Conjuntonegro.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Rosa",
+          color: "rosa",
+          foto: "Images/Dfyne/Conjuntos/Conjunto1/ConjuntoRosa.jpg",
+          disponible: true,
+        },
+        {
+          nombreColor: "Blanco",
+          color: "blanco",
+          foto: "Images/Dfyne/Conjuntos/Conjunto1/ConjuntoBlanco.jpg",
+          disponible: true,
+        },
+      ],
+    },
+    {
+      marca: "dfyne",
+      genero: "mujer",
+      tallas: ["S", "M", "L", "XL"],
+      nombre: "Conjunto Deportivo",
+      precio: 650,
+      foto: "Images/Dfyne/Conjuntos/Chamarras/Chamarras1/Prev1.jpg",
+      textoConMarcas: [
+        "Pretinca ancha.",
+        "Logo en ambas piezas.",
+        "Chamarra compresiva.",
+        "Chamarra con cierre hasta el cuello.",
+        "Orificio para el dedo pulgar.",
+      ],
+      variantes: [
+        {
+          color: "Beige",
+          nombreColor: "Arena",
+          nombre: "Conjunto con ribetes claros",
+          foto: "Images/Dfyne/Conjunto Creama.jpg",
+          genero: "mujer",
+        },
+        {
+          color: "gris",
+          nombre: "Conjunto gris de chamarra y leggings",
+          genero: "mujer",
+          nombreColor: "Gris",
+          foto: "Images/Dfyne/Conjuntogris.jpg"
+        },
+      ],
+      
+    },
+    {
+      marca: "dfyne",
+      nombre: "Chamarras con cuello mao",
+      genero: "mujer",
+      precio: 390,
+      tallas: ["Unitalla"],
+      textoConMarcas: [
+        "Medio cierre.",
+        "Cuello mao",
+        "Logo reflejante DFYNE"
+      ],
+      foto: "Images/Dfyne/Conjuntos/Chamarras/Chamarras1/Prev2.jpg",
+      variantes: [
+        {
+          marca: "dfyne",
+          genero: "mujer",
+          color: "Verde olivo",
+          foto: "Images/Dfyne/ChamarraVerde.jpg"
+        },
+        {
+          marca: "dfyne",
+          genero: "mujer",
+          color: "blanco",
+          nombreColor: "Blanco",
+          foto: "Images/Dfyne/Conjuntos/Chamarras/Chamarras2/ChamarraBlanca.jpg"
+        },
+        {
+          marca: "dfyne",
+          genero: "mujer",
+          color: "Azul",
+          nombreColor: "Azul Marino",
+          foto: "Images/Dfyne/Conjuntos/Chamarras/Chamarras2/ChamarraAzul.jpg"
+        },
+        {
+          marca: "dfyne",
+          genero: "mujer",
+          color: "negro",
+          nombreColor: "Negro",
+          foto: "Images/Dfyne/Conjuntos/Chamarras/Chamarras2/ChamarraNegra.jpg"
+        },
+      ],
+    },
+
     {
       marca: "dfyne",
       nombre: "Conjunto rosa y fucsia",
       genero: "mujer",
       foto: "Images/Dfyne/ConjuntoRosa.jpg"
     },
-    {
-      marca: "dfyne",
-      nombre: "Conjunto gris de chamarra y leggings",
-      genero: "mujer",
-      color: "Gris",
-      foto: "Images/Dfyne/Conjuntogris.jpg"
-    },
+
     {
       marca: "dfyne",
       nombre: "Conjunto de top crema y leggings beige",
@@ -527,9 +876,6 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       foto: "Images/Nike/ConjuntoAzul.jpg"
     },
   ];
-
-
-
 
 
 
@@ -611,6 +957,18 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
     return card;
   }
 
+  function rejillaDe(inventario, marcaNombre) {
+    const rejilla = crear("div", "rejilla-prendas");
+    for (const prenda of inventario) {
+      catalogoNovva.set(prenda.foto, { ...prenda, variantes: variantesDe(prenda), marcaNombre: prenda.marcaNombre ?? marcaNombre });
+      const ficha = tarjeta(prenda);
+      ficha.dataset.genero = prenda.genero || "";
+      rejilla.append(ficha);
+      entrada?.observe(ficha);
+    }
+    return rejilla;
+  }
+
   function coleccion(marca) {
     const seccion = crear("section", "coleccion-marca");
     seccion.id = "coleccion-" + marca.id;
@@ -635,14 +993,7 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
       return seccion;
     }
 
-    const rejilla = crear("div", "rejilla-prendas");
-    for (const prenda of inventario) {
-      catalogoNovva.set(prenda.foto, { ...prenda, variantes: variantesDe(prenda), marcaNombre: marca.nombre });
-      const ficha = tarjeta(prenda);
-      ficha.dataset.genero = prenda.genero || "";
-      rejilla.append(ficha);
-      entrada?.observe(ficha);
-    }
+    const rejilla = rejillaDe(inventario, marca.nombre);
     const estado = crear("p", "coleccion-estado");
     estado.setAttribute("role", "status");
     seccion.append(rejilla, estado);
@@ -663,6 +1014,21 @@ const monedaNovva = new Intl.NumberFormat("es-MX", { style: "currency", currency
     return seccion;
   }
 
-  contenedor.replaceChildren(...marcas.map(coleccion));
+  const vistaAccesorios = document.getElementById("vista-accesorios");
+  if (vistaAccesorios) {
+    for (const categoria of accesorios) {
+      const seccion = crear("section", "accesorios-categoria");
+      seccion.append(crear("h3", "accesorios-categoria-titulo", categoria.titulo));
+      for (const grupo of categoria.subsecciones) {
+        const subseccion = crear("section", "accesorios-subseccion");
+        if (grupo.titulo) subseccion.append(crear("h4", "accesorios-subseccion-titulo", grupo.titulo));
+        const inventario = grupo.productos.filter(item => item?.nombre?.trim() && item?.foto?.trim());
+        if (inventario.length) subseccion.append(rejillaDe(inventario, grupo.marca));
+        seccion.append(subseccion);
+      }
+      vistaAccesorios.append(seccion);
+    }
+  }
+  contenedor.append(...marcas.map(coleccion));
 })();
 

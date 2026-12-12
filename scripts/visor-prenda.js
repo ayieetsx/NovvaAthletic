@@ -10,16 +10,14 @@
       <img alt="" draggable="false">
       <p class="visor-error" role="status" hidden>No se pudo cargar esta foto.</p>
     </div>
-    <div class="visor-miniaturas" role="group" aria-label="Vistas de la prenda" hidden>
-      <button type="button" data-vista="frente"><img alt=""></button>
-      <button type="button" data-vista="espalda"><img alt=""></button>
-    </div>
+    <div class="visor-miniaturas" role="group" aria-label="Vistas de la prenda" hidden></div>
     <form class="visor-detalles">
       <h2 id="visor-nombre"></h2>
       <p class="visor-precio"></p>
       <div class="visor-variantes">
+        <button type="button" class="visor-fotos-generales" aria-label="Ver fotos generales" hidden><img alt=""></button>
         <fieldset class="visor-modelos">
-          <legend>Modelo <span class="visor-estado-modelo"></span></legend>
+          <legend>Colores <span class="visor-estado-modelo" aria-live="polite"></span></legend>
           <div class="visor-muestras"></div>
         </fieldset>
         <fieldset class="visor-tallas">
@@ -31,6 +29,8 @@
         <button type="submit" value="consultar">¡Me interesa!</button>
         <button type="submit" value="agregar">Agregar a mi lista</button>
       </div>
+      <h6 class="visor-mensaje" hidden></h6>
+      <ul class="visor-puntos" hidden></ul>
     </form>
     <button class="visor-cerrar" type="button" aria-label="Cerrar foto" autofocus>×</button>`;
   document.body.append(visor);
@@ -39,9 +39,11 @@
   const foto = area.querySelector("img");
   const error = area.querySelector(".visor-error");
   const miniaturas = visor.querySelector(".visor-miniaturas");
-  const opciones = miniaturas.querySelectorAll("button");
   const detalles = visor.querySelector(".visor-detalles");
+  const nota = detalles.querySelector(".visor-mensaje");
+  const listaDePuntos = detalles.querySelector(".visor-puntos");
   const muestras = detalles.querySelector(".visor-muestras");
+  const fotosGenerales = detalles.querySelector(".visor-fotos-generales");
   const estadoModelo = detalles.querySelector(".visor-estado-modelo");
   let varianteElegida;
   const acciones = detalles.querySelectorAll("button[type=submit]");
@@ -50,9 +52,10 @@
   const nombresTalla = { XS: "XCH (XS)", S: "CH (S)", M: "M (M)", L: "G (L)", XL: "XG (XL)" };
   let prenda;
   const puntos = new Map();
-  let nombre, frente, espalda, zoom, x, y;
+  let nombre, zoom, x, y;
+  let vistas = [];
   let inicioToque;
-  let deEspaldas = false;
+  let indiceVista = 0;
 
   const limitar = (valor, min, max) => Math.min(max, Math.max(min, valor));
 
@@ -72,28 +75,68 @@
     foto.style.transform = `translate(${(area.clientWidth - ancho) / 2 + x}px, ${(area.clientHeight - alto) / 2 + y}px)`;
   }
 
-  function mostrarFoto(trasera) {
-    deEspaldas = trasera;
+  function mostrarFoto(indice) {
+    indiceVista = indice;
     zoom = 1;
     x = y = 0;
     puntos.clear();
     inicioToque = null;
     error.hidden = true;
     foto.hidden = false;
-    foto.alt = nombre + (trasera ? ", vista trasera" : ", vista frontal");
-    foto.src = trasera ? espalda : frente;
-    for (const opcion of opciones) {
-      opcion.setAttribute("aria-pressed", String(opcion.dataset.vista === (trasera ? "espalda" : "frente")));
-    }
+    const vista = vistas[indice];
+    foto.alt = nombre + ", " + vista.etiqueta;
+    foto.src = vista.ruta;
+    Array.from(miniaturas.children).forEach((boton, i) => {
+      boton.setAttribute("aria-pressed", String(i === indice));
+    });
     dibujar();
   }
 
-  for (const opcion of opciones) {
-    opcion.addEventListener("click", () => {
-      const trasera = opcion.dataset.vista === "espalda";
-      if (trasera !== deEspaldas) mostrarFoto(trasera);
-    });
+  function dibujarVistas(variante) {
+    const frente = variante.foto || prenda.foto;
+    const base = frente === prenda.foto ? prenda : {};
+    const espalda = variante.fotoTrasera ?? base.fotoTrasera;
+    const extras = variante.fotosExtra ?? base.fotosExtra ?? [];
+    vistas = [{ ruta: frente, etiqueta: "frente" }];
+    if (espalda) vistas.push({ ruta: espalda, etiqueta: "espalda" });
+    if (Array.isArray(extras)) {
+      for (const ruta of extras) {
+        if (typeof ruta === "string" && ruta.trim() && !vistas.some(vista => vista.ruta === ruta.trim())) {
+          vistas.push({ ruta: ruta.trim(), etiqueta: "vista " + (vistas.length + 1) });
+        }
+      }
+    }
+    miniaturas.replaceChildren();
+    miniaturas.hidden = vistas.length < 2;
+    if (!miniaturas.hidden) {
+      vistas.forEach((vista, indice) => {
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.setAttribute("aria-label", "Ver " + vista.etiqueta);
+        const imagen = new Image();
+        imagen.alt = "";
+        imagen.src = vista.ruta;
+        boton.append(imagen);
+        boton.addEventListener("click", () => {
+          if (indice !== indiceVista) mostrarFoto(indice);
+        });
+        miniaturas.append(boton);
+      });
+    }
+    miniaturas.scrollLeft = 0;
+    mostrarFoto(0);
   }
+
+  function tallaSeleccionada() {
+    return opcionesTalla.querySelector('button[aria-pressed="true"]')?.value || "";
+  }
+
+  fotosGenerales.addEventListener("click", () => {
+    if (varianteElegida === prenda) return;
+    varianteElegida = prenda;
+    for (const opcion of muestras.children) opcion.setAttribute("aria-pressed", "false");
+    actualizarVariante(tallaSeleccionada());
+  });
 
   function dibujarModelos(variantes) {
     muestras.replaceChildren();
@@ -101,36 +144,32 @@
     const conFotoPrincipal = variantes.filter(item => new URL(item.foto, document.baseURI).href === principal);
     const inicial = conFotoPrincipal.find(item => item.disponible !== false) ?? conFotoPrincipal[0] ?? prenda;
     varianteElegida = inicial;
-    const otras = variantes.filter(item => item !== inicial);
-    const opciones = [inicial, ...otras];
-    muestras.closest("fieldset").hidden = opciones.length < 2;
-    if (opciones.length < 2) return;
-    for (const item of opciones) {
+    fotosGenerales.hidden = !variantes.length || inicial !== prenda;
+    if (!fotosGenerales.hidden) fotosGenerales.querySelector("img").src = prenda.foto;
+    muestras.closest("fieldset").hidden = !variantes.length;
+    for (const item of variantes) {
       const boton = document.createElement("button");
       boton.type = "button";
       boton.className = "visor-muestra";
       boton.disabled = prenda.disponible === false || item.disponible === false;
       boton.setAttribute("aria-pressed", String(item === inicial));
-      const etiqueta = item === prenda ? "Foto principal" : item.nombre;
+      const etiqueta = item.nombreColor || item.nombre;
       boton.title = boton.disabled ? etiqueta + " (agotado)" : etiqueta;
       boton.setAttribute("aria-label", boton.title);
-      const miniatura = new Image();
-      miniatura.alt = "";
-      miniatura.src = item.foto;
-      boton.append(miniatura);
+      boton.style.setProperty("--muestra-color", item.muestra);
       boton.addEventListener("click", () => {
         if (varianteElegida === item) return;
         varianteElegida = item;
         for (const opcion of muestras.children) {
           opcion.setAttribute("aria-pressed", String(opcion === boton));
         }
-        actualizarVariante();
+        actualizarVariante(tallaSeleccionada());
       });
       muestras.append(boton);
     }
   }
 
-  function dibujarTallas(tallas, agotada) {
+  function dibujarTallas(tallas, agotada, tallaAnterior) {
     opcionesTalla.replaceChildren();
     const confirmadas = tallas.length > 0;
     estadoTallas.textContent = agotada ? "· Agotado" : confirmadas ? "" : "· Por confirmar";
@@ -140,33 +179,46 @@
       boton.type = "button";
       boton.value = valor;
       boton.disabled = !confirmadas;
-      boton.setAttribute("aria-pressed", "false");
+      const unitalla = tallas.length === 1 && String(valor).trim().toLowerCase() === "unitalla";
+      boton.setAttribute("aria-pressed", String(confirmadas && (unitalla || boton.value === tallaAnterior)));
       boton.textContent = nombresTalla[String(valor).trim().toUpperCase()] ?? valor;
       opcionesTalla.append(boton);
     }
   }
 
-  function actualizarVariante() {
+  function actualizarVariante(tallaAnterior = "") {
     const variante = varianteElegida;
+    fotosGenerales.setAttribute("aria-pressed", String(variante === prenda));
     const agotada = prenda.disponible === false || variante.disponible === false;
-    estadoModelo.textContent = agotada ? "· Agotado" : "";
+    const color = variante === prenda ? "" : variante.nombreColor;
+    estadoModelo.textContent = [color, agotada ? "Agotado" : ""]
+      .filter(Boolean)
+      .map(texto => "· " + texto)
+      .join(" ");
     for (const boton of acciones) boton.disabled = agotada;
     const tallas = variante.tallas ?? prenda.tallas ?? [];
-    dibujarTallas(agotada ? [] : tallas, agotada);
+    dibujarTallas(agotada ? [] : tallas, agotada, tallaAnterior);
+
+    const mensaje = variante.mensaje ?? prenda.mensaje;
+    nota.textContent = (typeof mensaje === "string" ? mensaje : mensaje?.texto || "").trim();
+    nota.hidden = !nota.textContent;
+
+    const puntosDelModelo = variante.textoConMarcas ?? prenda.textoConMarcas;
+    listaDePuntos.replaceChildren();
+    if (Array.isArray(puntosDelModelo)) {
+      for (const texto of puntosDelModelo) {
+        if (typeof texto !== "string" || !texto.trim()) continue;
+        const elemento = document.createElement("li");
+        elemento.textContent = texto.trim();
+        listaDePuntos.append(elemento);
+      }
+    }
+    listaDePuntos.hidden = !listaDePuntos.childElementCount;
 
     const precio = variante?.precio ?? prenda.precio;
     detalles.querySelector(".visor-precio").textContent = Number.isFinite(precio)
       ? monedaNovva.format(precio) + " MXN" : "Precio por confirmar";
-    frente = variante?.foto || prenda.foto;
-    espalda = variante?.fotoTrasera ?? (frente === prenda.foto ? prenda.fotoTrasera : null);
-    miniaturas.hidden = !espalda;
-    if (espalda) {
-      opciones[0].setAttribute("aria-label", "Ver frente");
-      opciones[1].setAttribute("aria-label", "Ver espalda");
-      opciones[0].querySelector("img").src = frente;
-      opciones[1].querySelector("img").src = espalda;
-    }
-    mostrarFoto(false);
+    dibujarVistas(variante);
   }
 
   opcionesTalla.addEventListener("click", evento => {
@@ -178,17 +230,24 @@
     estadoTallas.textContent = "";
   });
 
+  function mostrarAviso(estado, texto) {
+    const aviso = document.createElement("span");
+    aviso.className = "visor-aviso-seleccion";
+    aviso.textContent = "· " + texto;
+    estado.replaceChildren(aviso);
+  }
+
   detalles.addEventListener("submit", evento => {
     evento.preventDefault();
     if (prenda.disponible === false || varianteElegida.disponible === false) return;
-    const talla = opcionesTalla.querySelector('button[aria-pressed="true"]')?.value || "";
-    const primeraTalla = opcionesTalla.querySelector("button:enabled");
-    if (primeraTalla && !talla) {
-      const aviso = document.createElement("span");
-      aviso.textContent = "· Elige una talla";
-      if (evento.submitter?.value === "agregar") aviso.className = "visor-aviso-talla";
-      estadoTallas.replaceChildren(aviso);
-      primeraTalla.focus();
+    const talla = tallaSeleccionada();
+    const faltaColor = varianteElegida === prenda && muestras.childElementCount > 0;
+    const primerColor = faltaColor ? muestras.querySelector("button:enabled") : null;
+    const primeraTalla = talla ? null : opcionesTalla.querySelector("button:enabled");
+    if (faltaColor) mostrarAviso(estadoModelo, primerColor ? "Elige un color" : "Sin colores disponibles");
+    if (primeraTalla) mostrarAviso(estadoTallas, "Elige una talla");
+    if (faltaColor || primeraTalla) {
+      (primerColor || primeraTalla)?.focus();
       return;
     }
     visor.dispatchEvent(new CustomEvent("pedido-prenda", { detail: {
@@ -233,9 +292,11 @@
     if (evento.target.closest("form") || evento.ctrlKey || evento.metaKey || evento.altKey) return;
     if (evento.key === "+" || evento.key === "=") cambiarZoom(zoom + 0.5);
     if (evento.key === "-") cambiarZoom(zoom - 0.5);
-    if (espalda && ["ArrowLeft", "ArrowRight"].includes(evento.key)) {
+    if (vistas.length > 1 && ["ArrowLeft", "ArrowRight"].includes(evento.key)) {
       evento.preventDefault();
-      mostrarFoto(!deEspaldas);
+      const paso = evento.key === "ArrowRight" ? 1 : -1;
+      mostrarFoto((indiceVista + paso + vistas.length) % vistas.length);
+      if (miniaturas.contains(document.activeElement)) miniaturas.children[indiceVista].focus();
     }
   });
 
